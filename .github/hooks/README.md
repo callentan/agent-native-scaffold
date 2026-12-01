@@ -66,7 +66,7 @@ Only after initial environment validation passes (`startup_validated: true`) doe
 
 The local policy `managed-reviewed-by-text-v1` applies to differences between the current HEAD and the actual index, including both sides of deletions and renames. The managed scope is:
 
-- `.md/.feature/.yaml/.yml/.json` files under `domain-model/`, `stakeholder-requirements/`, `software-requirements/`, `user-stories/`, `architecture/`, and `verification/`, including guides and scenario companions.
+- `.md/.feature/.yaml/.yml/.json` files under `domain-model/`, `stakeholder-requirements/`, `ux-design/`, `software-requirements/`, `user-stories/`, `architecture/`, and `verification/`, including guides and scenario companions.
 - The root-level `bc-config.yaml`, `model-sources.yaml`, `model.yaml`, and `model.json`.
 
 Other paths need no reviewer line, and no repository-wide default commit convention is introduced. Managed changes need at least one `Reviewed-by: name` line; the key is case-insensitive. After trimming surrounding whitespace, the value must be at least two characters long and contain a letter. It must not be `reviewer/name/none/n/a/unknown/pending/not-run/tbd/to be confirmed`, a placeholder token of the existing artifact rules, or `<name>/<reviewer>`. With multiple such lines, every line must satisfy the rule; an email address is not required, and real identity is never judged from an email address. A missing or invalid line returns 1; message read, encoding, or path failures return 2.

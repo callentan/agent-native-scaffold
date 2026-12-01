@@ -249,7 +249,7 @@ Every actual `targets` entry is reverse-checked, including targets outside the d
 |---|---|
 | stakeholder-requirement, quality-attribute-scenario, domain-model, subdomain | business |
 | software-requirement | software |
-| architecture-building-block, architecture-decision, sequence-diagram | design |
+| architecture-building-block, architecture-decision, sequence-diagram, ux-specification | design |
 | development-log, user-story | maintenance |
 | Other kinds | No layer is guessed; reports `UNKNOWN_TARGET_LAYER` |
 

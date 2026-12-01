@@ -20,7 +20,7 @@ CONTRACTS = WORKTREE / ".github" / "contracts"
 KINDS = (
     "domain-model", "subdomain",
     "stakeholder-requirement", "quality-attribute-scenario",
-    "software-requirement", "user-story",
+    "ux-specification", "software-requirement", "user-story",
     "architecture-building-block", "architecture-decision", "sequence-diagram",
     "verification-test", "development-log",
 )

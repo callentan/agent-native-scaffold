@@ -32,7 +32,8 @@ _SUMMARY = {
     "governance": "governanceSummary", "risk": "riskSummary", "release": "releaseStatus",
 }
 _KINDS = {
-    "requirements": {"stakeholder-requirement", "software-requirement", "subdomain", "domain-model"},
+    "requirements": {"stakeholder-requirement", "software-requirement", "subdomain", "domain-model",
+                     "ux-specification"},
     "stories": {"software-requirement", "user-story"},
     "architecture": {"architecture-building-block", "architecture-decision", "subdomain"},
     "sequences": {"sequence-diagram", "architecture-building-block", "subdomain"},
@@ -577,7 +578,8 @@ def _direct_source(reader: _Sources, view: str, artifact: Artifact, baseline: st
                          "baseline": source_baseline})
         if not source.anchors:
             gaps.append(f"{source.relative_path}: missing explicit source sections")
-        if source.kind in ("stakeholder-requirement", "software-requirement") and not source.acceptances:
+        if (source.kind in ("stakeholder-requirement", "software-requirement", "ux-specification")
+                and not source.acceptances):
             gaps.append(f"{source.relative_path}: missing owner acceptances")
         for anchor in _SECTIONS.get(source.kind, ()):
             if source.kind == "verification-test" and view != "verification":

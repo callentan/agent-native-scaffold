@@ -24,12 +24,21 @@ flowchart TD
         Define["define-requirements<br/>Product description, domain model, and REQs, confirmed round by round"]
     end
 
-    Define --> Specify
+    Define --> UI{"Interface that people operate?"}
+    UI -- No --> Specify
+    UI -- Yes --> Design
+
+    subgraph P1b ["1b. Design the experience"]
+        Design["design-experience<br/>UX specification: flows, screens, states, design acceptance; optional drawing and design review"]
+    end
+
+    Design --> Specify
 
     subgraph P2 ["2. Specify"]
         Specify["specify-feature<br/>Software requirements, architecture decisions, and pre-implementation verification plan"]
     end
 
+    Specify -- Design constraint found --> Design
     Specify --> Ready{"Sources sufficient and acceptance plan confirmed?"}
     Ready -- No --> Define
     Ready -- Yes --> Kind{"What is being changed?"}
@@ -69,6 +78,7 @@ flowchart TD
 | 0. Onboard | [project-onboarding](../.github/skills/project-onboarding/SKILL.md) | Goal, scope, and authorization of the task; confirmed project materials | Confirmed registration fields, recorded gaps, applicability of business modeling | Unconfirmed fields stay unconfirmed; no guessed stage |
 | 1. Model and clarify | [define-requirements](../.github/skills/define-requirements/SKILL.md) | Business matters apply | [Product description](../stakeholder-requirements/product.md#product), [domain overview](../domain-model/overview.md) or domain artifacts, REQs | Respondents or sources missing; open questions remain open |
 | 1a. Mine existing material (optional) | [reverse-engineer-domain](../.github/skills/reverse-engineer-domain/SKILL.md) | Existing documents or code the user has authorized | Candidates with their sources | Candidates are never confirmed automatically |
+| 1b. Design the experience (optional) | [design-experience](../.github/skills/design-experience/SKILL.md) | The task has an interface that people operate; REQs and shared terms are available | UXS files in `ux-design/`, the optional [project design baseline](../ux-design/INDEX.md#baseline), and a design in the design tool with its recorded version | No interface: state that it does not apply. An undrawn design is never recorded as drawn |
 | 2. Specify | [specify-feature](../.github/skills/specify-feature/SKILL.md) | Sources and requirements sufficient | `software-requirements/`, `architecture/`, `verification/`, and [verification index](../verification/INDEX.md#coverage-index) | Insufficient sources send the work back to stage 1 |
 | 3a. Create (gated) | [generate-code](../.github/skills/generate-code/SKILL.md) | Project, stack, location, commands, and creation permission all confirmed ([creation inputs](development.md#creation-inputs)) | Initial files that passed the preflight gate | Any missing input or conflicting non-empty target stops the write |
 | 3b. Maintain | [implement-task](../.github/skills/implement-task/SKILL.md) | Task, acceptance criteria, and the actual directory | Smallest complete change, mapped to acceptance criteria | Missing prerequisites mark the task `blocked` |
@@ -86,5 +96,6 @@ flowchart TD
 ## Notes
 
 - Documentation-only work skips stage 3a and follows the documentation branch of [implement-task](../.github/skills/implement-task/SKILL.md).
+- UX design is applicable only when the task has an interface that people operate. Drawing starts when the user asks and needs no separate gate; the user signs in to the design tool in the session. Design review, implementation conformance, and usability with real users stay [separate evidence](../ux-design/README.md#evidence).
 - Business modeling is applicable only when business matters are involved. Technical and documentation maintenance state that it does not apply.
 - A new session or a takeover starts from [record-handoff](../.github/skills/record-handoff/SKILL.md#resume), not from chat history.

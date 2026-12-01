@@ -28,7 +28,7 @@ A reminder of the steps below, not a replacement for them. Tick each item in ord
   - From the [development registration](../../../docs/project-development.md#project-registration): the actual layout, environment/dependency sources, commands, and each command's cwd and report location.
   - Directories authorized for reading, directories/files to be written, and content that must be preserved.
 - When applicable:
-  - US/ABB, only when the task actually needs them.
+  - US/ABB, only when the task actually needs them; the applicable UXS and its recorded design version when the generated code includes an interface.
   - When a [BC configuration](../../../architecture/README.md#bc-configuration) is adopted: its actual source roots, paths, pinned objects, and read-only nature.
 
 ## Steps

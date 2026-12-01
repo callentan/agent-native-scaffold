@@ -45,6 +45,7 @@ A reminder of the steps below, not a replacement for them. Tick each item before
    - When business matters are involved, check facts against the [domain sources](../../../domain-model/overview.md#sources) and [source rules](../../../domain-model/README.md#sources), then use [define-requirements](../define-requirements/SKILL.md).
    - When an optional local domain source is needed, also read [the difference between registration and materialization](../../../docs/domain-sources.md#operations).
    - For technical or documentation maintenance, state that business modeling is not applicable.
+   - When the product clearly has no interface that people operate, state in the [project design baseline](../../../ux-design/INDEX.md#baseline) that UX design does not apply. Otherwise leave it to [design-experience](../design-experience/SKILL.md).
 5. Check this session's registrations and links, and state which fields remain unconfirmed.
 6. Close out with [record-handoff](../record-handoff/SKILL.md).
    - Use the [log form](../../../_templates/items/development-log.md#session) to record the task and Git scope.

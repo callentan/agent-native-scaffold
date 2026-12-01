@@ -16,7 +16,7 @@ targets: []
 
 | Field | Content |
 |---|---|
-| Source reading navigation and design rationale | TBD: actual REQ/SR, CAP/context, QAS, applicable ADR, or task basis, with baselines |
+| Source reading navigation and design rationale | TBD: actual REQ/SR, CAP/context, QAS, applicable UXS/ADR, or task basis, with baselines |
 | Related business context, rules, and boundaries | TBD: links; do not copy the full rule text |
 | Design scope and non-goals | TBD |
 | Record date and proposer | TBD; content state and confirmation statements belong in the frontmatter |
