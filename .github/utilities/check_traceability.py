@@ -32,7 +32,7 @@ _OWNER_LAYERS = {
                      "domain-model", "subdomain"), "business"),
     "software-requirement": "software",
     **dict.fromkeys(("architecture-building-block", "architecture-decision",
-                     "sequence-diagram"), "design"),
+                     "sequence-diagram", "ux-specification"), "design"),
     **dict.fromkeys(("development-log", "user-story"), "maintenance"),
 }
 _VT_FIELDS = ("Expected outcome and independent pass criterion for this target",

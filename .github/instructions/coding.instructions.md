@@ -24,6 +24,14 @@ Read these rules explicitly whenever you modify any real code. Follow the actual
 - Do not swallow errors. Do not disguise unfinished work with empty implementations or hard-coded success return values.
 - Limit each change to a reproducible problem and the smallest relevant diff. Keep user code and unrelated formatting unchanged.
 
+## User interface
+
+- When the change touches an interface that has a [UXS](../../ux-design/README.md), read its flows, states, and design acceptance and the recorded design version first.
+- Implement every state the UXS lists, such as empty, loading, error, and no permission, not only the main path.
+- Use the project's design system components and tokens. Do not hard-code values that the design system already defines.
+- Take interface copy from the UXS and the shared domain terms. Do not rename a concept in code.
+- Raise a difference between the design and what can be built. Do not resolve it silently in code.
+
 ## Portable scripts and checkers
 
 - Scaffold scripts must behave identically on Windows, Linux, and macOS.

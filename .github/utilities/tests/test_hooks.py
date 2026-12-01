@@ -594,6 +594,14 @@ class NativeHookTests(HookFixture):
         self.assertEqual("Managed\n\nreviewed-by: Олег € Reviewer",
                          self.git("log", "-1", "--format=%B").strip())
 
+    def test_hook11_ux_design_changes_are_managed_paths(self):
+        self.install(hooks=("commit-msg",))
+        self.stage_artifact(name="ux-design/UXS-001.md")
+        result = self.native_commit("Design specification without a reviewer line")
+        self.assertNotEqual(0, result.returncode)
+        self.assertEqual(["ux-design/UXS-001.md"],
+                         self.native_reports(result)[0]["policy"]["managed_paths"])
+
     def test_hook11_unmanaged_change_needs_no_review_line_but_deleted_companion_does(self):
         companion = self.root / "verification/VT-001.feature"
         companion.parent.mkdir()

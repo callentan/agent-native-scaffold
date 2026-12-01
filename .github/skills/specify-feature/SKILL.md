@@ -1,6 +1,6 @@
 ---
 name: specify-feature
-description: Use when a feature or maintenance task has a basis but its software acceptance, delivery slice, architecture constraints, sequence, architecture specification, or verification plan is not yet precise. Not for unclear business rules or insufficient sources (use define-requirements), or for maintaining or generating code (use implement-task or generate-code).
+description: Use when a feature or maintenance task has a basis but its software acceptance, delivery slice, architecture constraints, sequence, architecture specification, or verification plan is not yet precise. Not for unclear business rules or insufficient sources (use define-requirements), UX specifications or design drawings (use design-experience), or for maintaining or generating code (use implement-task or generate-code).
 ---
 
 # Specify behavior and the verification plan
@@ -46,7 +46,7 @@ A reminder of the sections below, not a replacement for them. Tick each item bef
   - All current acceptance criteria, with their baselines.
   - The actual configuration, or not-configured state, in the [development guide](../../../docs/development.md).
 - When applicable:
-  - Related SR/US/ABB/ADR/VT, interfaces, or sequences, with their baselines.
+  - Related UXS/SR/US/ABB/ADR/VT, interfaces, or sequences, with their baselines.
   - An adopted [BC configuration](../../../architecture/README.md#bc-configuration): check its identity, source roots/paths, pinned objects, read-only nature, and registration references.
 
 Read only materials that apply to this task and were actually provided. Configuration does not grant execution rights.
@@ -69,7 +69,7 @@ Read only materials that apply to this task and were actually provided. Configur
 
 Purpose: record the behavior the software must express as SRs with software-layer acceptance criteria.
 
-Inputs: the actual REQ acceptance criteria, UC paths, source rules/INVs, CAP/context responsibilities, and applicable QAS; existing SRs.
+Inputs: the actual REQ acceptance criteria, UC paths, source rules/INVs, CAP/context responsibilities, and applicable QAS; for an interface, the applicable [UXS](../../../ux-design/README.md#traceability); existing SRs.
 
 Actions:
 
@@ -79,6 +79,7 @@ Actions:
 4. Fill in the [SR form](../../../_templates/items/software-requirement.md#basis) following the [SR guide](../../../software-requirements/README.md#sr-writing). New drafts are always `draft`.
 5. Declare locatable sources in `upstream`. Explain the refinement rationale in the body.
 6. Write normal/allowed, boundary, rejection, error, and forbidden side-effect cases separately.
+   - When a UXS covers this interface, cover every state it lists and declare the UXS anchors in `upstream`. Do not restate the design.
 7. When an interface, eligibility-lapse, concurrency, or metric policy is missing, list specific questions. Do not make decisions on behalf of the business.
 8. Give every software acceptance criterion a full owner ID and a stable anchor. Write only criteria observable at the software layer, and leave rules in their source text.
 9. Check existing SRs to avoid duplicate numbers, duplicate requirements, or silent overrides.
@@ -121,7 +122,7 @@ Stop points:
 
 Purpose: record design only for an independent structural constraint or a real trade-off. Neither an ABB nor an ADR requires a US first.
 
-Inputs: the actual SRs, CAP/contexts, interfaces, applicable QAS/ADRs, and existing design; the [architecture rules](../../instructions/architecture.instructions.md).
+Inputs: the actual SRs, CAP/contexts, interfaces, applicable UXS/QAS/ADRs, and existing design; the [architecture rules](../../instructions/architecture.instructions.md).
 
 Actions:
 
@@ -133,6 +134,7 @@ Actions:
 5. Keep domain dependencies separate from legitimate composition-root wiring. Wiring does not let controllers bypass domain rules.
 6. Give each real design constraint its own VC/anchor, or reference its original owner. Plan suitable criteria for it in the VT.
 7. Hand incoming ADRs to [incoming-adr](../define-requirements/SKILL.md#incoming-adr). Decisions and notifications do not take effect automatically.
+8. When a structural constraint makes a UXS flow or state infeasible, record the constraint and return it to [design-experience](../design-experience/SKILL.md#specify) through [semantic impact](../verify-change/SKILL.md#impact). Do not change the design silently.
 
 Output: ABBs or ADRs, only when warranted, in the locations given in the architecture guide.
 
@@ -145,7 +147,7 @@ Stop points:
 
 Purpose: before implementation, decide for every in-scope acceptance item which layer verifies it, how it is judged, and against which baselines.
 
-Inputs: every in-scope REQ, UC/INV/QAS, SR, necessary design item, and maintenance completion condition; the actual environment, method, command/cwd, and report location.
+Inputs: every in-scope REQ, UC/INV/QAS, UXS, SR, necessary design item, and maintenance completion condition; the actual environment, method, command/cwd, and report location.
 
 Actions:
 
@@ -225,6 +227,7 @@ Stop points:
 
 - Create or revise SRs, VTs and their companions, and the verification index as needed.
 - Put US, ABB/ADR, and SEQ/SWAS in the locations given in their respective guides. Do not leave formal content in the forms.
+- For UX specifications, drawing, and design review, use [design-experience](../design-experience/SKILL.md).
 - For code work, use [implement-task](../implement-task/SKILL.md) to maintain existing code and [generate-code](../generate-code/SKILL.md) for initial generation. Each needs its own development inputs and authorization.
 
 ## Done when

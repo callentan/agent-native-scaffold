@@ -17,7 +17,7 @@ A reminder of the steps below, not a replacement for them. Tick each item before
 - [ ] Markdown: [documentation rules](../../instructions/docs.instructions.md) read.
 - [ ] Any test: [test rules](../../instructions/tests.instructions.md) read.
 - [ ] Code: [architecture](../../instructions/architecture.instructions.md), [coding](../../instructions/coding.instructions.md), and [security](../../instructions/security.instructions.md) rules read in full.
-- [ ] Affected rules, REQs, SRs, and VTs are read; the [development registration](../../../docs/project-development.md#project-registration) is verified for code.
+- [ ] Affected rules, REQs, SRs, VTs, and any applicable UXS are read; the [development registration](../../../docs/project-development.md#project-registration) is verified for code.
 - [ ] After the change: checks run through [verify-change](../verify-change/SKILL.md), and the diff is rechecked against the scope.
 - [ ] A [handoff log](../record-handoff/SKILL.md) is left, with gaps marked `not-run`.
 
@@ -29,6 +29,7 @@ A reminder of the steps below, not a replacement for them. Tick each item before
   - The affected model, REQs, SRs, VTs, and necessary design.
 - When applicable:
   - The current task or an existing [US](../../../user-stories/README.md), if any.
+  - For an interface change: the applicable [UXS](../../../ux-design/README.md) and its recorded design version.
   - For coding: the project, tech stack, location, and environment selected by the user, and a verified [development registration](../../../docs/project-development.md#project-registration).
 
 ## Steps
@@ -41,6 +42,7 @@ A reminder of the steps below, not a replacement for them. Tick each item before
    - When editing code, also read the [architecture](../../instructions/architecture.instructions.md), [coding](../../instructions/coding.instructions.md), and [security rules](../../instructions/security.instructions.md) in full, even if the actual paths do not match their globs. Do not rely on automatic loading alone.
 2. Before writing, read the affected domain rules/contexts, REQs, SRs, and VTs.
    - Confirm the applicable acceptance criteria and the pre-implementation verification plan with [specify-feature](../specify-feature/SKILL.md).
+   - When the change touches an interface that has a UXS, read its flows, states, and design acceptance, and implement every listed state. A difference from the design is raised, not decided in code.
    - If the task changes the model or requirements, first handle sources, downstream items, expectations, and baselines with the [verify-change semantic impact check](../verify-change/SKILL.md#impact). Do not mechanically implement the old task.
 3. Choose a path:
    - **Documentation-only maintenance:** continue with steps 4-8, following the documentation branches.

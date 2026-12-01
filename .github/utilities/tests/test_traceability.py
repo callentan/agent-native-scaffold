@@ -257,11 +257,13 @@ class TraceabilityTests(TraceFixture):
         self.finding(report, "DUPLICATE_DELIVERY_ID")
 
     def test_explicit_design_and_maintenance_layers_use_actual_owner_kinds(self):
-        for owner, kind, layer in (("ABB-001", "architecture-building-block", "Applicable design verification"),
-                                   ("TASK-001", "development-log", "Standalone maintenance or document check")):
+        for owner, kind, layer, item in (
+                ("ABB-001", "architecture-building-block", "Applicable design verification", "VC"),
+                ("UXS-001", "ux-specification", "Applicable design verification", "AC"),
+                ("TASK-001", "development-log", "Standalone maintenance or document check", "VC")):
             with self.subTest(owner=owner):
-                write_artifact(self.root, id=owner, kind=kind, acceptance_ids=(owner + "-VC-01",))
-                target = "sample/CTX-001/" + owner + "#" + owner.lower() + "-vc-01"
+                write_artifact(self.root, id=owner, kind=kind, acceptance_ids=(f"{owner}-{item}-01",))
+                target = f"sample/CTX-001/{owner}#{owner.lower()}-{item.lower()}-01"
                 write_metadata(self.root, metadata(id="VT-003", kind="verification-test",
                                targets=[{"target": target, "criterionAnchor": "inspect"}]),
                                f'# VT-003: Constraint check\n<a id="plan"></a>\n## Plan\n'
@@ -272,6 +274,26 @@ class TraceabilityTests(TraceFixture):
                                                  "Do not run the application or change unrelated owner files."),
                                "verification/VT-003.md")
                 self.assertEqual("clean", self.report([*DELIVERY, target]).status)
+
+    def test_ux_specification_acceptance_is_design_layer_and_uncovered_without_a_vt(self):
+        target = "sample/CTX-001/UXS-001#uxs-001-ac-01"
+        write_artifact(self.root, id="UXS-001", kind="ux-specification",
+                       upstream=[DELIVERY[0]], acceptance_ids=("UXS-001-AC-01",),
+                       relative_path="ux-design/UXS-001.md")
+        uncovered = self.finding(self.report([*DELIVERY, target]), "UNCOVERED_ACCEPTANCE")
+        self.assertEqual(target, uncovered.target)
+        self.assertTrue(uncovered.path.endswith("UXS-001.md"))
+        write_metadata(self.root, metadata(id="VT-003", kind="verification-test",
+                       targets=[{"target": target, "criterionAnchor": "empty-state"}]),
+                       '# VT-003: Design check\n<a id="plan"></a>\n## Plan\n'
+                       '| Verification layer | Software behavior |\n'
+                       + criterion_block("empty-state", "The empty worklist screen names the next action "
+                                         "stated in the specification.",
+                                         "Open the recorded design version and read the empty-state frame.",
+                                         "Do not judge the implemented application from the design file."),
+                       "verification/VT-003.md")
+        mismatch = self.finding(self.report([*DELIVERY, target]), "LAYER_MISMATCH")
+        self.assertEqual(target, mismatch.target)
 
     def test_cli_real_exits_and_explicit_report_never_overwrite_inputs(self):
         before = source_bytes(self.root)
@@ -339,6 +361,27 @@ class ImpactTests(TraceFixture):
         self.assertTrue(all(item["before"] and item["after"] and item["reasons"] for item in report["candidates"]))
         self.assertEqual(report, self.impact())
         self.assertEqual(sources, source_bytes(self.root))
+
+    def test_requirement_change_reaches_ux_specification_and_its_dependents(self):
+        write_artifact(self.root, id="UXS-001", kind="ux-specification",
+                       upstream=[DELIVERY[0]], acceptance_ids=("UXS-001-AC-01",),
+                       relative_path="ux-design/UXS-001.md")
+        write_artifact(self.root, id="SR-002", kind="software-requirement",
+                       upstream=["sample/CTX-001/UXS-001#uxs-001-ac-01"],
+                       acceptance_ids=("SR-002-AC-01",),
+                       relative_path="software-requirements/SR-002.md")
+        git(self.root, "add", "--", ".")
+        git(self.root, "commit", "--quiet", "-m", "Design specification baseline")
+        base = git(self.root, "rev-parse", "HEAD")
+        self.replace("stakeholder-requirements/REQ-001.md",
+                     "A valid member can complete a loan", "A valid member can renew a loan")
+        report = self.impact(base)
+        candidates = {item["key"]: item for item in report["candidates"]}
+        self.assertIn("sample/CTX-001/UXS-001", candidates)
+        self.assertIn("sample/CTX-001/SR-002", candidates)
+        self.assertEqual(DELIVERY[0], candidates["sample/CTX-001/UXS-001"]["reasons"][0]["reference"])
+        self.assertEqual("sample/CTX-001/UXS-001#uxs-001-ac-01",
+                         candidates["sample/CTX-001/SR-002"]["reasons"][0]["reference"])
 
     def test_deleted_source_and_removed_dependency_do_not_erase_old_chain(self):
         (self.root / "domain-model/DM-001.md").unlink()

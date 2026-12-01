@@ -22,7 +22,7 @@ import unicodedata
 
 HOOKS = ("pre-commit", "commit-msg")
 MANAGED_DIRS = {
-    "domain-model", "stakeholder-requirements", "software-requirements",
+    "domain-model", "stakeholder-requirements", "ux-design", "software-requirements",
     "user-stories", "architecture", "verification",
 }
 MANAGED_FILES = {"bc-config.yaml", "model-sources.yaml", "model.yaml", "model.json"}

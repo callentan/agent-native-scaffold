@@ -16,7 +16,7 @@ targets: []
 
 | Field | Content |
 |---|---|
-| Source reading navigation, baselines, and derivation rationale | TBD: original text and versions of the actual REQ/UC/INV/CAP/QAS, and which facts support this specification |
+| Source reading navigation, baselines, and derivation rationale | TBD: original text and versions of the actual REQ/UC/INV/CAP/QAS/UXS, and which facts support this specification |
 | Standalone maintenance task basis (when applicable) | TBD: location, completion conditions, and authorization of the actual request/issue; do not invent an artifact identity |
 | Owning context and business boundaries | TBD |
 | Explanation of related domain concepts and rules | TBD: navigation to the original text and applicability; do not copy the rule text |
@@ -35,7 +35,7 @@ The frontmatter `upstream` is the only place for declared upstream relationships
 | Rejection condition: TBD | TBD | TBD | TBD |
 | Error or invalid input: TBD | TBD | TBD | TBD |
 
-UCs provide paths, INVs explain source-rule constraints, CAPs/contexts describe responsibilities, and QASs provide sourced quality criteria; adopt only the inputs this task needs and can read. When policies for errors, concurrency, failure, or side effects are missing, ask about each one; do not fill them in with common implementations.
+UCs provide paths, INVs explain source-rule constraints, CAPs/contexts describe responsibilities, QASs provide sourced quality criteria, and a UXS lists the interface states to cover; adopt only the inputs this task needs and can read. When policies for errors, concurrency, failure, or side effects are missing, ask about each one; do not fill them in with common implementations.
 
 <a id="interfaces"></a>
 ## Interface and responsibility agreements (when applicable)
