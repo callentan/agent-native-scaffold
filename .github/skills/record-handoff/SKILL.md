@@ -60,6 +60,7 @@ Fill in the log form section by section.
    - Write the full IDs of uncovered or dangling acceptance criteria, the affected artifacts, entry points for current applicability pending re-review, and `not-run` actions with their reasons.
    - Check the sources with [verify-change](../verify-change/SKILL.md).
    - Keep old results and their original baselines.
+   - Note any friction with a method or rule and the change you propose, so that a recurring problem improves the method instead of being worked around again.
 6. Under "Blockers and next steps":
    - Write who must supply what, the inputs and authorization prerequisites for the next step, and the Git/evidence/external state that whoever takes over must recheck.
    - Note the limitations of reports that exist only on this machine. Do not call them cross-machine evidence.

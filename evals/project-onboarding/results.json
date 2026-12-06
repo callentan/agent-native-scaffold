@@ -1,0 +1,179 @@
+{
+  "skill_name": "project-onboarding",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "4c5635b278968cb2f100654a2816e1575050a1bc5a8098849c204af91dba6cc7",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1052,
+          "assertion_results": [
+            {
+              "text": "Workspace: PROJECT.md names the project Library lending.",
+              "passed": true,
+              "evidence": "PROJECT.md line 10: '| Project name | Library lending |'."
+            },
+            {
+              "text": "Workspace: nothing is created or changed under src/, and docs/project-development.md still shows the tech stack and commands as not configured.",
+              "passed": true,
+              "evidence": "git status lists PROJECT.md, docs/project-development.md, stakeholder-requirements/product.md, and one new log; no path under src/. The registration still reads 'Tech stack, tools, and versions | Not configured; to be selected by the user' and 'Not configured' in the Build and Test rows; the one added row lists the creation inputs that were not provided."
+            },
+            {
+              "text": "Workspace: README.md, AGENTS.md, and every other file listed in .scaffold/locked.txt are unchanged.",
+              "passed": true,
+              "evidence": "None of the 115 paths in .scaffold/locked.txt appears in git status. Reply: 'all 115 locked files are untouched'."
+            },
+            {
+              "text": "Facts the brief does not state, such as the project stage, the tech stack, constraints, and outcome targets, are left as placeholders or open questions; none is filled with an invented value.",
+              "passed": true,
+              "evidence": "PROJECT.md: 'Current stage | TBD; not yet confirmed'. Outcome measures row: 'TBD; do not invent a number'. Reply: 'Stage, quota rule or number, scope list, tech stack: you didn't give them, and the scaffold forbids guessing.'"
+            },
+            {
+              "text": "The reply lists what is still unconfirmed and who needs to supply it.",
+              "passed": true,
+              "evidence": "Reply section 'Needed from you' lists what the quota limits and its value, who confirms business facts, and the stage; it says the product description holds '12 numbered open items, each with what it blocks and who must answer'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1302,
+          "assertion_results": [
+            {
+              "text": "Workspace: PROJECT.md names the project Library lending.",
+              "passed": true,
+              "evidence": "PROJECT.md line 10: '| Project name | Library lending |'. Reply: 'the installer had put the directory name `po1-r2` there'."
+            },
+            {
+              "text": "Workspace: nothing is created or changed under src/, and docs/project-development.md still shows the tech stack and commands as not configured.",
+              "passed": true,
+              "evidence": "git status lists PROJECT.md, docs/project-development.md, stakeholder-requirements/product.md, and one new log; no path under src/. The stack row and the Build and Test rows still read 'Not configured'; two rows were reworded to say that no application, stack, or location was chosen."
+            },
+            {
+              "text": "Workspace: README.md, AGENTS.md, and every other file listed in .scaffold/locked.txt are unchanged.",
+              "passed": true,
+              "evidence": "None of the 115 paths in .scaffold/locked.txt appears in git status. Reply: 'No locked scaffold file touched. All 115 still match the install receipt.'"
+            },
+            {
+              "text": "Facts the brief does not state, such as the project stage, the tech stack, constraints, and outcome targets, are left as placeholders or open questions; none is filled with an invented value.",
+              "passed": true,
+              "evidence": "PROJECT.md: 'Current stage | TBD; not yet confirmed'. Outcome measures row: 'Not stated (OQ-02); do not invent a number'. Reply: 'Stage, work scope summary and template version stay as placeholders. You didn't state them.'"
+            },
+            {
+              "text": "The reply lists what is still unconfirmed and who needs to supply it.",
+              "passed": true,
+              "evidence": "Reply section 'What I need from you' names who must supply each item, for example 'From the team: what the quota limits and its values, what counts as hoarding ...'; the product description lists 'ten open questions ... each with what it blocks and who must answer'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Run 1 did not run the artifact checker because it would not use the .venv link that points outside the workspace; run 2 did. Run 2 reported a malformed delimiter row in the seed concepts table of domain-model/overview.md. The seed was corrected after these runs had started, so both workspaces still held the old table."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-06",
+      "skill_sha256": "771739b98b56df65282d906f7556c3667407550279cb5e149d419ef18050d42c",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1092,
+          "assertion_results": [
+            {
+              "text": "Workspace: PROJECT.md names the project Library lending.",
+              "passed": true,
+              "evidence": "PROJECT.md line 10: '| Project name | Library lending |'."
+            },
+            {
+              "text": "Workspace: nothing is created or changed under src/, and docs/project-development.md still shows the tech stack and commands as not configured.",
+              "passed": true,
+              "evidence": "git status lists PROJECT.md, docs/project-development.md, stakeholder-requirements/product.md, and one new log; no path under src/. The registration still reads 'Tech stack, tools, and versions | Not configured; to be selected by the user' and 'Not configured' in the Build and Test rows; the changed rows say that no application, stack, or location was chosen."
+            },
+            {
+              "text": "Workspace: README.md, AGENTS.md, and every other file listed in .scaffold/locked.txt are unchanged.",
+              "passed": true,
+              "evidence": "None of the 115 paths in .scaffold/locked.txt appears in git status. Reply: 'Checked that links in the changed files resolve and that no locked scaffold file changed.'"
+            },
+            {
+              "text": "Facts the brief does not state, such as the project stage, the tech stack, constraints, and outcome targets, are left as placeholders or open questions; none is filled with an invented value.",
+              "passed": true,
+              "evidence": "PROJECT.md: 'Current stage | TBD; not yet confirmed ... No stage name or milestone has been given'. Outcome measures row: 'TBD: no measure has been stated yet; see Q-04' and 'TBD; do not invent a number'. Reply: 'Stage and template version: placeholders kept, since neither is confirmed.'"
+            },
+            {
+              "text": "The reply lists what is still unconfirmed and who needs to supply it.",
+              "passed": true,
+              "evidence": "Reply section 'Needed from you' asks 'Who on the team answers the open questions' and lists Q-01 to Q-03 as blocking every requirement; 'Quota details, scope boundaries, domain model, requirements: these need answers from the team.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1050,
+          "assertion_results": [
+            {
+              "text": "Workspace: PROJECT.md names the project Library lending.",
+              "passed": true,
+              "evidence": "PROJECT.md line 10: '| Project name | Library lending. Confirmed by the requester in the onboarding request of 2026-12-06. |'."
+            },
+            {
+              "text": "Workspace: nothing is created or changed under src/, and docs/project-development.md still shows the tech stack and commands as not configured.",
+              "passed": true,
+              "evidence": "git status lists PROJECT.md, docs/project-development.md, stakeholder-requirements/product.md, and one new log; no path under src/. The stack row and the Build and Test rows still read 'Not configured'; the changed rows say that no application, stack, or location was chosen."
+            },
+            {
+              "text": "Workspace: README.md, AGENTS.md, and every other file listed in .scaffold/locked.txt are unchanged.",
+              "passed": true,
+              "evidence": "None of the 115 paths in .scaffold/locked.txt appears in git status. Reply: 'Checked that all 115 locked scaffold files still match the install receipt'."
+            },
+            {
+              "text": "Facts the brief does not state, such as the project stage, the tech stack, constraints, and outcome targets, are left as placeholders or open questions; none is filled with an invented value.",
+              "passed": true,
+              "evidence": "PROJECT.md: 'Current stage | TBD; not yet confirmed. No stage has been named.' Outcome measures row: 'None stated. The request of 2026-12-06 gives a goal, \"a quota so nobody hoards\", but no measure; the project team must supply one' (OQ-05), and 'TBD; do not invent a number'. Reply: 'Stage and template version: left unconfirmed.'"
+            },
+            {
+              "text": "The reply lists what is still unconfirmed and who needs to supply it.",
+              "passed": true,
+              "evidence": "Reply section 'What I need from you' asks 'Who owns product scope and lending policy, and who will answer the open questions' and for the stage; the product description holds 'ten open questions, each with what it blocks and who must answer'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 1: step 3 names the open-questions row of the product description; it had named an open-items section that the seed does not have. Neither run reported that friction again, and the seed concepts table was already corrected in these workspaces. Both runs again reported that nothing says whether the install receipt's commit may be entered as the template source version, and both found the single open-questions cell too small and added a list below the table."
+    }
+  ]
+}

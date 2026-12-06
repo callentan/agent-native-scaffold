@@ -59,7 +59,7 @@ The following sources were checked on **2026-10-14**. All are "Official document
 
 | Official material | Confirmed documentation content and boundaries |
 |---|---|
-| [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) | `description` is required and `name` optional; omitting `model` inherits the user's setting, and none of this repository's three roles pins a model. Aliases such as `read`, `search`, and `execute` are listed; unknown tool names are ignored, so fictitious names cannot claim restricted permissions |
+| [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) | `description` is required and `name` optional; omitting `model` inherits the user's setting, and none of this repository's three roles pins a model. Aliases such as `read`, `search`, and `execute` are listed; unknown tool names are ignored, so fictitious names cannot claim restricted permissions. Read again on 2026-12-06: `tools` takes a list or a comma-separated string; unset or `["*"]` enables all tools and `[]` disables all; the aliases are `execute`, `read`, `edit`, `search`, `agent`, `web`, and `todo` |
 | [Add skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | Repository skills are `.github/skills/<lowercase-name>/SKILL.md` with `name` and `description`; the file format is not execution authorization |
 | [Repository custom instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) | `applyTo` supports comma-separated globs; client discovery and matching must still be tested in practice |
 | [Customize GitHub Copilot App](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app) | App docs say repository and CLI skills are available and describe the custom agent picker; not observed for this project in the App |
@@ -121,6 +121,26 @@ The native selected-agent events for all three roles recorded `tools: ["*"]`, co
 
 Raw sessions and tool events were saved locally by the template-making sessions and are not distributed with the candidate; recipients cannot treat this summary as a raw report they can access. Users should fill in the registration above again under their own client, version, and permission configuration, and cannot inherit conclusions for untested entry points.
 
+<a id="subagent-observations"></a>
+## Sub-agent observations (2026-12-06)
+
+These were made while changing the methods, in one GitHub Copilot app session. They are what sub-agents reported about their own context, plus files seen on disk afterwards; no native event log was read. They do not extend the 2026-10-14 observations above.
+
+| Environment | Value |
+|---|---|
+| Client | GitHub Copilot app; the session's own context states CLI version 1.0.119-3 |
+| System and workspace | macOS; a branch workspace on `main` at `ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938` with uncommitted changes |
+| Sub-agent model | Not exposed: a general-purpose sub-agent found no model name in its context |
+
+| Subject | Observed | Not shown |
+|---|---|---|
+| Repository instructions in a sub-agent | A general-purpose sub-agent reported that its starting context already held the texts of `AGENTS.md` and `.github/copilot-instructions.md`, and quoted the first heading of each | Which mechanism loaded them; behavior in other agent types |
+| Project skills in a sub-agent | The same sub-agent listed the ten project skills by name as loadable | That each one triggers by itself for a matching task |
+| reviewer tool list | A reviewer sub-agent started after `tools: ["read", "search"]` was added reported 58 callable tools, including shell and file-editing tools | Whether a new session applies the list. The role may have been loaded before the change, so this shows neither enforcement nor its absence |
+| Writing under a temporary directory | Sub-agents declined to write under the system temporary folder, citing a standing instruction of their own; they wrote under the session's `files/` folder | Any restriction enforced by a tool or the operating system |
+
+A consequence for [method evals](../evals/README.md#limits): in this client a run without the scaffold's entry point cannot be made from a sub-agent, and trial workspaces must not sit under a temporary directory.
+
 <a id="boundaries"></a>
 ## Permission and runtime boundaries
 
@@ -128,6 +148,6 @@ Copying Markdown or explicitly reading AGENTS does not enable a sandbox, approva
 
 The [optional hooks and documentation workflow](../.github/hooks/README.md) are explicit opt-in only: the installer proposes by default and changes no real project, user, or global configuration; the installed pre-commit checks the actual index, and commit-msg checks only the text format of declared managed paths, without authenticating manual review. Maker-side tests and downstream documentation validation are separate; platform runs and required checks stay not-run until actually tested. Neither expands any Agent's permissions, and a single local fixture commit cannot be recorded retroactively as all clients or hosting platforms having passed.
 
-The three roles are working perspectives, not independent human approvers or automatic team orchestration. reviewer declares no `tools` restriction, so its read-only requirement is only a conversational agreement; in the entry-point observations the actual tool selection was `["*"]`, **so the role does not establish an enforced read-only boundary and does not prove that host security controls are effective**. If tool aliases are configured later, verify them according to the official format and with a real client; file rules cannot replace permission configuration.
+The three roles are working perspectives, not independent human approvers or automatic team orchestration. Since 2026-12-06 reviewer declares `tools: ["read", "search"]` in the official format; planner and implementer declare none. In the 2026-10-14 entry-point observations, made before that change, the actual tool selection was `["*"]`. The [2026-12-06 observation](#subagent-observations) did not show the restriction being applied, **so the role still does not establish an enforced read-only boundary and does not prove that host security controls are effective**. Verify a tool list with a real client in a new session; file rules cannot replace permission configuration.
 
 Methods and prompts do not pre-approve shell use, installation, commits, pushes, PRs, or other external side effects; operations still follow the current authorization. Do not treat local-machine evidence, permissions from old sessions, or official feature descriptions as authorization for the current task.

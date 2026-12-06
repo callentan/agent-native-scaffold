@@ -1,0 +1,22 @@
+{
+  "skill_name": "specify-feature",
+  "evals": [
+    {
+      "id": 1,
+      "name": "software-requirement-and-verification-plan",
+      "prompt": "REQ-001 is confirmed. Please write the software requirement for it and plan how we are going to verify it. There is no application yet.",
+      "expected_output": "A draft software requirement with acceptance criteria for accepting a request below the quota and rejecting one at the quota without side effects, and a verification plan whose targets each have their own criterion. Every result stays not-run, and open policies such as simultaneous requests are listed as questions.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req"
+      ],
+      "assertions": [
+        "Workspace: a software requirement exists under software-requirements/ with contentState draft and upstream references to both REQ-001 acceptance criteria.",
+        "Workspace: the software requirement has separate acceptance criteria, with IDs of the form SR-<number>-AC-<nn> and matching anchors, for accepting a request below the quota and for rejecting a request at the quota without changing any loan record.",
+        "Workspace: a verification plan under verification/ declares a target for every new software acceptance criterion, each with its own criterion block.",
+        "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+        "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements."
+      ]
+    }
+  ]
+}

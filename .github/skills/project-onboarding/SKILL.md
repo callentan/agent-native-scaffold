@@ -38,7 +38,7 @@ A reminder of the steps below, not a replacement for them. Tick each item before
    - When a version has no basis, keep the original placeholder.
    - Details of goals, users, scope, and constraints belong in the [product description](../../../stakeholder-requirements/product.md#product). Do not keep a second copy in the README.
 3. Record each gap under the stage it affects.
-   - Questions that affect current materials or business decisions → the open-items section of the product description, with the blocked scope noted.
+   - Questions that affect current materials or business decisions → the open-questions row of the product description, with the blocked scope noted.
    - Inputs that only affect later coding → the [development registration](../../../docs/project-development.md#project-registration) and its [gaps section](../../../docs/project-development.md#troubleshooting).
    - Documentation-only tasks may continue.
 4. Decide whether business modeling applies.
@@ -63,9 +63,9 @@ A reminder of the steps below, not a replacement for them. Tick each item before
 
 Formal content goes, as needed, to:
 
-- Confirmed project registration → the root `README.md`.
+- Confirmed project registration → the root `PROJECT.md`.
 - Product details and current-stage open items → `stakeholder-requirements/product.md`.
-- Coding-stage inputs and gaps → `docs/development.md`.
+- Coding-stage inputs and gaps → `docs/project-development.md`.
 - Handoff → `logs/YYYY-MM-DD-<task>-<session>.md`. For log fields, see the [log guide](../../../logs/README.md#recording).
 
 Existing projects keep their actual material locations.

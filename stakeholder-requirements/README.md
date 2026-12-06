@@ -10,6 +10,7 @@ This directory holds product scope, stakeholder requirements (REQ), and quality 
 3. Write one business need, its applicable scope, non-goals, and observable business acceptance. Reference domain rules instead of duplicating their values or text; the acceptance states the conditions and method for judging that the goal is met.
 4. Give each acceptance criterion a full ID and a stable ASCII anchor, for example `REQ-NNN-AC-01` with `req-nnn-ac-01`. Number each criterion individually and keep its ID when the wording changes; a withdrawn criterion keeps its change basis, and its old number is never reused.
 5. Follow the [verification guide](../verification/README.md#coverage-check): start from all acceptance criteria to find business acceptance VTs. Passing SR tests do not automatically prove that REQ business acceptance has passed.
+6. When the need is judged by an outcome in use, list the measure in the product description's [outcome measures](product.md#outcomes) and state its target in an acceptance criterion of the REQ or of a [QAS](#quality-inputs). While no target has been given, the measure stays listed with its open question and gets no criterion. The measured values belong to the VT that targets that criterion, not to the REQ.
 
 Links between formal files take this form; it illustrates syntax only and is not an existing requirement:
 

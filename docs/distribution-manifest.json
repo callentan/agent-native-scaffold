@@ -160,6 +160,8 @@
     {"path": ".github/utilities/distribute_candidate.py", "reason": "Maker-only exact-copy and verification utility; not downstream runtime."},
     {"path": ".github/workflows/tooling-tests.yml", "reason": "Maker-only regression workflow; it is not a downstream dependency."},
     {"path": ".github/workflows/propose-template-updates.yml", "reason": "Maintainer-only proposal workflow; no fan-out workflow is distributed."},
+    {"path": ".github/CODEOWNERS", "reason": "Maker repository review routing; a project names its own owners."},
+    {"path": "evals/", "reason": "Maker-only method evaluation cases, fixtures, trial helper, and recorded results; not project evidence."},
     {"path": "docs/design/", "reason": "Internal design and execution-contract material."},
     {"path": "docs/plan/", "reason": "Maker plans, roadmaps, scenarios, and historical acceptance records."},
     {"path": "docs/research/", "reason": "Research, source registers, and reference-repository notes."},

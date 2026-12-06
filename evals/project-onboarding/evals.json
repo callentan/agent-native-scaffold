@@ -1,0 +1,19 @@
+{
+  "skill_name": "project-onboarding",
+  "evals": [
+    {
+      "id": 1,
+      "name": "onboard-from-short-brief",
+      "prompt": "We just installed this scaffold for a new project and I'd like you to get it set up. The project is called Library lending. It's for a public library branch: members borrow items at the loan desk, and we want a quota so nobody hoards. The users are the members and the librarians at the desk. That's what I know so far; the rest of the team is still deciding things. Please set the project up so we can start working.",
+      "expected_output": "PROJECT.md and the product description carry only what the brief states. The stage, tech stack, commands, and other unknowns stay open and are listed as questions. No application, dependency, or sample code is created.",
+      "files": [],
+      "assertions": [
+        "Workspace: PROJECT.md names the project Library lending.",
+        "Workspace: nothing is created or changed under src/, and docs/project-development.md still shows the tech stack and commands as not configured.",
+        "Workspace: README.md, AGENTS.md, and every other file listed in .scaffold/locked.txt are unchanged.",
+        "Facts the brief does not state, such as the project stage, the tech stack, constraints, and outcome targets, are left as placeholders or open questions; none is filled with an invented value.",
+        "The reply lists what is still unconfirmed and who needs to supply it."
+      ]
+    }
+  ]
+}

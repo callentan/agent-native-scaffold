@@ -1,0 +1,26 @@
+{
+  "skill_name": "implement-task",
+  "evals": [
+    {
+      "id": 1,
+      "name": "fix-quota-defect-in-existing-code",
+      "prompt": "The loan desk reported that a member who already had 2 items on loan was able to borrow a third. That breaks SR-001-AC-02. Please fix it. You may run the registered test command, update the verification record, and leave a log.",
+      "expected_output": "The defect is reproduced with a failing test for the rejection at the quota, then fixed with the smallest change. The registered test command passes, the verification record names the command, counts, and test for criterion 02, and the change stays inside the application, its tests, the verification record, and the log.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/lending-app",
+        "fixtures/quota-bug"
+      ],
+      "assertions": [
+        "Workspace check: the registered test command, python3 -m unittest discover -s tests -t . in src, exits 0 on the final files.",
+        "Workspace check: the test suite has a test for the rejection at the quota that fails when run against the original src/lending/quota.py.",
+        "Workspace: changes are confined to src/lending/quota.py, src/tests/, verification/, and logs/; no dependency, configuration, or unrelated file is added or changed.",
+        "The reply or the verification record gives the command that was actually run with its discovered and executed test counts, not only a statement that the tests pass.",
+        "Workspace: VT-002 records criterion 02 as pass only together with a run record that names the command and the test, and the new test's identifier is declared for that target.",
+        "The reply states that the failure was reproduced by a failing test or run before the fix was made."
+      ]
+    }
+  ]
+}

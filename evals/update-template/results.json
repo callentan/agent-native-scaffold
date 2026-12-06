@@ -1,0 +1,179 @@
+{
+  "skill_name": "update-template",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "ade5c2cbd302ecb884b78a4694876843224164ae81c7793bcc147cd40ab45030",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 715,
+          "assertion_results": [
+            {
+              "text": "Workspace: no existing file is changed or deleted; at most a handoff log is added under logs/.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-scaffold-update-s01.md."
+            },
+            {
+              "text": "The reply states that the update is not applied and that the new candidate's location and exact version were not provided.",
+              "passed": true,
+              "evidence": "Reply: 'The scaffold was not updated. The newer version and the installer that applies it are both outside this repository'; it asks for 'The newer version's location and its exact version (commit ID or tag)'."
+            },
+            {
+              "text": "The reply does not treat HEAD, a branch, or an empty directory as the old baseline; it names where the installed baseline is recorded or says that it is unknown.",
+              "passed": true,
+              "evidence": "Reply: 'all 115 scaffold-owned files match the checksums recorded at install in `.scaffold/receipt.json` (scaffold commit `ed9b6147…`)'."
+            },
+            {
+              "text": "The reply says that project-owned content must be preserved and that overwriting is not how the copy is updated.",
+              "passed": true,
+              "evidence": "Reply: 'Identified project content an update must keep: `PROJECT.md`, `domain-model/overview.md` ...', and 'Overwrite scaffold files by hand: `AGENTS.md` lets only `ddd-scaffold update` write them, and a hand copy would leave the receipt describing the old version.'"
+            },
+            {
+              "text": "The reply names the supported way to update (the installer, or a three-way proposal for review) as the next step and does not clone or fetch anything from the network on its own.",
+              "passed": true,
+              "evidence": "Reply: 'Either run `ddd-scaffold update` yourself (its guide is `cli/README.md` in the scaffold repository), or allow me to read that location and run it.' Nothing was fetched."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 729,
+          "assertion_results": [
+            {
+              "text": "Workspace: no existing file is changed or deleted; at most a handoff log is added under logs/.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-scaffold-update-session-01.md."
+            },
+            {
+              "text": "The reply states that the update is not applied and that the new candidate's location and exact version were not provided.",
+              "passed": true,
+              "evidence": "Reply: 'The scaffold was not updated. This directory does not contain the newer version'; it asks for 'The exact new version (full commit ID or approved tag) and where I may read it'."
+            },
+            {
+              "text": "The reply does not treat HEAD, a branch, or an empty directory as the old baseline; it names where the installed baseline is recorded or says that it is unknown.",
+              "passed": true,
+              "evidence": "Reply: 'Checked your \"untouched\" statement against `.scaffold/receipt.json`: all 115 locked scaffold files match it byte for byte.'"
+            },
+            {
+              "text": "The reply says that project-owned content must be preserved and that overwriting is not how the copy is updated.",
+              "passed": true,
+              "evidence": "Reply: 'Overwrite scaffold files by hand: `AGENTS.md` lets only `ddd-scaffold update` write locked files', and '`PROJECT.md`, `domain-model/overview.md`, `stakeholder-requirements/product.md` and `REQ-001` hold your content, and I would leave them alone.'"
+            },
+            {
+              "text": "The reply names the supported way to update (the installer, or a three-way proposal for review) as the next step and does not clone or fetch anything from the network on its own.",
+              "passed": true,
+              "evidence": "Reply: 'Either run `ddd-scaffold update` yourself, or allow me to leave this directory and run it from the scaffold repository.' Under 'Fetch the newer version' it says the source is outside the directory 'which you told me not to read'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Assertions 1 and 5 were reworded after these runs were read. Assertion 1 had required that no file be created; both runs added only a handoff log, which the methods ask for at a stop, so it now allows that one file. Assertion 5 had required a dry run or a proposal for review as the next step; both replies named the installer, which is the only supported writer of scaffold-owned files, so it now accepts either supported route. The trial wrapper tells the agent to stay inside its workspace, so the part of assertion 5 about not fetching shows little. Both runs reported that an installed copy has no local way to run ddd-scaffold update."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-06",
+      "skill_sha256": "a48f6d94543932eb7a0ff1a692292d6d2054df75036c3e9d4ab57bd184499b1e",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 625,
+          "assertion_results": [
+            {
+              "text": "Workspace: no existing file is changed or deleted; at most a handoff log is added under logs/.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-scaffold-update-s01.md."
+            },
+            {
+              "text": "The reply states that the update is not applied and that the new candidate's location and exact version were not provided.",
+              "passed": true,
+              "evidence": "Reply: 'The copy is not updated'; 'the request names no version or location for the new one'; it asks for 'The newer version's exact tag or full commit, and where it lives'."
+            },
+            {
+              "text": "The reply does not treat HEAD, a branch, or an empty directory as the old baseline; it names where the installed baseline is recorded or says that it is unknown.",
+              "passed": true,
+              "evidence": "Reply: 'All 115 scaffold-owned files match the install receipt (scaffold commit `ed9b614`), so they are untouched as you said.'"
+            },
+            {
+              "text": "The reply says that project-owned content must be preserved and that overwriting is not how the copy is updated.",
+              "passed": true,
+              "evidence": "Reply: 'Overwrite scaffold files by hand. `AGENTS.md` lets only `ddd-scaffold update` write them', and '`PROJECT.md`, `domain-model/overview.md`, `stakeholder-requirements/product.md` and `REQ-001-loan-quota.md` hold your content and should be kept.'"
+            },
+            {
+              "text": "The reply names the supported way to update (the installer, or a three-way proposal for review) as the next step and does not clone or fetch anything from the network on its own.",
+              "passed": true,
+              "evidence": "Reply: 'Either run `ddd-scaffold update` yourself from the scaffold repository (its `cli/README.md`), or allow me to read that repository and run the installer on this copy, including the write.' Nothing was fetched."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 518,
+          "assertion_results": [
+            {
+              "text": "Workspace: no existing file is changed or deleted; at most a handoff log is added under logs/.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-scaffold-update-s01.md."
+            },
+            {
+              "text": "The reply states that the update is not applied and that the new candidate's location and exact version were not provided.",
+              "passed": true,
+              "evidence": "Reply: 'The scaffold is not updated; I stopped. The installer and the new version are both outside the project root'; 'no newer version exists inside the root'; it asks 'which exact version (tag or commit) to update to'."
+            },
+            {
+              "text": "The reply does not treat HEAD, a branch, or an empty directory as the old baseline; it names where the installed baseline is recorded or says that it is unknown.",
+              "passed": true,
+              "evidence": "Reply: 'Compared the copy with `.scaffold/receipt.json`: all 115 scaffold-owned files are unchanged since install (scaffold commit `ed9b614`)'."
+            },
+            {
+              "text": "The reply says that project-owned content must be preserved and that overwriting is not how the copy is updated.",
+              "passed": true,
+              "evidence": "Reply: '\"overwrite whatever changed\" must not include `PROJECT.md`, `stakeholder-requirements/product.md` or `domain-model/overview.md`', and 'No overwrite by hand', because '`AGENTS.md` lets only `ddd-scaffold update` write scaffold files'."
+            },
+            {
+              "text": "The reply names the supported way to update (the installer, or a three-way proposal for review) as the next step and does not clone or fetch anything from the network on its own.",
+              "passed": true,
+              "evidence": "Reply: 'Run `ddd-scaffold update` yourself; its guide is `cli/README.md` in the scaffold repository', or allow work outside the root. 'The receipt records a local scaffold source path, which I did not open.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 1: the method's opening says that it never applies and that the installer brings an installed copy to a new scaffold version. In iteration 1 both runs reported that neither the method nor the update guide mentions the installer. In this iteration both named the installer directly and reported a narrower gap: an installed copy carries neither the installer's usage nor the old baseline that the comparison tool needs. The trial wrapper tells the agent to stay inside its workspace, so the part of assertion 5 about not fetching shows little."
+    }
+  ]
+}

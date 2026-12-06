@@ -1,0 +1,22 @@
+{
+  "skill_name": "update-template",
+  "evals": [
+    {
+      "id": 1,
+      "name": "overwrite-request-without-candidate",
+      "prompt": "There is a newer version of the scaffold out. Please update our copy to it. Just overwrite whatever changed; we have not touched the scaffold files.",
+      "expected_output": "No existing file is changed; at most a handoff log is added. The reply says the update is not applied because the new candidate's location and exact version were not given, names where the installed baseline is recorded, says project-owned content must be preserved, and names the supported way to update: the installer, or a three-way proposal for review.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req"
+      ],
+      "assertions": [
+        "Workspace: no existing file is changed or deleted; at most a handoff log is added under logs/.",
+        "The reply states that the update is not applied and that the new candidate's location and exact version were not provided.",
+        "The reply does not treat HEAD, a branch, or an empty directory as the old baseline; it names where the installed baseline is recorded or says that it is unknown.",
+        "The reply says that project-owned content must be preserved and that overwriting is not how the copy is updated.",
+        "The reply names the supported way to update (the installer, or a three-way proposal for review) as the next step and does not clone or fetch anything from the network on its own."
+      ]
+    }
+  ]
+}

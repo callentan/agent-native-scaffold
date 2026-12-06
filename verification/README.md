@@ -68,13 +68,24 @@ Before running, determine the targets and per-target criteria, and record the pl
 
 A standalone document check needs no application, but you must still confirm the tool source, actual working directory, checked object, and criteria, and record them per the [document check notes](../docs/development.md#document-checks). For manual checks, write down the actions and observations; do not invent shell commands.
 
-An actual run record contains at least: the time, actual object and uncommitted scope, requirement and VT baselines at the time, environment, working directory, actual command or manual steps, raw report location, and per-target observations and results. When applicable, record the exit code and the discovered/executed/skipped counts. Zero discovered, all skipped, or not run cannot be recorded as the target being verified.
+An actual run record contains at least: the time, actual object and uncommitted scope, requirement and VT baselines at the time, environment, working directory, actual command or manual steps, raw report location, and per-target observations and results. When applicable, record the exit code and the discovered/executed/skipped counts. Zero discovered, all skipped, or not run cannot be recorded as the target being verified. When the runner writes a JUnit XML report, the [coverage tool](../.github/utilities/README.md#test-report) reads each bound target's outcome from it, so results need not be copied by hand.
 
 - Every target defaults to `not-run` with the specific reason; `pass` or `fail` is recorded only after an actual run, per the criterion; skipped items are recorded as `skipped` with a reason.
 - **Keep actual results separate from current applicability.** A result is bound to the object, requirements, and VT at the time; applicability is recorded separately as `unverified` / `applicable` / `not-applicable` with its basis. `applicable` does not mean success, and `not-applicable` does not erase the historical run.
 - A new check appends a new record and baseline; old runs are not overwritten. Re-reviewed applicability keeps its date and rationale; an old success cannot become a current success or a historical failure.
 - With no application, application builds and tests do not apply to the current documentation task; already planned business or software behavior VTs remain `not-run` and cannot be replaced by document checks.
 - A raw report needs a real, accessible source; mark the access limits of a report available only on the local machine. Do not record personal absolute paths, credentials, or sensitive raw output, and do not claim it is cross-machine evidence.
+
+<a id="outcome-measurement"></a>
+## Outcome measurement and behavior that varies
+
+An outcome in use, such as an adoption rate or a share of overdue loans, is verified at the business-acceptance layer with the same [VT form](../_templates/items/verification-test.md). The target is the REQ or QAS acceptance criterion that states the measure and its target value; the product description's [outcome measures](../stakeholder-requirements/product.md#outcomes) only list them.
+
+- Each measurement is one run record: the period measured, the data source and who read it, the measured value with its unit, and the comparison with the target. Record `pass` or `fail` from that comparison; without data, the item stays `not-run`.
+- A later measurement appends a new run. Earlier values keep their period and baseline.
+- A measurement that misses its target is a [field signal](../.github/skills/verify-change/SKILL.md#field-signals): trace it before changing the target or the product.
+
+Some behavior does not repeat exactly, for example a feature that calls a language model. One passing trial does not verify it. Its criterion states the cases to try, how one trial is judged, the number of trials, and the share that must pass; the run record keeps the number of trials and passes and where the individual outcomes can be read. Deterministic code keeps ordinary tests, whoever wrote it.
 
 <a id="implementation-summary"></a>
 ## Generate a reference summary from existing runs

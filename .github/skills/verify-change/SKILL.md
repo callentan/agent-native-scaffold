@@ -1,11 +1,11 @@
 ---
 name: verify-change
-description: Use when assessing acceptance coverage or domain and BC artifacts, querying the current inventory, reviewing open questions and backlog evidence, checking semantic impact and result applicability after a rule or baseline change, or recording authorized verification runs. Not for planning verification (use specify-feature) or handing off a task (use record-handoff).
+description: Use when assessing acceptance coverage or domain and BC artifacts, querying the current inventory, reviewing open questions and backlog evidence, checking semantic impact and result applicability after a rule or baseline change, routing a defect, incident, or feedback from use, or recording authorized verification runs. Not for planning verification (use specify-feature) or handing off a task (use record-handoff).
 ---
 
 # Verify acceptance, impact, and evidence
 
-Use this method to check acceptance coverage, domain artifacts, open questions, semantic impact, and run evidence; record results only when authorized. **Start from the complete list of delivery acceptance criteria; never work backward from existing VTs to infer the scope.** Traceability, actual run, run success, and current applicability are separate conclusions (see [Keep conclusions separate](#conclusions)).
+Use this method to check acceptance coverage, domain artifacts, open questions, semantic impact, signals from use, and run evidence; record results only when authorized. **Start from the complete list of delivery acceptance criteria; never work backward from existing VTs to infer the scope.** Traceability, actual run, run success, and current applicability are separate conclusions (see [Keep conclusions separate](#conclusions)).
 
 ## Checklist
 
@@ -34,9 +34,9 @@ Choose the mode before any activity below. The mode decides which steps you perf
 
 1. Read the check mode and authorization from the task. If authorization for a step is insufficient, see Stop conditions.
 2. Choose the mode:
-   - Read-only review mode: the default for domain reviews, inventory queries, BL reviews, and BC reviews. Running anything or saving a report in these activities requires specific authorization for that task.
+   - Read-only review mode: the default for domain reviews, inventory queries, BL reviews, and BC reviews. Running a project command or saving a report in these activities requires specific authorization for that task.
    - Execution mode: the only mode that performs the authorized checks and recording, following the activity steps below.
-3. In read-only review mode, read existing materials, check evidence, and return findings. Treat every run and write step, including every "Record" line, as a pending action to list. **Do not run verification commands or tools. Do not modify VTs, the index, logs, or other output files.** Report what needs to be run and what is missing. Never fabricate results or approve on behalf of the authorizer.
+3. In read-only review mode, read existing materials, check evidence, and return findings. You may run the [checks an agent may run](../../../docs/development.md#agent-checks); they only read and print. Treat every other run and every write step, including every "Record" line, as a pending action to list. **Do not run project commands or save reports. Do not modify VTs, the index, logs, or other output files.** Report what needs to be run and what is missing. Never fabricate results or approve on behalf of the authorizer.
 
 This mode is a working convention, not a client-enforced permission boundary.
 
@@ -69,7 +69,7 @@ Purpose: confirm that every delivery acceptance criterion in scope has a target 
    - The upstream basis stays in the [SR](../../../software-requirements/README.md#traceability).
    - Target relationships stay in the [VT/scenario target declarations](../../../verification/README.md#domain-scenarios). With adopted metadata, `upstream` / `targets` belong in frontmatter and body criteria are located by `criterionAnchor`; old records keep their original fields.
    - The [verification index](../../../verification/INDEX.md#coverage-index) only registers navigation, baselines, gaps, and reference differences. It copies no acceptance text, reverse mappings, or result table.
-6. When authorized, call `trace_report(root, delivery_ids)` through the [actual coverage interface](../../utilities/README.md#traceability) with the complete step-1 list (never one rebuilt from VTs), tracing back all actual targets and keeping input errors and source locations. Its layer and criterion checks are a mechanical lower bound, not a replacement for steps 2 and 3 and not proof of execution.
+6. When the tool environment is available, call `trace_report(root, delivery_ids)` through the [actual coverage interface](../../utilities/README.md#traceability) with the complete step-1 list (never one rebuilt from VTs), tracing back all actual targets and keeping input errors and source locations. Its layer and criterion checks are a mechanical lower bound, not a replacement for steps 2 and 3 and not proof of execution.
 
 - Return: the full inventory from step 1, the per-target findings from steps 2 to 4, and the exact gaps.
 - Record: authorized results only, at the locations listed under Outputs.
@@ -102,7 +102,7 @@ Purpose: answer a question about which formal objects exist, from the actual fil
 2. Sort the matches stably by path and full identity.
 3. Report "no formal object" and "unreadable" as different conclusions.
 4. For coverage questions, still start from [all acceptance criteria](#coverage). Querying one kind of inventory is not full acceptance coverage.
-5. Run tools only when authorized; read-only review mode runs none. The [parser and formal artifact checker](../../utilities/README.md#artifact-checker) covers metadata, identity, structure, placeholders, and local links, separately from the coverage interface. When authorized, record the explicit root, complete current inventory, optional exact base, actual counts, and read-set digest. `empty` does not count as a pass. When separately authorized to derive or check the model, use the [model interface](../../utilities/README.md#model-export) and [optional local source manifest](../../contracts/README.md#model-sources); the nine views' source states are not business results. Write files only with explicit authorization for new output.
+5. Beyond the [checks an agent may run](../../../docs/development.md#agent-checks), run tools only when authorized. The [parser and formal artifact checker](../../utilities/README.md#artifact-checker) covers metadata, identity, structure, placeholders, and local links, separately from the coverage interface. When authorized, record the explicit root, complete current inventory, optional exact base, actual counts, and read-set digest. `empty` does not count as a pass. When separately authorized to derive or check the model, use the [model interface](../../utilities/README.md#model-export) and [optional local source manifest](../../contracts/README.md#model-sources); the nine views' source states are not business results. Write files only with explicit authorization for new output.
 6. Do not generate a model, backfill artifacts, or create a persistent index.
 
 - Return: the matches, the scope actually read and not read, counts, source versions, and exact gaps; plus the step-5 run details when tools ran under authorization.
@@ -147,7 +147,7 @@ Purpose: check that a BC's derived requirements, design, verification, and gener
 
 Purpose: classify open questions and BLs by their evidence, and recommend closure only where evidence supports it. Read-only by default (see [mode](#review-mode)).
 
-1. Check each item against: the original question; conflicting sources; the impact/blocked scope; the actual accountable owner; and the recorded decision evidence in `domain-model/README.md` or the owning task/log.
+1. Check each item against: the original question; conflicting sources; the impact/blocked scope; the actual accountable owner; and the recorded decision evidence in `domain-model/overview.md` or the owning task/log.
 2. Report the findings in these categories: items still awaiting an answer; items decided but not yet implemented; items with insufficient evidence; items recommendable for closure. These describe this review's findings and do not replace the original status enumeration.
 3. Recommend closure only on locatable and applicable decision/handling evidence. An expired date, a schedule, an implementation constant, complete links, or a self-declared "done" is not enough.
 4. Using the [finding fields](#domain-review), list the residual impact and the acceptance criteria/VTs still to be checked.
@@ -168,10 +168,26 @@ Purpose: before any run, trace what a change to rules, contexts, acceptance crit
 4. Following the [impact guide](../../../verification/README.md#change-impact), list the affected items with their sources, rationale, severity, who needs to confirm what, and the suggested order. Give a rationale for any no-impact judgment. A suggested order is not a change that has been made.
 5. Handle acceptance changes: clarify unconfirmed business changes first, and do not change rules or delete original acceptance criteria on your own. Update acceptance boundaries, error/forbidden side effects, and VT expectations only after confirmation and authorization. Keep regression scenarios that still hold.
 6. Mark old results for re-review: keep old runs' actual results with their original object, requirement, and VT baselines, and append an `unverified` entry for the current baseline, with the impact rationale, to the original result's [applicability section](../../../_templates/items/verification-test.md#applicability). Never rewrite an old success as a new success or a historical failure; append new checks as separate records.
-7. When authorized, use the [impact candidate interface](../../utilities/README.md#impact-candidates) `impact_report(root, base_sha, task_ids=())` with the exact full commit and any provided task keys; the tool reads the current snapshot. Old and new dependencies, deleted sources, and removed references keep their reasons. Candidates are not final business impact, severity, or confirmation, so still check non-canonical dependencies and unknown semantics per steps 1 to 4. The tool does not write back to rules or original results, and does not run VTs.
+7. When the tool environment is available, use the [impact candidate interface](../../utilities/README.md#impact-candidates) `impact_report(root, base_sha, task_ids=())` with the exact full commit and any provided task keys; the tool reads the current snapshot. Old and new dependencies, deleted sources, and removed references keep their reasons. Candidates are not final business impact, severity, or confirmation, so still check non-canonical dependencies and unknown semantics per steps 1 to 4. The tool does not write back to rules or original results, and does not run VTs.
 
 - Return: the changed items from step 1 and the affected items from step 4.
 - Record: the `unverified` applicability entries from step 6, and the confirmed and authorized updates from step 5.
+
+<a id="field-signals"></a>
+## Field signals
+
+Purpose: bring a signal from use back to intent and verification before anything is fixed. A signal is a defect report, an incident, a telemetry finding, user feedback, or an outcome measurement that missed its target.
+
+1. Record the signal where the task is recorded: its source and date, what was observed, and what was expected and on what basis. Keep the reporter's words apart from your reading of them; a report is not yet a confirmed fact.
+2. Trace it with [semantic impact](#impact) to the rule, the acceptance criteria, and the VT targets it touches, and say which case applies:
+   - No acceptance criterion states the expected behavior. The requirement is wrong or missing; go back to [define-requirements](../define-requirements/SKILL.md) or [specify-feature](../specify-feature/SKILL.md), and do not settle it in code.
+   - The criterion exists, but no target, bound test, or run would have caught the signal. Add what is missing first.
+   - A target exists and its run should have failed. Find out why it did not before trusting its other results.
+   - Nothing needs to change. Give the reason.
+3. Before a fix starts, make sure a verification target exists that would have caught the signal. Say which earlier results the signal puts in doubt and which it leaves untouched.
+
+- Return: the signal, what it touches, the case from step 2, and the questions only the accountable owner can answer.
+- Record: the signal and its routing in the task's log, when authorized. A missing requirement goes to its owner as an open question; requirement and plan changes are the owner's to make.
 
 <a id="runs"></a>
 ## Runs and records
@@ -180,7 +196,7 @@ Purpose: run only configured, authorized checks and record exactly what was obse
 
 1. Following the [verification layers](../../../verification/README.md#layers), determine which objects can currently be run and the per-item criteria. Without an application, application checks do not apply to documentation tasks, and planned business/software VTs remain `not-run`. When an application exists but the object, environment, or command is unavailable, mark the related checks `not-run` with the specific reason; do not call them not applicable.
 2. Run only actually configured and authorized commands, cwd, or explicit manual steps.
-3. Following the [execution guide](../../../verification/README.md#execution), check the actual scope, the discovered/executed/skipped counts, and the per-target observations. The exclusions listed for "Run succeeded" in [Keep conclusions separate](#conclusions) apply.
+3. Following the [execution guide](../../../verification/README.md#execution), check the actual scope, the discovered/executed/skipped counts, and the per-target observations. The exclusions listed for "Run succeeded" in [Keep conclusions separate](#conclusions) apply. When the runner wrote a JUnit XML report, read each bound target's outcome with [test report outcomes](../../utilities/README.md#test-report) instead of by eye, and cite that output with the report's digest.
 4. Append to the [VT actual run section](../../../_templates/items/verification-test.md#runs): the actual object/requirement/VT baselines, time, environment, steps, raw report, and per-item results. Keep anything not run as `not-run`; record skips as `skipped` with the reason. If a report is inaccessible, state the limitation; do not invent links or backfill results that were not observed.
 5. Keep [standalone document checks](../../../docs/development.md#document-checks) separate, each with its own object, criteria, results, and baselines. They may be recorded in a document-layer VT or an existing authorized check record, never in a planned behavioral VT.
 6. Do not derive business acceptance by aggregating software passes.

@@ -110,7 +110,7 @@ Lines of code, number of prompts, number of agents, and cumulative tokens are no
 - whether the costs of human clarification, rework, review, and recovery go down;
 - whether work continues reliably after switching to a new session or another supported runtime environment.
 
-The targets for these metrics and the trial method are in the [implementation plan](../plan/roadmap.md).
+Targets and the trial method for the first, second, and fourth are in the [method evals](../../evals/README.md#measures). The third has no target yet; it needs data from real use.
 
 ## 7. Copilot file conventions added in this round
 

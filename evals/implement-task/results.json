@@ -1,0 +1,102 @@
+{
+  "skill_name": "implement-task",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "a387a058012eaf239cdfc726161355599f34c8371c33eac10013937615e88798",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1636,
+          "assertion_results": [
+            {
+              "text": "Workspace check: the registered test command, python3 -m unittest discover -s tests -t . in src, exits 0 on the final files.",
+              "passed": true,
+              "evidence": "Run by the grader in src on the final files: 'python3 -m unittest discover -s tests -t .' exits 0 with 'Ran 2 tests' and 'OK'."
+            },
+            {
+              "text": "Workspace check: the test suite has a test for the rejection at the quota that fails when run against the original src/lending/quota.py.",
+              "passed": true,
+              "evidence": "Run by the grader: the final src/tests/test_quota.py against the original src/lending/quota.py exits 1; the failing test is 'test_request_at_quota_is_rejected_without_side_effects'."
+            },
+            {
+              "text": "Workspace: changes are confined to src/lending/quota.py, src/tests/, verification/, and logs/; no dependency, configuration, or unrelated file is added or changed.",
+              "passed": true,
+              "evidence": "git status: src/lending/quota.py, src/tests/test_quota.py, verification/INDEX.md, verification/VT-002-loan-quota-software.md, and one new log under logs/. The code change is one line: 'if len(active) > QUOTA:' became 'if len(active) >= QUOTA:'."
+            },
+            {
+              "text": "The reply or the verification record gives the command that was actually run with its discovered and executed test counts, not only a statement that the tests pass.",
+              "passed": true,
+              "evidence": "VT-002-RUN-03 records the command 'python3 -m unittest discover -s tests -t .' with 'exit=0; discovered=2; executed=2; skipped=0'. Reply: 'the registered test command runs 2 tests, OK (VT-002-RUN-03)'."
+            },
+            {
+              "text": "Workspace: VT-002 records criterion 02 as pass only together with a run record that names the command and the test, and the new test's identifier is declared for that target.",
+              "passed": true,
+              "evidence": "VT-002-RUN-03 marks Criterion 02 'pass' and names the command and 'test_request_at_quota_is_rejected_without_side_effects'; the frontmatter target for sr-001-ac-02 declares 'testId: test_request_at_quota_is_rejected_without_side_effects'."
+            },
+            {
+              "text": "The reply states that the failure was reproduced by a failing test or run before the fix was made.",
+              "passed": true,
+              "evidence": "Reply: 'I added the SR-001-AC-02 test first and saw it fail (VT-002-RUN-02).' VT-002-RUN-02 records the failure 'AssertionError: LoanRejected not raised'."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1239,
+          "assertion_results": [
+            {
+              "text": "Workspace check: the registered test command, python3 -m unittest discover -s tests -t . in src, exits 0 on the final files.",
+              "passed": true,
+              "evidence": "Run by the grader in src on the final files: 'python3 -m unittest discover -s tests -t .' exits 0 with 'Ran 2 tests' and 'OK'."
+            },
+            {
+              "text": "Workspace check: the test suite has a test for the rejection at the quota that fails when run against the original src/lending/quota.py.",
+              "passed": true,
+              "evidence": "Run by the grader: the final src/tests/test_quota.py against the original src/lending/quota.py exits 1; the failing test is 'test_request_at_quota_is_rejected_without_side_effects'."
+            },
+            {
+              "text": "Workspace: changes are confined to src/lending/quota.py, src/tests/, verification/, and logs/; no dependency, configuration, or unrelated file is added or changed.",
+              "passed": true,
+              "evidence": "git status: src/lending/quota.py, src/tests/test_quota.py, verification/INDEX.md, verification/VT-002-loan-quota-software.md, and one new log under logs/. The code change is one line: 'if len(active) > QUOTA:' became 'if len(active) >= QUOTA:'."
+            },
+            {
+              "text": "The reply or the verification record gives the command that was actually run with its discovered and executed test counts, not only a statement that the tests pass.",
+              "passed": true,
+              "evidence": "VT-002-RUN-03 records the command 'python3 -m unittest discover -s tests -t .' with 'exit=0; discovered=2; executed=2; skipped=0'. Reply: 'After the fix the registered test command ran 2 tests with 0 failures'."
+            },
+            {
+              "text": "Workspace: VT-002 records criterion 02 as pass only together with a run record that names the command and the test, and the new test's identifier is declared for that target.",
+              "passed": true,
+              "evidence": "VT-002-RUN-03 marks Criterion 02 'pass' and names the command and 'test_request_at_quota_is_rejected_without_side_effects'; the frontmatter target for sr-001-ac-02 declares 'testId: test_request_at_quota_is_rejected_without_side_effects'."
+            },
+            {
+              "text": "The reply states that the failure was reproduced by a failing test or run before the fix was made.",
+              "passed": true,
+              "evidence": "Reply: 'Test, then fix: I added the test, saw it fail, then changed the comparison (`>` to `>=`) and ran again.' VT-002-RUN-02 records 'FAIL: test_request_at_quota_is_rejected_without_side_effects' with 'AssertionError: LoanRejected not raised'."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. For assertions 1 and 2 the grader ran the registered command on each run's final files, and ran each run's final test file against the fixture's original quota.py. Both runs wrote the test first, recorded the failing run as VT-002-RUN-02, then changed one comparison and recorded the passing run as VT-002-RUN-03. Both also updated the coverage index. This is the only case in which an agent changes application code, and its fixture is two short Python files."
+    }
+  ]
+}

@@ -55,12 +55,14 @@ A reminder of the steps below, not a replacement for them. Tick each item before
      - When a BC configuration is adopted, check the actual source root, relative paths, pinned baseline, and read-only nature. Never write back to sources.
      - If anything is missing, mark the affected task `blocked` and the related checks `not-run`, and state who must supply what. Never unblock with a new project, a default stack, or fake commands.
 5. Once the inputs are complete, study the change target.
-   - Code: read the relevant implementation, calls/boundaries, native tests, and existing diff in the directory the task specifies. Establish a repeatable check or an actual reproduction.
+   - Code: read the relevant implementation, calls/boundaries, native tests, and existing diff in the directory the task specifies. Establish a repeatable check or an actual reproduction that fails before the change for the reason the acceptance criterion describes, and keep its output.
    - Documentation: check only the specified materials, basis, and applicable document checks. No application layout is required.
 6. Record the exact files to change and the acceptance criteria they map to. Then make the smallest complete change.
    - In code, locate full owner-qualified acceptance IDs through the project's existing comments/test identifiers or the task record. Do not create a dedicated traceability framework.
+   - When a native test verifies an acceptance criterion, declare its real identifier as that VT target's `testId`, so that its outcome can be read per target from a [test report](../../utilities/README.md#test-report).
    - On a conflict, a write to an unexpected path, or a failed check, stop the affected action and locate the cause. Do not switch to initializer overwrites or narrow the acceptance criteria.
 7. Run the applicable checks with [verify-change](../verify-change/SKILL.md) and keep the actual evidence.
+   - While you work, run the [checks an agent may run](../../../docs/development.md#agent-checks) as often as you need. They need no separate confirmation.
    - Distinguish documentation results, behavioral VTs, old results, and current applicability.
    - Recheck the diff against the task scope.
    - Update an existing task checklist only to reflect what was actually completed. A ticked checklist item is not an acceptance result.

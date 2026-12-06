@@ -1,0 +1,5 @@
+# Review routing for this maker repository; it is not copied into projects.
+# A change to what agents read as instructions, or to what checks their work,
+# asks for the maintainer's review. This file requests reviews; it blocks nothing.
+/AGENTS.md @callentan
+/.github/ @callentan

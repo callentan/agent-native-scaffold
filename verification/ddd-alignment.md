@@ -89,3 +89,11 @@ verified the commit chain, both coauthor trailers, clean status, 857/857 final r
 Exact reviewer verdict and local report paths are kept in the Task12 session-local
 artifacts; no business VT, human/App, platform, hosted CI, publication or release test
 was performed by this review.
+
+## Later observation: hosted workflow runs (2026-12-06)
+
+The gate table above stays as recorded for Task12. This section adds a later observation and changes none of the earlier results.
+
+- Both workflows ran on GitHub-hosted runners for `main` at `ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938`, started 2026-12-06T03:12:27Z: [Validate project artifacts](https://github.com/callentan/agent-native-scaffold/actions/runs/47602056371), job `validate`, and [Maintainer tooling tests](https://github.com/callentan/agent-native-scaffold/actions/runs/47602056348), jobs for `ubuntu-24.04`, `windows-latest`, and `macos-latest`. Every job concluded `success`.
+- The conclusions were read with the GitHub CLI on 2026-12-06. The job logs and uploaded artifacts were not opened, so the counts inside them are not restated here.
+- Still `not-run`: required checks, because `main` has no branch protection and the repository has no ruleset; native hook installation in a real project; external platform operations; and publication.

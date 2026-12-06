@@ -64,3 +64,15 @@ Write unknown values as "Not provided: specific missing item" or "Unknown: reaso
 Keep only [minimal tool/task/decision pointers](ai-tooling.md#minimal-record); full sessions, credentials, patient data, or production data are not required. Access sensitive sources through their original authorized entry points, record their access restrictions, and do not copy sensitive content for traceability.
 
 Running, saving records, modifying sources, and sending external notifications are each subject to the current authorization; Markdown, forms, and read-only intent are not ACLs, sandboxes, or client or platform gates. Link actual results and gaps following the [handoff method](../.github/skills/record-handoff/SKILL.md), and do not treat Agent observations as real human participation or native permission tests.
+
+<a id="platform-controls"></a>
+### Platform controls worth configuring
+
+Files in this repository ask for behavior; only the platform enforces it. When agents work in the repository, the owner decides which of these to configure and checks each one on the actual platform:
+
+- Require the [validation workflow](../.github/workflows/validate-artifacts.yml) to pass before a merge.
+- Ask for a person's review of changes to `AGENTS.md` and `.github/`, for example with a code owners file. These files are what agents read as instructions.
+- Turn on secret scanning with push protection.
+- Give an agent the least access its task needs: no production credentials, and write access only to its working branch.
+
+Each control is also a checkpoint for people, so add one only where a failure would matter.

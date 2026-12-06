@@ -188,7 +188,7 @@ A directory link that escapes the root is an error, not an exclusion; formal inp
 - Local files must exist inside the root. A fragment matches a parser-style standalone `<a id="ascii-anchor"></a>` or an ATX heading slug (lowercased; Unicode letters/digits, spaces, `_`, and `-` kept; spaces become `-`; repeated headings get suffixes such as `-1`). Heading slugs serve navigation only and do not replace explicit owner acceptance anchors. A fragment on a non-Markdown target returns `UNSUPPORTED_FRAGMENT`.
 - Backtick/tilde fenced code, code lines indented four spaces or a tab, single-line inline code, and HTML comments are ignored. External URIs are not fetched; an undefined explicit `[label][reference]` is an error. Setext headings, multi-line links, complex nesting, raw HTML `href`, and renderer-specific anchors are outside the checked syntax; this is not a complete CommonMark/GFM renderer.
 - A body comment that starts before a fence is still a comment; a fence's info string and content do not change the body's comment state. A backtick fence's info string must not contain backticks, and comment-like text in it is not removed before judging validity. After the fence closes, scanning for real links and owner acceptance criteria resumes with the original line numbers.
-- Residual markers are the standalone tokens `TODO/TBD/PROJECT` (`TBD` is the standard fill-in placeholder), a standalone `NNN` (including in lowercase anchors), `<slug>`/`<project>`/`<context>`/`<id>`, and `{{field}}`. Metadata placeholders are checked only in the identity/relation/confirmation fields the parser has read; YAML comments are not values, and examples in body code and comments are not placeholders. The ordinary word `project` is not a placeholder.
+- Residual markers are the standalone tokens `TODO/TBD/PROJECT` (`TBD` is the standard fill-in placeholder), a standalone `NNN` (including in lowercase anchors), `<slug>`/`<project>`/`<context>`/`<id>`, and `{{field}}`. Metadata placeholders are checked only in the identity/relation/confirmation fields the parser has read; YAML comments are not values, and examples in body code and comments are not placeholders. The ordinary word `project` is not a placeholder, and neither is the file name `PROJECT.md`, so a formal artifact can link to the project registration.
 - Facts with specific context, such as `open`, `to be confirmed`, or `not-run`, may remain; the checker does not fill in business decisions. The absence of mechanical violations does not mean semantic completeness, trustworthy approval, or successful behavior execution.
 
 <a id="checker-baseline"></a>
@@ -266,6 +266,58 @@ Returned fields, formal-file `checked_count/attempted_count`, and the read-set `
 | `UNCOVERED_ACCEPTANCE` | `invalid` / 1; locates the actual acceptance owner, path, heading line, and full target |
 
 The command is `.venv\Scripts\python.exe -B -X utf8 .github\utilities\check_traceability.py --root <documentation-root> --delivery <full-acceptance-reference>`; repeat `--delivery` once per delivery ID. stdout is the `CheckReport` JSON, which also keeps the actual `delivery_ids`; `--report <new .json>` follows the protected-output contract. No arguments or wrong usage exits 2; a complete structure with no findings exits 0. This does not mean any VT was run.
+
+<a id="test-report"></a>
+### Test report outcomes
+
+```python
+execution_report(root, delivery_ids, test_report) -> dict
+```
+
+Also part of `check_traceability`. It computes the same coverage as `trace_report`, reads one existing JUnit XML report, and states for each declared VT target what that report records for the target's `testId`. The command adds one argument to the coverage command: `.venv\Scripts\python.exe -B -X utf8 .github\utilities\check_traceability.py --root <documentation-root> --delivery <full-acceptance-reference> --test-report <existing-junit.xml>`. `--test-report` works only with `--delivery`; with `--base` it is a usage error. Without it, the output above is unchanged and has none of the three keys below. Exit codes still follow the status.
+
+The report is a file that a test run has already written: a `testsuites` or `testsuite` root with `testcase` elements at any depth. It is read once as bytes and parsed with the standard library. Nothing in it is executed, and the file is never modified. A relative path resolves against the root, with `..` normalized literally; an absolute path is used as given. A testcase is `failed` when it has a `failure` or `error` child, otherwise `skipped` when it has a `skipped` child, otherwise `passed`; attributes such as `status` are not read.
+
+A `testId` matches a testcase when it equals one of the testcase's names exactly. Matching is case-sensitive; there is no substring or fuzzy match. For a testcase with `name` N and optional `classname` C, the names are:
+
+- N.
+- B: N without one trailing `()`, then without one trailing `[...]` parameter suffix. When the name ends with `]`, the suffix starts at its first `[`. Each step applies at most once, in that order: `test_x()` and `test_x[a-1]` give `test_x`, and `test_x()[1]` gives `test_x()`.
+- When C is not empty: `C.N`, `C::N`, `C.B`, and `C::B`.
+
+One `testId` can match several testcases, for example every parameter of one test. The outcome of a target is:
+
+| outcome | Condition | Finding |
+|---|---|---|
+| `unbound` | The target declares no `testId`; it is listed and not judged | None |
+| `not-found` | No testcase matches the `testId` | `TEST_NOT_IN_REPORT` |
+| `failed` | At least one matched testcase is `failed` | `TEST_FAILED` |
+| `passed` | None is `failed` and at least one is `passed`; skipped ones are only counted | None |
+| `skipped` | Every matched testcase is `skipped` | `TEST_SKIPPED` |
+
+| code | Status |
+|---|---|
+| `TEST_NOT_IN_REPORT`, `TEST_FAILED`, `TEST_SKIPPED` | `invalid` / 1; locates the VT path and the target's declaration line, with the VT as `owner` and the delivery ID as `target`; the message names the `testId` and the matched counts |
+| `INVALID_TEST_REPORT` | `input-error` / 2; one finding with the resolved report path (the given value when it cannot be resolved) and line 1, or the line of an XML syntax error |
+
+`INVALID_TEST_REPORT` covers: a value that is not a local path, including UNC and URL forms; a missing, non-regular, or unreadable file; a file larger than 64 MiB; bytes that contain `<!DOCTYPE` or `<!ENTITY` in any letter case; malformed XML or an unsupported encoding; a root other than `testsuites` or `testsuite`; no `testcase` element, because zero discovered tests verify nothing; and a `testcase` without a non-empty `name`. The declaration check runs before parsing, so entities are never expanded; it also rejects such text inside a comment or CDATA section. Coverage findings already obtained are kept. An inventory or delivery input error takes precedence, and the report is then not read.
+
+The result is `trace_report`'s `CheckReport.to_dict()` plus three keys that are always present:
+
+| Key | Content |
+|---|---|
+| `test_report` | `{path, sha256, size, testcases, passed, failed, skipped}`: the resolved absolute path, the SHA-256 and size of the raw bytes read, and counts over all testcases in the report. `null` when the report was not read or was rejected |
+| `execution` | One row per declared target of a `verification-test` whose `target` is a delivery ID, ordered by delivery ID, VT path, and target line: `{delivery, source, path, line, criterionAnchor, testId, outcome, matched}`. `source` is the VT `scope/id`, `path` is root-relative, and `matched` counts the matched testcases as `{passed, failed, skipped}`. A target keeps its row when it also has a coverage finding. `[]` when `test_report` is `null` |
+| `execution_summary` | `{passed, failed, skipped, not-found, unbound, uncovered}`: the number of rows per outcome, and `uncovered`, the number of delivery IDs with no declared VT target. `{}` when `test_report` is `null` |
+
+`--report <new .json>` still follows the protected-output contract; an existing file, including the test report, is never replaced.
+
+Limits:
+
+- `passed` means only that this report records the bound test as passed. The tool cannot tell which object produced the report or when. It does not record the object, requirement, or VT baselines; those still belong in the [VT run record](../../verification/README.md#execution).
+- `unbound` targets are listed and not judged. A result without findings does not say that they were verified.
+- A bare test name matches every testcase with that name, in any class or file. Bind `classname.name` or `classname::name` when names repeat.
+- Names are compared as written. A `testId` in another form does not match, for example a file path when the report's `classname` is a dotted module name.
+- Only JUnit XML without a namespace is read. Other report formats are not supported.
 
 <a id="impact-candidates"></a>
 ## Impact candidates against an exact baseline

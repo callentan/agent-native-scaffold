@@ -33,6 +33,7 @@ Commands below run from the repository root `.`. Windows examples use `.venv\Scr
 | Exact historical comparison | Add `--base <verified full commit ID>` to the row above | The target is still the complete formal inventory of the current files, not only changed or staged content; exits 2 if the exact object is unreadable |
 | Explicitly save a check report | Add `--report <authorized new JSON path>` to the check command | Relative paths resolve against the root; the parent must exist; any existing file is rejected; source files and history records are not rewritten |
 | Complete delivery coverage | `.venv\Scripts\python.exe -B -X utf8 .github\utilities\check_traceability.py --root . --delivery <full acceptance reference>` | Repeat `--delivery` per item; JSON on stdout, optional `--report`; scope is not inferred from VTs, and VTs are not run |
+| Outcomes from an existing test report | Add `--test-report <existing JUnit XML>` to the coverage command | JSON stdout; the outcome of each target's bound test in that report; a failed, skipped, or missing bound test exits 1, an unreadable report exits 2; nothing is executed |
 | Impact candidates for rule changes | `.venv\Scripts\python.exe -B -X utf8 .github\utilities\check_traceability.py --root . --base <full commit>` | `--task <actual scope/id>` may be repeated; old and new dependencies are merged; semantics are judged manually |
 | Read-only model derivation | `.venv\Scripts\python.exe -B -X utf8 .github\utilities\export_model.py --root . --scope <actual project/context>` | JSON stdout; sources are selected from the optional `model-sources.yaml`; exits 2 if the primary input fails |
 | Check an existing model | Add `--check <existing .json/.yaml/.yml>` to the row above | Read-only recomputation; exits 1 on source changes/manual edits and 2 on input errors; does not repair the sources or the model |
@@ -91,3 +92,21 @@ The formal-artifact checker can check its [restricted Markdown syntax](../.githu
 For a local tool check, record the actual tool, command, working directory, object baseline, and raw-results entry point; external scripts on the author's machine are not capabilities shipped with the repository. Manual checks record the artifacts read, baselines, observations, and limitations, without fabricating commands. Documentation checks cannot replace business acceptance or software behavior runs.
 
 Project-specific missing items and troubleshooting are recorded in the [project development registration](project-development.md#troubleshooting). When a command is unavailable, inputs conflict, or environment requirements are unmet, report the specific reason; do not silently switch tools or record a not-run item as success.
+
+<a id="agent-checks"></a>
+## Checks an agent may run without asking each time
+
+A loop needs feedback that does not wait for a person. Inside an authorized task, an agent may run the checks below as often as it needs, without a separate confirmation for each run. This is a working convention: the client's own permission prompts still apply, and the project owner can narrow or extend the list in the [project development registration](project-development.md#project-registration).
+
+A check belongs here only if it reads and prints. It writes nothing in the repository, uses no network, and runs no project code.
+
+| Check | Short form; the [table above](#maintenance-tools) has the full commands |
+|---|---|
+| Formal artifacts and local links | `check_artifacts.py --root .`, optionally with `--base <full commit>` |
+| Acceptance coverage, and outcomes from an existing test report | `check_traceability.py --root . --delivery <full acceptance reference>`, optionally with `--test-report <existing JUnit XML>` |
+| Impact candidates | `check_traceability.py --root . --base <full commit>` |
+| The staged snapshot | `hook_checks.py pre-commit --root .` |
+| An existing derived model | `export_model.py --root . --scope <project/context> --check <existing model>` |
+| Git state | `git status`, `git diff`, `git log` |
+
+Everything else still needs authorization for the task at hand: creating the tool environment, saving a report with `--report` or `--output`, installing anything, any network access, and commits or pushes. A project command such as build or test runs project code, so it joins the list only when the owner names it in the registration.

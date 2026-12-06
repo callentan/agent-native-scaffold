@@ -17,7 +17,7 @@ The same word can mean different things in different contexts. Record the busine
 Record the concepts and how they relate. When a relationship's direction, cardinality, conditions, or state meaning is unclear, keep it as a question; do not fill in default rules.
 
 | Concept ID and name | Owning context | Business meaning, related behavior, or states | Source and confirmation status |
-|---|---|---|---|---|
+|---|---|---|---|
 | TBD | TBD | TBD | To be confirmed |
 
 | Relationship ID | From concept → to concept | Meaning, direction, and cardinality constraints of the relationship | Conditions under which it holds, or restrictions | Sources and open items |

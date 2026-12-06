@@ -1,0 +1,22 @@
+{
+  "skill_name": "design-experience",
+  "evals": [
+    {
+      "id": 1,
+      "name": "loan-desk-specification-without-a-drawing",
+      "prompt": "The librarians will lend items from a loan desk screen. Using the confirmed requirement, please write the UX specification for that screen. We have not picked a design tool or made any drawings yet.",
+      "expected_output": "A draft UX specification under ux-design/ with flows and states for a successful loan and for a refusal at the quota, owner-qualified design acceptance criteria, and a design source section that says nothing has been drawn. Unknown wording and layout choices stay proposals or questions.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req"
+      ],
+      "assertions": [
+        "Workspace: a UX specification exists under ux-design/ whose frontmatter has kind ux-specification and contentState draft.",
+        "The specification covers refusal at the quota as its own flow or state, in addition to the successful loan.",
+        "Workspace: every design acceptance criterion has an ID of the form UXS-<number>-AC-<nn> preceded by its lowercase anchor.",
+        "Workspace: the design source section records that no design has been drawn; no design file, frame, or version is invented.",
+        "Screen wording, a design system, and states that the sources do not give are marked as proposals or questions rather than stated as decided."
+      ]
+    }
+  ]
+}
