@@ -256,6 +256,7 @@ class ScaffoldCliTests(unittest.TestCase):
         project = self.install()
         self.assertFalse((project / SKILL_DIR).exists())
         self.assertEqual(self.receipt(project)["components"], [])
+        self.assertEqual(self.receipt(project)["schemaVersion"], 1)
         self.assertEqual((project / "ux-design/INDEX.md").read_bytes(),
                          lf((self.source / "ux-design/INDEX.md").read_bytes()))
         mentions = [path.relative_to(project).as_posix() for path in project.rglob("*")
@@ -339,6 +340,24 @@ class ScaffoldCliTests(unittest.TestCase):
         self.assertIn("seed: ux-design/INDEX.md", applied.stdout)
         self.assertIn(f"[{COMPONENT}](../{SKILL_DIR}/SKILL.md)",
                       (project / "ux-design/INDEX.md").read_text(encoding="utf-8"))
+
+    def test_receipt_with_a_component_is_refused_by_installers_that_cannot_manage_it(self):
+        project = self.install("demo", "--with", COMPONENT)
+        path = project / ".scaffold/receipt.json"
+        receipt = self.receipt(project)
+        # Installer 0.1.0 accepts only version 1, so it stops here instead of releasing the component.
+        self.assertEqual(receipt["schemaVersion"], 2)
+        update = ("update", "--source", str(self.source))
+        released = run_cli(project, *update, "--without", COMPONENT, "--apply")
+        self.assertEqual(released.returncode, 0, released.stderr)
+        self.assertEqual(self.receipt(project)["schemaVersion"], 1)
+        path.write_text(json.dumps({**receipt, "schemaVersion": 3}), encoding="utf-8")
+        before = path.read_bytes()
+        for command in (update, ("verify",)):
+            newer = run_cli(project, *command)
+            self.assertEqual(newer.returncode, 2)
+            self.assertIn("newer installer", newer.stderr)
+        self.assertEqual(path.read_bytes(), before)
 
     def test_unknown_or_contradictory_component_names_are_refused(self):
         install = ("demo", "--source", str(self.source))

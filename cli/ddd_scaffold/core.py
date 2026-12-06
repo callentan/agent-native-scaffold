@@ -321,11 +321,14 @@ def _write(path: Path, data: bytes, mode: int | None = None) -> None:
 
 def _write_state(root: Path, name: str, source: Source, files: dict[str, dict],
                  components: Iterable[str]) -> None:
+    components = sorted(components)
     receipt = {
-        "schemaVersion": 1,
+        # Version 2 marks a receipt with components, so an installer that predates them refuses it
+        # instead of silently releasing their files.
+        "schemaVersion": 2 if components else 1,
         "project": name,
         "scaffold": {"source": source.location, "ref": source.ref, "commit": source.commit},
-        "components": sorted(components),
+        "components": components,
         "files": dict(sorted(files.items())),
     }
     _write(root / RECEIPT_PATH, (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
@@ -337,7 +340,10 @@ def read_receipt(root: Path) -> dict:
     path = root / RECEIPT_PATH
     try:
         receipt = json.loads(path.read_text(encoding="utf-8"))
-        if receipt["schemaVersion"] != 1 or not isinstance(receipt["files"], dict):
+        version = receipt["schemaVersion"]
+        if type(version) is int and version > 2:
+            raise ScaffoldError(f"{RECEIPT_PATH} in {root} was written by a newer installer; upgrade ddd-scaffold.")
+        if version not in (1, 2) or not isinstance(receipt["files"], dict):
             raise ValueError
         components = receipt.setdefault("components", [])
         if not isinstance(components, list) or not all(isinstance(item, str) for item in components):

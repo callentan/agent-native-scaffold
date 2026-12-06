@@ -13,12 +13,14 @@
 uvx --from git+https://github.com/callentan/agent-native-scaffold ddd-scaffold my-project
 ```
 
-`pipx install` of the same URL works too. The installer runs on Windows, macOS, and Linux. From a checkout:
+`pipx install` of the same URL works too. The installer runs on Windows, macOS, and Linux, and the commands are the same in PowerShell. From a checkout:
 
 | Shell | Command |
 | --- | --- |
 | bash, zsh | `PYTHONPATH=cli python -m ddd_scaffold my-project --source .` |
 | PowerShell | `$env:PYTHONPATH = "cli"; python -m ddd_scaffold my-project --source .` |
+
+`ddd-scaffold --version` prints the installer version. A copy installed with `pipx` stays at the version it was installed with; `pipx upgrade ddd-scaffold` fetches the current one.
 
 ## Install
 
@@ -40,7 +42,7 @@ Afterwards, read `AGENTS.md`, fill in `PROJECT.md`, and commit the result before
 <a id="optional-components"></a>
 ## Optional components
 
-An optional component is a bundle that only some projects need. It lives under `optional/` in the scaffold source, is listed in `optional/components.json`, and is never part of the base copy.
+An optional component is a bundle that only some projects need. It lives under `optional/` in the scaffold source, is listed in `optional/components.json`, and is never part of the base copy. Components need installer 0.2.0 or later.
 
 | Component | Installed to | What it is |
 | --- | --- | --- |
@@ -60,6 +62,7 @@ ddd-scaffold update --without vibe-figma      # plans releasing it; its files st
 - Component files are copied byte for byte, without the visible marker, so a bundle's own checksum file stays valid. They are locked and listed in `.scaffold/locked.txt`.
 - Selecting `vibe-figma` at install also records it in the design baseline of `ux-design/INDEX.md`. When it is added later with `update --with`, that project-owned file is not changed; the report asks you to record it.
 - An unknown component name, or one given to both options, stops the command before anything is written.
+- An installer older than 0.2.0 does not offer components. It refuses to update or verify a project that selected one, reporting no valid receipt; upgrade the installer.
 
 To add or refresh a component in the scaffold, place its files under `optional/<name>/` and list every file in `optional/components.json`.
 
@@ -90,7 +93,7 @@ Run it from the project directory (or pass `--root`). It takes the same `--sourc
 | New upstream file, or a file of a component added with `--with` | `add` (locked) or `seed` (project-owned) |
 | File of a component released with `--without` | `unmanaged`: file kept, no longer locked |
 | Project-owned file changed upstream | `review`: never written; the diff against the installed baseline goes to `.scaffold/update-report.md` |
-| File removed upstream | `removed-upstream`: reported only, file kept |
+| File or selected component removed upstream | `removed-upstream`: reported only, files kept |
 
 - `--apply` refuses a Git workspace with uncommitted changes unless `--allow-dirty` is given, so every change can be rolled back with Git.
 - Without `.scaffold/receipt.json` the update stops; it never guesses a baseline.
@@ -117,7 +120,7 @@ Lists locked files that are `modified` or `missing` compared with the receipt (e
 
 | Path | Purpose |
 | --- | --- |
-| `.scaffold/receipt.json` | Source, ref, commit, the selected optional components, and the SHA-256 of each installed file |
+| `.scaffold/receipt.json` | Source, ref, commit, the selected optional components, and the SHA-256 of each installed file. Its `schemaVersion` is 2 when a component is selected, otherwise 1 |
 | `.scaffold/locked.txt` | One locked path per line |
 | `.scaffold/base/` | Upstream copies of project-owned files, used for update diffs |
 | `.scaffold/update-report.md` | Latest applied update report |
