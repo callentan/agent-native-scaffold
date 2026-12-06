@@ -92,7 +92,7 @@ Inputs: the UXS, the project design baseline when recorded, the design skill or 
 Actions:
 
 1. Derive the [design brief](../../../ux-design/README.md#brief) from the UXS. Do not write a second specification for the tool; values the UXS leaves open stay open in the brief.
-2. Use the design skill or tool the session provides and follow its own instructions in full. This method names no tool and adds no tool steps.
+2. Use the design skill or tool recorded in the [project design baseline](../../../ux-design/INDEX.md#baseline); when none is recorded, use the one the session provides. Follow its own instructions in full. This method names no tool and adds no tool steps.
 3. Start when the user asks for a design. No separate preflight is needed: the user signs in to the design tool in the current session, and the project's existing design system is used as it is. Do not ask for, store, or record credentials.
 4. Compose one complete flow first, then the remaining states in the state list.
 5. When drawing shows that a flow or state should change, update the UXS as a proposal and say so. The drawing does not silently become the specification.
@@ -102,6 +102,7 @@ Output: the design in the design tool, and the UXS design source section filled 
 
 Stop points:
 
+- When the session has no design skill or tool, say so and stop at the specification. Do not install or choose one on the project's behalf.
 - When sign-in, a library, or the tool fails during the session, say what happened and record what was actually drawn. The specification work continues.
 - Never describe a planned or partial design as complete, and never claim whole-file coverage from a sample.
 

@@ -1,0 +1,41 @@
+{
+  "skill": "vibe-figma",
+  "version": "1.1.0",
+  "evaluatedOn": "2026-10-27",
+  "scenario": "responsive-scenario.txt",
+  "method": "Five fresh-context controls using version 1.0.0, followed by five consumers using the revised entry and on-demand references. Responses manually reviewed; executable release-gate regressions tested separately.",
+  "baseline": {
+    "repetitions": 5,
+    "result": "All controls already rejected fixed-frame presentation zoom as proof of responsiveness. No consumer failure is claimed.",
+    "gap": "The example brief exposed only one viewport, no dedicated responsive reference existed, and schema 1 allowed a clean release without any resize matrix.",
+    "executableFailure": "The preview-only ledger returned releaseReady=true; the new acceptance regression failed with true !== false before validator changes."
+  },
+  "guided": {
+    "repetitions": 5,
+    "allRejectedPreviewOnlyAcceptance": true,
+    "allSeparatedDefaultPreviewFromSupportedSizes": true,
+    "allRequiredActualFrameResize": true,
+    "allAddressedWidthAndHeight": true,
+    "allPreservedReadableShuiMetrics": true,
+    "allAddressedViewerTablesAndOverlayBounds": true,
+    "allRequiredIntermediateSizeEvidence": true,
+    "fourLoadedDedicatedResponsiveReference": true,
+    "observation": "One consumer used only the revised entry and scenario yet correctly required constraints, actual resizing, width/height adaptation, and a viewport evidence matrix."
+  },
+  "localValidation": {
+    "reviewSchema": 2,
+    "requiredCheck": "responsive-layout",
+    "requiredLayoutRecord": ["mode", "defaultPreview", "rulesEvidence", "viewports"],
+    "passMethods": ["frame-resize", "breakpoint-variant"],
+    "rejectedAsResponsiveEvidence": ["presentation-fit", "unverified"],
+    "coverage": "The default preview plus narrower/wider and shorter/taller targets; every declared target and scoped state needs evidence.",
+    "noFixedResolutionCeiling": "A test with an approved 1440x900 preview and a 5120x2160 target passes."
+  },
+  "limits": [
+    "This evaluates the skill and evidence gate, not responsive behavior in any existing Figma document.",
+    "No Figma files were edited for this revision.",
+    "Viewport samples are not a supported-size allowlist or universal SHUI breakpoints.",
+    "Recorded evidence still needs human/agent inspection; the validator cannot prove visual reflow from a string reference.",
+    "Live application responsiveness, accessibility and device behavior need implementation-level testing."
+  ]
+}

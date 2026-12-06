@@ -56,6 +56,11 @@ jobs:
           if os.environ["GITHUB_EVENT_NAME"] == "pull_request":
               args += ["--base", os.environ["VALIDATION_BASE"]]
           sys.exit(subprocess.run(args).returncode)
+      - name: Run the installer tests on the same interpreter
+        if: ${{ !cancelled() }}
+        run: |
+          import os, subprocess, sys
+          sys.exit(subprocess.run([os.environ["DDD_PYTHON"], "-B", "-X", "utf8", "cli/tests/test_cli.py"]).returncode)
       - name: Retain counts and raw unittest output
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

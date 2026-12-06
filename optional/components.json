@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "vibe-figma": {
+      "description": "Figma UI/UX design skill for Siemens Healthineers SHUI products",
+      "source": "optional/vibe-figma",
+      "target": ".github/skills/vibe-figma",
+      "files": [
+        "README.md",
+        "SHA256SUMS",
+        "SKILL.md",
+        "evals/pressure-scenario.txt",
+        "evals/responsive-results.json",
+        "evals/responsive-scenario.txt",
+        "evals/results.json",
+        "examples/brief.json",
+        "examples/verify-layout.mjs",
+        "references/connect.md",
+        "references/design-craft.md",
+        "references/figma-browser.md",
+        "references/prototypes.md",
+        "references/responsive.md",
+        "references/review.md",
+        "references/shui.md",
+        "references/sources.md",
+        "scripts/geometry.mjs",
+        "scripts/validate.mjs",
+        "templates/review.json",
+        "tests/geometry.test.mjs",
+        "tests/prototype.test.mjs",
+        "tests/review.test.mjs"
+      ],
+      "projectEdits": [
+        {
+          "path": "ux-design/INDEX.md",
+          "find": "| Design tool and the design skill used with it | TBD |",
+          "replace": "| Design tool and the design skill used with it | Figma, drawn with the installed [vibe-figma](../.github/skills/vibe-figma/SKILL.md) skill |"
+        }
+      ]
+    }
+  }
+}

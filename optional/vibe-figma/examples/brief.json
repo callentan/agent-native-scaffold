@@ -1,0 +1,53 @@
+{
+  "product": "Imaging Workbench",
+  "users": ["Imaging technologist"],
+  "primaryTask": "Find a Study, inspect its Series, and assign a processing application.",
+  "layout": {
+    "mode": "responsive",
+    "defaultPreview": { "width": 1920, "height": 1080 },
+    "viewportUnits": "Logical viewport pixels, not physical monitor pixels",
+    "scope": "Desktop first; document the content-derived minimum and any tablet/mobile scope.",
+    "testViewports": [
+      { "width": 1366, "height": 768 },
+      { "width": 1920, "height": 800 },
+      { "width": 1920, "height": 1080 },
+      { "width": 2560, "height": 1440 }
+    ],
+    "testPolicy": "Samples, not a resolution allowlist. Add intermediate sizes, both sides of breakpoints, and relevant ultrawide/4K logical viewports.",
+    "rules": [
+      "Use Auto Layout, Fill/Hug, and meaningful min/max constraints; preserve SHUI type and control metrics.",
+      "Reflow or deliberately scroll tables and panes without losing selected-record context.",
+      "Fill the remaining Viewer area and preserve image aspect ratios and the selected 2x2 layout.",
+      "Constrain overlays to the current viewport; keep footer actions reachable and recompute dismissal regions."
+    ]
+  },
+  "theme": "Dark",
+  "scale": "S",
+  "language": "English",
+  "content": "Fictional, explicitly labeled demonstration data only.",
+  "states": [
+    "worklist",
+    "study-selected",
+    "series-actions",
+    "application-empty",
+    "application-options",
+    "application-selected",
+    "application-applied",
+    "recalculation-confirm",
+    "recalculation-queued"
+  ],
+  "acceptancePaths": [
+    "Select Study -> lower Series retains the selected Study context.",
+    "Open Series actions -> choose application -> confirm -> correct row updates.",
+    "Apply before selection and blank modal body do not navigate or dismiss.",
+    "Cancel, Close, outside-click policy, and Escape match the chosen modal variant.",
+    "Recalculate -> cancel preserves results; confirm shows queued feedback.",
+    "Resize actual design frames across scoped widths and heights; zooming the preview alone does not count.",
+    "Reload -> saved SHUI sources, glyphs, dimensions, and key paths remain correct."
+  ],
+  "demoScope": "One representative Study and Series; no real processing.",
+  "constraints": [
+    "Use the product-approved SHUI revision and fonts.",
+    "Do not publish private data or redistribute proprietary libraries/fonts."
+  ]
+}

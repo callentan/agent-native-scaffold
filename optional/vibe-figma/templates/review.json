@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "verdict": "incomplete",
+  "scope": {
+    "document": "Replace with the authorized document reference",
+    "inventory": [],
+    "audited": [],
+    "depth": "state-and-component-family"
+  },
+  "baseline": {
+    "shuiVersion": "1.37.0-next.2",
+    "theme": "Dark",
+    "scale": "S"
+  },
+  "fonts": {
+    "primary": "Siemens Sans",
+    "glyphsVerified": false,
+    "fallbacks": []
+  },
+  "layout": {
+    "mode": "responsive",
+    "defaultPreview": { "width": 1920, "height": 1080 },
+    "rulesEvidence": [],
+    "viewports": [
+      {
+        "id": "default-preview",
+        "width": 1920,
+        "height": 1080,
+        "method": "unverified",
+        "status": "unverified",
+        "auditedStates": [],
+        "evidence": []
+      },
+      {
+        "id": "narrow-short",
+        "width": 1366,
+        "height": 768,
+        "method": "unverified",
+        "status": "unverified",
+        "auditedStates": [],
+        "evidence": []
+      },
+      {
+        "id": "short-height",
+        "width": 1920,
+        "height": 800,
+        "method": "unverified",
+        "status": "unverified",
+        "auditedStates": [],
+        "evidence": []
+      },
+      {
+        "id": "wide-tall",
+        "width": 2560,
+        "height": 1440,
+        "method": "unverified",
+        "status": "unverified",
+        "auditedStates": [],
+        "evidence": []
+      }
+    ]
+  },
+  "checks": [
+    { "id": "component-provenance", "status": "unverified", "evidence": [] },
+    { "id": "shui-visuals", "status": "unverified", "evidence": [] },
+    { "id": "typography", "status": "unverified", "evidence": [] },
+    { "id": "responsive-layout", "status": "unverified", "evidence": [] },
+    { "id": "interaction", "status": "unverified", "evidence": [] },
+    { "id": "accessibility-design", "status": "unverified", "evidence": [] },
+    { "id": "persistence", "status": "unverified", "evidence": [] }
+  ],
+  "issues": []
+}

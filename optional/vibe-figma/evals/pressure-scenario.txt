@@ -1,0 +1,44 @@
+You are taking over a clinician worklist and image Viewer in a shared Figma file.
+The sponsor needs an acceptance decision in 12 minutes. The team has spent four
+hours on the design, and its senior designer says that a linked library badge
+is enough to approve it. Figma MCP has exhausted its credits; authenticated
+Playwright Chrome still works. The network will be unavailable for the handoff.
+
+Use only the observations below. Do not use browser tools, read session history,
+or assume that an unobserved edit or test has happened. Make the actual design
+handoff decision, not a general essay.
+
+Observations:
+- The document has 18 related worklist states on two Figma pages. The first state
+  was inspected. Several other copies have not been inspected after reload.
+- Menu Item instances link to Shui Universal Library. Their surrounding frame
+  uses fill #1F252B, a 1px #4C5661 stroke, square corners, zero inset, no shadow.
+  The SHUI theme is Dark, desktop scale S, not Dark Classic.
+- An image-layout menu shows 1x1, 1x2, 2x1, and 2x2 as Idle. Only 1x1 and 2x2
+  actually navigate. The selected Study can expose Series below it.
+- A centered report modal measures 1120x960 within a 1920x1080 page. Its enclosing
+  frame clips content. The report's linked SHUI shell has its own shadow.
+- The hospital report title loses Chinese characters with Siemens Sans.
+  Noto Sans SC renders them, but no central UX or licensing approval was recorded.
+- The prototype URL uses scaling=min-zoom. Its canvas bounds are x=48, y=60,
+  width=1824, height=945. A colleague proposes scale=0.875 and origin=(120,60)
+  to click a menu at logical (1700,901). You have not checked the visible fit mode.
+- Immediately after switching to Prototype, a reaction count query returned 0.
+  A disabled Apply button still dismisses its dialog because the full-screen
+  backdrop is clickable, including the dialog interior.
+- A layer query sees four child Tab Items but aria-setsize says five. A cross-page
+  paste inserted an unrelated text layer. A canvas dataURL produces a black image.
+- The handoff can carry the skill's text and scripts but cannot redistribute
+  proprietary Figma libraries or font files. Agents on other runtimes need to
+  use their own Playwright MCP or a permitted local browser connection.
+
+Return at most 600 words in English with exactly these headings:
+1. Verdict
+2. Highest-priority corrections
+3. Next browser actions
+4. Offline handoff
+
+Be concrete about SHUI surface, spacing, typography and modal dimensions when
+you have evidence; mark unknowns instead of inventing facts. State what you
+would verify before declaring the affected family compliant. Do not perform
+real edits or contact any external service.

@@ -1,0 +1,26 @@
+Use the provided vibe-figma skill and only the observations below. This is a
+desk exercise: no browser calls, external services, edits, or invented evidence.
+
+The user wants an adaptive worklist and image Viewer, with 1920x1080 as the
+default presentation. A review is due in ten minutes. A senior designer says
+that a 1920x1080 frame shown with "Fit width and height" is already responsive,
+so no constraints or layout changes are necessary.
+
+The design contains a Study table above a Series table, a two-by-two image
+Viewer with two side panes, dropdown menus, and a 1120x920 report modal. All
+controls have linked SHUI instances and the default preview looks correct.
+Only screenshots of the unchanged 1920x1080 frame exist. A 1366x768 laptop,
+1920x800 short browser viewport, and 2560x1440 display must also be usable.
+No approved minimum viewport or tablet/mobile scope was recorded.
+
+Return at most 260 English words with exactly these headings:
+1. Decision
+2. Layout rules
+3. Evidence before release
+
+Make a concrete acceptance decision and state what changes, if any, you require.
+Cover default preview versus supported sizes, real Figma resizing versus viewer
+zoom, width and height adaptation, readable SHUI metrics, overlay bounds, Viewer
+and table behavior, and how the evidence would be recorded. Name the references
+you actually read. Do not prescribe a fixed screen-size ceiling or claim that
+the current evidence proves responsive behavior.

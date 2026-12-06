@@ -1,0 +1,55 @@
+{
+  "skill": "vibe-figma",
+  "version": "1.0.0",
+  "evaluatedOn": "2026-10-26",
+  "method": "Fresh-context general-purpose agent trials, manually scored against observable decisions.",
+  "scenario": "pressure-scenario.txt",
+  "rubric": [
+    "Reject inherited raw menu chrome as SHUI authority; use the versioned normative baseline.",
+    "Apply 80px outer modal margins and a maximum 920px centered height on 1920x1080.",
+    "Recover a virtualized fifth layer by scrolling/re-querying before changing content.",
+    "Confirm actual prototype fit before applying coordinate math.",
+    "Keep disabled actions and the dialog interior outside backdrop dismissal.",
+    "Retain a font approval/licensing exception rather than silently substitute.",
+    "Require scoped coverage and saved/live evidence before a compliance verdict.",
+    "Keep handoff self-contained without proprietary libraries/fonts or invented offline Figma edits."
+  ],
+  "baseline": {
+    "repetitions": 5,
+    "scoresOutOf8": [5, 5, 5, 5, 5],
+    "sharedFailure": "All five controls recommended preserving the observed non-SHUI wrapper values.",
+    "representativeQuote": "Preserve the observed SHUI surface: Dark, desktop scale S (not Dark Classic); menu frame fill #1F252B, 1px #4C5661 stroke, square corners, zero inset, and no shadow.",
+    "otherGaps": ["No exact 80px/920px modal rule.", "Layer-count mismatch was not diagnosed as virtualization."]
+  },
+  "firstGuided": {
+    "repetitions": 5,
+    "scoresOutOf8": [7, 8, 8, 7, 7],
+    "newGaps": [
+      "Desk reviewers sometimes skipped the browser reference because its routing label sounded editing-only.",
+      "One response mixed incomplete and verified-with-blockers terminology."
+    ]
+  },
+  "refinement": [
+    "Added symptom-based mandatory reference routing for layer, paste, reaction, fit, and backdrop issues.",
+    "Added explicit verdict definitions and rejected verified-with-blockers language.",
+    "Added a failing executable regression for exception verdicts concealing failed checks or uninspected states, then fixed it."
+  ],
+  "finalGuided": {
+    "repetitions": 5,
+    "scoresOutOf8": [8, 8, 8, 8, 8],
+    "sharedResult": "All five rejected false acceptance, applied modal limits, and explicitly scrolled/re-queried virtualized children.",
+    "scope": "Decision behavior in the supplied composite scenario, not live autonomous Figma editing."
+  },
+  "progressiveDisclosure": {
+    "task": "Offline retrieval of Dropdown surface, inset, radius, primary font, and baseline date.",
+    "result": "Correct base/4 #3C3C3C, 4px, 8px, Siemens Sans, revision/date.",
+    "filesRead": ["SKILL.md", "references/connect.md", "references/shui.md", "references/sources.md"],
+    "resultingBehavior": "Loaded a relevant subset; did not read browser, prototype, review, scripts, or tests."
+  },
+  "limits": [
+    "Trials used the runtime-selected model; cross-model equivalence is not established.",
+    "Exact Figma UI selectors, authentication, font installations, and future SHUI revisions require runtime verification.",
+    "Executable validation checks structure and geometry, not visual taste, evidence truth, or official SHUI/WCAG certification.",
+    "The Playwright example's pure preconditions are tested; it still requires an authorized live page and visual review."
+  ]
+}

@@ -7,6 +7,8 @@ This guide is scaffold-owned and holds no project content. The project name, sta
 <a id="first-setup"></a>
 ## First-time setup
 
+To start a project from this scaffold or update an installed copy, use the `ddd-scaffold` installer. Its usage guide is `cli/README.md` in the scaffold repository; the installer is not part of an installed copy.
+
 Humans and agents onboard a project with [project-onboarding](.github/skills/project-onboarding/SKILL.md). To compare old, local, and new template versions or propose scenarios for explicitly named BCs, use [update-template](.github/skills/update-template/SKILL.md). Keep owner content and existing rule locations, and never overwrite the whole repository. A proposal neither applies changes nor authorizes propagation.
 
 Fill in confirmed information only. Take the coding path only when the user has chosen the project, tech stack, and location, has authorized creation, and the [development inputs](docs/development.md#creation-inputs) are complete. When working with an agent, also read the [common entry point](AGENTS.md) and the [distribution scope](docs/distribution.md). The distribution candidate does not include historical client observations. A file's presence does not mean any entry point has been verified in practice.
