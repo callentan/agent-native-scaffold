@@ -17,7 +17,7 @@ Links between formal files take this form; it illustrates syntax only and is not
 [REQ-NNN-AC-01](REQ-NNN-<slug>.md#req-nnn-ac-01)
 ```
 
-An SR keeps its own upstream REQ links, and a VT its own target links. To find downstream items, search in reverse; do not maintain another mapping or verification results in the REQ. A standalone maintenance request can serve directly as the task basis; there is no need to invent a REQ.
+A [UXS](../ux-design/README.md#traceability) and an SR each keep their own upstream REQ links, and a VT its own target links. To find downstream items, search in reverse; do not maintain another mapping or verification results in the REQ. A standalone maintenance request can serve directly as the task basis; there is no need to invent a REQ.
 
 <a id="domain-inputs"></a>
 ## Use optional domain inputs

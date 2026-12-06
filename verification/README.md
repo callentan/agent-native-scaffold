@@ -9,10 +9,10 @@ This directory holds verification plans, target references, coverage navigation,
 |---|---|---|
 | Business acceptance | Users' business goals, rules, and business-observable outcomes | `REQ-NNN-AC-01`, pointing to the stable anchor in the REQ |
 | Software behavior | Specified software behavior, boundaries, errors, and side effects | `SR-NNN-AC-01`, pointing to the stable anchor in the SR |
-| Applicable design verification | Sourced structural, collaboration, or design constraints | For example `ABB-NNN-VC-01`, pointing to the constraint owner |
+| Applicable design verification | Sourced structural, collaboration, interface design, or design constraints | For example `ABB-NNN-VC-01` or `UXS-NNN-AC-01`, pointing to the constraint owner |
 | Standalone maintenance or document check | Explicit completion conditions of the current request or issue | For example `TASK-NNN-AC-01`, pointing to a fixed subsection or record in the actual task source |
 
-A passing software check does not automatically imply that business acceptance has passed. A document check only shows that the structure or content of documents conforms to the conventions within the checked scope; it is not execution of business or software behavior. One VT can cover several targets in the same layer, and several VTs can cover one target, but every target needs its own standalone criterion; different layers should preferably get separate VTs.
+A passing software check does not automatically imply that business acceptance has passed. For an interface, design review, implementation conformance, and usability with real users are [separate evidence](../ux-design/README.md#evidence). A document check only shows that the structure or content of documents conforms to the conventions within the checked scope; it is not execution of business or software behavior. One VT can cover several targets in the same layer, and several VTs can cover one target, but every target needs its own standalone criterion; different layers should preferably get separate VTs.
 
 <a id="domain-scenarios"></a>
 ## Optional domain scenarios and target declarations
@@ -96,7 +96,7 @@ Reviews still follow [verify-change](../.github/skills/verify-change/SKILL.md#do
 ## When domain rules, boundaries, or requirements change
 
 1. Record the changed rule, context, or AC IDs, the source, old and new baselines, and confirmation status. First clarify any business intent that affects behavior but is still unclear.
-2. Follow the references with a semantic review to check dependent UC, INV, REQ, QAS, SR, ABB/ADR, SEQ/SWAS, scenarios/VTs, companions, and tasks; list affected items and items pending re-review. For boundary or interface changes, also check CAPs, context maps, Published Interfaces, partners, and tactical materials in use. **A referencing file can be affected even if it did not copy the numeric rule**; valid links alone do not prove the semantics are unchanged.
+2. Follow the references with a semantic review to check dependent UC, INV, REQ, QAS, UXS, SR, ABB/ADR, SEQ/SWAS, scenarios/VTs, companions, and tasks; list affected items and items pending re-review. For boundary or interface changes, also check CAPs, context maps, Published Interfaces, partners, and tactical materials in use. **A referencing file can be affected even if it did not copy the numeric rule**; valid links alone do not prove the semantics are unchanged.
 3. Update only the affected behavior boundaries, acceptance scenarios, design constraints, VT expectations, and index gaps. Do not change unaffected rules without reason; a no-impact judgment needs a basis.
 4. Keep old results and their original baselines, marking their applicability to current content as `unverified`. Rerun relevant checks against the new baseline and append results; if the object or environment is unavailable, keep `not-run` with the reason.
 5. In the [handoff record](../logs/README.md#handoff), state the changes, gaps, items pending re-review, and items not run.

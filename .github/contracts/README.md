@@ -31,7 +31,7 @@ Everything below is a **structural example**, not a confirmed artifact, configur
 
 | Field | Requirement and meaning |
 |---|---|
-| `schemaVersion`, `id`, `kind`, `scope`, `contentState` | All required. The only formal `kind` enumeration is `$defs.kind` in the schema, a closed set of 11 items; there are no custom plug-in kinds |
+| `schemaVersion`, `id`, `kind`, `scope`, `contentState` | All required. The only formal `kind` enumeration is `$defs.kind` in the schema, a closed set of 12 items; there are no custom plug-in kinds |
 | `upstream` | Optional; deduplicated list of full source references. Empty tuple only when truly omitted; `null`, objects, strings, or invalid elements are errors |
 | `targets` | Optional; deduplicated list of structured records. Each requires `target` and `criterionAnchor`, with an optional non-empty `testId`; owner, anchor, and test identifier must never be dropped |
 | `confirmation` | Required for `confirmed`; if provided, non-empty `by`, `reference`, and `baseline` are required. Only the declaration's shape is validated; it cannot authenticate the person, permissions, or approval |
@@ -306,7 +306,7 @@ Prefer the original artifacts; do not copy the business model for the tools. For
 
 | view | Required Markdown sources and sections (structure is checked; content is not authenticated) |
 |---|---|
-| requirements | REQ, SR; owner AC of REQ/SR |
+| requirements | REQ, SR; owner AC of REQ/SR. A UXS on the declared `upstream` chain between them is followed and keeps its own owner AC; it is not a required source |
 | stories | US `task` and `checklist`, plus SR sources |
 | architecture | ABB `structure`, `interfaces`, and `runtime`, plus ADR `decision` |
 | sequences | SEQ `basis`, `participants`, `paths`, and `diagram`, plus ABB sources; read the source for timing, partner, and async meaning |

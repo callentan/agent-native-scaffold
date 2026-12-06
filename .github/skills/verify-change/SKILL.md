@@ -114,11 +114,12 @@ Purpose: answer a question about which formal objects exist, from the actual fil
 Purpose: check that a BC's derived requirements, design, verification, and generated or maintained code stay within their sources and authorized boundaries. By default, follow [read-only mode](#review-mode); do not generate or run anything automatically.
 
 1. Start from the [complete acceptance criteria](#coverage).
-2. Read the actual SRs, optional US, ABB/ADR, VT/companion, SEQ/SWAS, and source baselines. Formal relationships and content state follow existing metadata; the body only explains sources and independent criteria. Do not forcibly migrate old lightweight materials.
+2. Read the actual SRs, optional UXS and US, ABB/ADR, VT/companion, SEQ/SWAS, and source baselines. Formal relationships and content state follow existing metadata; the body only explains sources and independent criteria. Do not forcibly migrate old lightweight materials.
 3. Check requirements and slices:
    - Do the REQ/UC/INV/CAP/QAS sufficiently support the written software behavior, rejections/errors, and forbidden side effects?
    - Are unconfirmed sources, roles, metrics, and concurrency/failure policies still explicitly open?
    - Does the US only organize slices, rather than become a mandatory bridge?
+   - When a UXS exists, do the SRs cover every state it lists, and is [design evidence](../../../ux-design/README.md#evidence) kept separate from behavior runs?
    - Do ABB/VT depend only on their own required inputs?
 4. Check architecture and code boundaries:
    - Do ABB/ADR contain only sourced structural constraints and real trade-offs?
@@ -162,7 +163,7 @@ Purpose: classify open questions and BLs by their evidence, and recommend closur
 Purpose: before any run, trace what a change to rules, contexts, acceptance criteria, or baselines affects, and mark old results for re-review.
 
 1. Compare the old and new rules, contexts, acceptance criteria, and baselines. List the actual changed IDs/locations, sources, and confirmation state.
-2. Trace dependents by references and business meaning: dependent models, UC/INV, REQ/QAS, SRs, US, ABB/ADR, SEQ/SWAS, scenarios/VTs with their companions, and tasks. For boundary changes, also check CAP, the context map, Published Interfaces, and consumers. A value in one rule file can still affect the artifacts that reference it.
+2. Trace dependents by references and business meaning: dependent models, UC/INV, REQ/QAS, UXS, SRs, US, ABB/ADR, SEQ/SWAS, scenarios/VTs with their companions, and tasks. For an affected UXS, also re-review its recorded design source baseline. For boundary changes, also check CAP, the context map, Published Interfaces, and consumers. A value in one rule file can still affect the artifacts that reference it.
 3. Include [incoming ADRs](../define-requirements/SKILL.md#incoming-adr), [Intended Use](../define-requirements/SKILL.md#intended-use), and governance/risk references only when actually provided and applicable. If a source is missing, state that the affected judgment cannot be completed. Do not make risk decisions on anyone's behalf.
 4. Following the [impact guide](../../../verification/README.md#change-impact), list the affected items with their sources, rationale, severity, who needs to confirm what, and the suggested order. Give a rationale for any no-impact judgment. A suggested order is not a change that has been made.
 5. Handle acceptance changes: clarify unconfirmed business changes first, and do not change rules or delete original acceptance criteria on your own. Update acceptance boundaries, error/forbidden side effects, and VT expectations only after confirmation and authorization. Keep regression scenarios that still hold.

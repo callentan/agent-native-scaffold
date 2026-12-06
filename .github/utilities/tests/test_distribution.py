@@ -707,6 +707,8 @@ class DistributionTests(unittest.TestCase):
             "verification/INDEX.md", "stakeholder-requirements/product.md",
             "domain-model/overview.md",
             "src/README.md", "_templates/items/stakeholder-requirement.md",
+            "ux-design/README.md", "ux-design/INDEX.md", "_templates/items/ux-specification.md",
+            ".github/skills/design-experience/SKILL.md",
             "_templates/items/verification-test.md", "_templates/items/verification-test.feature",
             ".github/skills/implement-task/SKILL.md",
             ".github/skills/verify-change/SKILL.md",
@@ -820,6 +822,7 @@ class DistributionTests(unittest.TestCase):
         expected_guides = {
             "domain-model": ["INDEX.md", "README.md", "overview.md"],
             "stakeholder-requirements": ["INDEX.md", "README.md", "product.md"],
+            "ux-design": ["INDEX.md", "README.md"],
             "software-requirements": ["INDEX.md", "README.md"],
             "user-stories": ["INDEX.md", "README.md"],
             "architecture": ["INDEX.md", "README.md"],
@@ -1527,8 +1530,8 @@ class DistributionTests(unittest.TestCase):
             for entry in self.manifest()["files"]
         }
         reported_hashes = {item["path"]: item["candidate_sha256"] for item in verification["files"]}
-        self.assertEqual(len(expected_hashes), 122)
-        self.assertEqual(122, verification["verified_count"])
+        self.assertEqual(len(expected_hashes), 127)
+        self.assertEqual(127, verification["verified_count"])
         self.assertEqual(expected_hashes, reported_hashes)
         self.assertEqual(before, source_bytes(candidate))
 

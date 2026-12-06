@@ -527,6 +527,48 @@ class ModelExportTests(ModelFixture):
         self.assertIn({"reference": "software-requirements/SR-001.md",
                        "baseline": byte_baseline(self.root / "software-requirements/SR-001.md")}, view["evidenceRefs"])
 
+    def test_requirements_view_follows_a_ux_specification_between_req_and_sr(self):
+        uxs = write_metadata(
+            self.root, metadata(id="UXS-001", kind="ux-specification",
+                                upstream=[self.scope + "/REQ-001#req-001-ac-01"]),
+            '# UXS-001: Borrowing desk\n\n<a id="uxs-001-ac-01"></a>\n'
+            '### UXS-001-AC-01: Over-allowance state\n\n'
+            'The over-allowance state names the reason and offers no borrow action.\n',
+            "ux-design/UXS-001.md")
+        source = write_metadata(
+            self.root, metadata(id="SR-002", kind="software-requirement",
+                                upstream=[self.scope + "/UXS-001#uxs-001-ac-01"]),
+            '# SR-002: Borrowing desk behavior\n\n<a id="sr-002-ac-01"></a>\n'
+            '### SR-002-AC-01: Disabled borrow action\n\n'
+            'An over-allowance member is shown the reason and cannot submit.\n',
+            "software-requirements/SR-002.md")
+        self.manifest(self.select("requirements", source))
+        view = self.export()["views"]["requirements"]
+        self.assertEqual("available", view["state"])
+        self.assertEqual([], view["gaps"])
+        for reference in ("SR-002#sr-002-ac-01", "UXS-001#uxs-001-ac-01", "REQ-001#req-001-ac-01"):
+            self.assertIn(self.scope + "/" + reference, view["artifactRefs"])
+        self.assertIn({"reference": "ux-design/UXS-001.md", "baseline": byte_baseline(uxs)},
+                      view["evidenceRefs"])
+
+    def test_ux_specification_without_owner_acceptance_keeps_a_partial_gap(self):
+        write_metadata(
+            self.root, metadata(id="UXS-001", kind="ux-specification",
+                                upstream=[self.scope + "/REQ-001#req-001-ac-01"]),
+            '# UXS-001: Borrowing desk\n\n<a id="flows"></a>\n## Task flows\n'
+            'A member opens the desk and requests a loan.\n', "ux-design/UXS-001.md")
+        source = write_metadata(
+            self.root, metadata(id="SR-002", kind="software-requirement",
+                                upstream=[self.scope + "/UXS-001#flows"]),
+            '# SR-002: Borrowing desk behavior\n\n<a id="sr-002-ac-01"></a>\n'
+            '### SR-002-AC-01: Open the desk\n\nThe desk lists the member loans.\n',
+            "software-requirements/SR-002.md")
+        self.manifest(self.select("requirements", source))
+        view = self.export()["views"]["requirements"]
+        self.assertEqual("partial", view["state"])
+        self.assertIn("ux-design/UXS-001.md: missing owner acceptances", view["gaps"])
+        self.assertIn(self.scope + "/UXS-001#flows", view["artifactRefs"])
+
     def test_exact_local_git_commit_and_blob_sources_are_verified_without_filters(self):
         _, paths, selection = self.summary_sources()
         seed_git_repo(self.root)
