@@ -15,6 +15,7 @@ The maker-side copy and verification operation is not part of the candidate. It 
 - Reading guides and copying blank forms does not require Python or a maintenance-tool install.
 - The optional maintenance tools target Windows, Linux, and macOS using Python 3.11+ and the included dependency manifests. Paths are explicit inputs or project-relative resources, never a personal directory, drive, or fixed virtual-environment layout. The downstream project must choose and maintain its own application stack and commands; `src/` remains only a guide.
 - Hooks are optional files. Copying or importing them does not install hooks, change Git configuration, create a hosted check, or configure permissions.
+- Optional components are kept outside this candidate, under `optional/` in the scaffold source. The `ddd-scaffold` installer copies one only when it is selected, lists its files in `.scaffold/locked.txt`, and records the selection in `.scaffold/receipt.json`. An unselected component leaves no files in the project; `ddd-scaffold update --with <component>` adds one later.
 - Local-source setup is explicit and local. Offline extraction does not fetch sources or send data. No audio provider, model, SDK, or transcription adapter is selected.
 - The local template-update utility is a read-only proposal tool. Its maintainer-only proposal workflow and any fan-out/target checkout are excluded.
 - JSON, SVG, and HTML rendering are included, including the parameterized presentation capability. PDF/PPTX remain unavailable; the renderer manifest does not select an engine.

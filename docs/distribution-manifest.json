@@ -171,6 +171,7 @@
     {"path": "__pycache__/", "reason": "Generated Python bytecode caches are never copied."},
     {"path": "session-state/", "reason": "Private session artifacts and helpers are never copied."},
     {"path": "cli/", "reason": "Maker-side installer/updater package that produces the copy; it is not copied into projects."},
+    {"path": "optional/", "reason": "Optional components and their registry; the installer copies one only when it is selected, never as part of the base copy."},
     {"path": "pyproject.toml", "reason": "Packaging metadata for the installer; not part of the project scaffold."}
   ]
 }

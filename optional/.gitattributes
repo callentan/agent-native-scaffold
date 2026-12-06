@@ -1,0 +1,2 @@
+# Vendored bundles keep their exact bytes, so their own checksum files stay valid.
+vibe-figma/** -text
