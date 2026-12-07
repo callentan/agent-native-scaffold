@@ -1,5 +1,5 @@
 ---
-name: reverse-engineer-domain
+name: mine-domain-sources
 description: Use when domain knowledge is implicit in existing documents, code, supplied excerpts or authorized external records, or those sources conflict with stated business rules. Not for clarifying or deciding business rules (use define-requirements) or for reviewing domain artifacts (use verify-change).
 ---
 

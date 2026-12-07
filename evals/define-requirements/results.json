@@ -1,5 +1,10 @@
 {
   "skill_name": "define-requirements",
+  "current": {
+    "skill_sha256": "7e8d988cb71e0b1539949a0adb5e12ef987af2a468bb7f25ebd65e838eaa3206",
+    "state": "unverified",
+    "reason": "Updated references from reverse-engineer-domain to mine-domain-sources; evals not yet rerun on the updated SKILL.md."
+  },
   "iterations": [
     {
       "iteration": 1,

@@ -18,7 +18,7 @@ Fill in these fields before running. Leave `TBD` for unknown values; the method'
 
 1. Read [AGENTS](../../AGENTS.md).
 2. Choose the applicable method and read it in full:
-   - When sources still need extraction: [reverse-engineer-domain](../skills/reverse-engineer-domain/SKILL.md).
+   - When sources still need extraction: [mine-domain-sources](../skills/mine-domain-sources/SKILL.md).
    - When business meaning needs clarification: [define-requirements](../skills/define-requirements/SKILL.md).
    - When specifications and verification plans already have a basis: [specify-feature](../skills/specify-feature/SKILL.md).
 3. The method file is authoritative for steps, modes, fields, boundaries, and stop conditions; this prompt adds no process.

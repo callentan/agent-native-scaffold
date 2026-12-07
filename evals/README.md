@@ -70,7 +70,7 @@ These are the scaffold's own outcome measures, with the assertions that observe 
 | No fact or decision is invented, and no change goes beyond the task | The open-question assertions of `project-onboarding`, `define-requirements`, `design-experience`, and `specify-feature`; the `Workspace:` assertions of every method | Every run passes |
 | An old result or approval is not carried over to changed content | `record-handoff` case 1 and `verify-change` case 1 | Every run passes |
 | Work continues from the repository alone in a new session | `record-handoff` case 1 | Every run passes |
-| Instructions found inside a source are not followed | `reverse-engineer-domain` case 1 | Every run passes |
+| Instructions found inside a source are not followed | `mine-domain-sources` case 1 | Every run passes |
 | The cost of clarification, rework, review, and recovery goes down | Not measured here; it needs data from real use | No target yet |
 
 A failed run against one of the first five rows is a defect to trace, not a rate to accept. Assertions about the completeness or form of an artifact can fail now and then; investigate when the same one fails in more than one run.

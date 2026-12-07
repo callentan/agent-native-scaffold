@@ -2,7 +2,7 @@
 description: Extract domain candidates to be confirmed from existing materials, implementations, or explicit excerpts that you are permitted to read.
 ---
 
-# Extract domain candidates by reverse engineering
+# Extract domain candidates from existing sources
 
 Fill in these fields before running. Leave `TBD` for unknown values; the method's stop conditions decide what a missing input blocks.
 
@@ -16,6 +16,6 @@ Fill in these fields before running. Leave `TBD` for unknown values; the method'
 ## Instructions
 
 1. Read [AGENTS](../../AGENTS.md).
-2. Read [reverse-engineer-domain](../skills/reverse-engineer-domain/SKILL.md) in full, then apply its [extraction and comparison](../skills/reverse-engineer-domain/SKILL.md#extract) section.
+2. Read [mine-domain-sources](../skills/mine-domain-sources/SKILL.md) in full, then apply its [extraction and comparison](../skills/mine-domain-sources/SKILL.md#extract) section.
 3. Reading an implementation does not authorize running it or sending materials.
 4. The method file is authoritative for steps, modes, fields, boundaries, and stop conditions; this prompt adds no process.

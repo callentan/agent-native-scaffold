@@ -16,7 +16,7 @@ flowchart TD
     Onboard --> Biz{"Business matters involved?"}
     Biz -- No --> Specify
     Biz -- Yes --> Mine{"Existing documents or code to mine?"}
-    Mine -- Yes --> Extract["reverse-engineer-domain<br/>Candidates only, not confirmed facts"]
+    Mine -- Yes --> Extract["mine-domain-sources<br/>Candidates only, not confirmed facts"]
     Mine -- No --> Define
     Extract --> Define
 
@@ -87,7 +87,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | 0. Onboard | [project-onboarding](../.github/skills/project-onboarding/SKILL.md) | Goal, scope, and authorization of the task; confirmed project materials | Confirmed registration fields, recorded gaps, applicability of business modeling | Unconfirmed fields stay unconfirmed; no guessed stage |
 | 1. Model and clarify | [define-requirements](../.github/skills/define-requirements/SKILL.md) | Business matters apply | [Product description](../stakeholder-requirements/product.md#product), [domain overview](../domain-model/overview.md) or domain artifacts, REQs | Respondents or sources missing; open questions remain open |
-| 1a. Mine existing material (optional) | [reverse-engineer-domain](../.github/skills/reverse-engineer-domain/SKILL.md) | Existing documents or code the user has authorized | Candidates with their sources | Candidates are never confirmed automatically |
+| 1a. Mine existing material (optional) | [mine-domain-sources](../.github/skills/mine-domain-sources/SKILL.md) | Existing documents or code the user has authorized | Candidates with their sources | Candidates are never confirmed automatically |
 | 1b. Design the experience (optional) | [design-experience](../.github/skills/design-experience/SKILL.md) | The task has an interface that people operate; REQs and shared terms are available | UXS files in `ux-design/`, the optional [project design baseline](../ux-design/INDEX.md#baseline), and a design in the design tool with its recorded version | No interface: state that it does not apply. An undrawn design is never recorded as drawn |
 | 2. Specify | [specify-feature](../.github/skills/specify-feature/SKILL.md) | Sources and requirements sufficient | `software-requirements/`, `architecture/`, `verification/`, and [verification index](../verification/INDEX.md#coverage-index) | Insufficient sources send the work back to stage 1 |
 | 3a. Create (gated) | [generate-code](../.github/skills/generate-code/SKILL.md) | Project, stack, location, commands, and creation permission all confirmed ([creation inputs](development.md#creation-inputs)) | Initial files that passed the preflight gate | Any missing input or conflicting non-empty target stops the write |

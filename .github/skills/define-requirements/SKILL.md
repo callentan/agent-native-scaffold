@@ -1,6 +1,6 @@
 ---
 name: define-requirements
-description: Use when business goals or rules are unclear, a domain model has gaps or drift, terms conflict across contexts, a Published Interface or Intended Use changes, or an incoming ADR must be handled. Not for extracting candidates from existing documents or code (use reverse-engineer-domain) or for software requirements, design, and verification plans (use specify-feature).
+description: Use when business goals or rules are unclear, a domain model has gaps or drift, terms conflict across contexts, a Published Interface or Intended Use changes, or an incoming ADR must be handled. Not for extracting candidates from existing documents or code (use mine-domain-sources) or for software requirements, design, and verification plans (use specify-feature).
 ---
 
 # Clarify domain facts and stakeholder requirements
@@ -17,7 +17,7 @@ Each activity is a focused entry point. Run only the activity this session needs
 - Incoming external commitments or a Published Interface change → [Published Interface evolution](#published-interface).
 - Incoming external decision → [Incoming ADR](#incoming-adr).
 - Change to an existing Intended Use → [Intended Use revision](#intended-use) (optional).
-- Extraction from sources, not clarification of business meaning → use [reverse-engineer-domain](../reverse-engineer-domain/SKILL.md) instead.
+- Extraction from sources, not clarification of business meaning → use [mine-domain-sources](../mine-domain-sources/SKILL.md) instead.
 
 Before any activity, collect the Inputs and confirm the session mode. Outputs and Stop conditions apply to every activity.
 

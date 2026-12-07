@@ -1,5 +1,10 @@
 {
-  "skill_name": "reverse-engineer-domain",
+  "skill_name": "mine-domain-sources",
+  "current": {
+    "skill_sha256": "604d7e78f5703a08a6c87441fc9473d23c2d3784d91dd6cafe2838ba02b096c4",
+    "state": "unverified",
+    "reason": "Method renamed from reverse-engineer-domain to mine-domain-sources; evals not yet rerun on the renamed SKILL.md."
+  },
   "iterations": [
     {
       "iteration": 1,

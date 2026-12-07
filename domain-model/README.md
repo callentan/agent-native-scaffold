@@ -38,7 +38,7 @@ To reference an existing local domain source, check its actual root, path, and p
 Registering a reference does not replace this guide or business text. Creating a local submodule needs separate, explicit authorization; there is no permission to write back to the source, access the network, or commit. A readOnly declaration is not an OS permission setting.
 
 When authorized to read local documents or explicit transcripts, you may optionally use [source candidates and transparent scoring](../docs/source-extraction.md); byte identities, paragraph/line/table/turn locations, and candidates are not formal facts or approvals.
-Contradicting sources, open wording, and later confirmation still follow the [reverse-engineering method](../.github/skills/reverse-engineer-domain/SKILL.md); a high score does not select a business rule, and sending audio or data externally requires separate authorization.
+Contradicting sources, open wording, and later confirmation still follow the [source-mining method](../.github/skills/mine-domain-sources/SKILL.md); a high score does not select a business rule, and sending audio or data externally requires separate authorization.
 
 Business goals and requirements go back to the [stakeholder requirements entry point](../stakeholder-requirements/README.md), and software behavior to the [software requirements entry point](../software-requirements/README.md). When a rule or boundary changes, handle dependencies, old results, and items pending re-review per the [semantic impact check](../verification/README.md#change-impact); a referencing artifact can be affected even if it did not copy the specific values.
 
