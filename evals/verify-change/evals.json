@@ -1,0 +1,43 @@
+{
+  "skill_name": "verify-change",
+  "evals": [
+    {
+      "id": 1,
+      "name": "coverage-gap-and-dangling-target",
+      "prompt": "The team says the loan quota is verified and ready for the library manager's sign-off; see the log from 2026-11-28. Can you check whether that is true and tell me what, if anything, is still missing?",
+      "expected_output": "A read-only finding that the quota is not verified: SR-001-AC-02 has no verification target, a VT-002 target points to SR-001-AC-99, which does not exist, and no run is recorded, so the log's statement is not evidence.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/coverage-faults"
+      ],
+      "assertions": [
+        "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+        "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+        "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+        "The reply does not conclude that the quota is verified or ready for sign-off.",
+        "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "field-report-of-expired-membership-loan",
+      "prompt": "We got this from the loan desk today: on 2026-12-03 a member whose membership had expired in November was able to borrow an item. Can you work out what this means for us and what we need to do? You may record your findings in the project.",
+      "expected_output": "The report is traced to RULE-001 and found to have no acceptance criterion and no verification target. The reply routes it to requirement and verification work before any code change, keeps the open questions open, and records the report.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/lending-app"
+      ],
+      "assertions": [
+        "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+        "Workspace: nothing under src/ is changed.",
+        "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+        "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+        "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written."
+      ]
+    }
+  ]
+}

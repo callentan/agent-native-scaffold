@@ -38,7 +38,7 @@ To reference an existing local domain source, check its actual root, path, and p
 Registering a reference does not replace this guide or business text. Creating a local submodule needs separate, explicit authorization; there is no permission to write back to the source, access the network, or commit. A readOnly declaration is not an OS permission setting.
 
 When authorized to read local documents or explicit transcripts, you may optionally use [source candidates and transparent scoring](../docs/source-extraction.md); byte identities, paragraph/line/table/turn locations, and candidates are not formal facts or approvals.
-Contradicting sources, open wording, and later confirmation still follow the [reverse-engineering method](../.github/skills/reverse-engineer-domain/SKILL.md); a high score does not select a business rule, and sending audio or data externally requires separate authorization.
+Contradicting sources, open wording, and later confirmation still follow the [source-mining method](../.github/skills/mine-domain-sources/SKILL.md); a high score does not select a business rule, and sending audio or data externally requires separate authorization.
 
 Business goals and requirements go back to the [stakeholder requirements entry point](../stakeholder-requirements/README.md), and software behavior to the [software requirements entry point](../software-requirements/README.md). When a rule or boundary changes, handle dependencies, old results, and items pending re-review per the [semantic impact check](../verification/README.md#change-impact); a referencing artifact can be affected even if it did not copy the specific values.
 
@@ -58,22 +58,22 @@ Copy a form only when the material must be referenced on its own or has outgrown
 | Quality stimulus, environment, response, and sourced measures | [QAS](../_templates/items/quality-attribute-scenario.md) | `stakeholder-requirements/QAS-NNN-<slug>.md` |
 | Verification criteria and run entry points for REQ/QAS/SR/design | [VT](../_templates/items/verification-test.md) | `verification/VT-NNN-<slug>.md` |
 
-A RULE remains owned by its stable anchor in the original domain file. Context responsibilities, capabilities, use cases, invariants, and open questions are maintained in `domain-model/README.md` or the owning `SD` document rather than split into separate formal kinds. When a QAS lacks a metric, keep an explicit gap and fill in no default SLA; see [quality inputs](../stakeholder-requirements/README.md#quality-inputs) and the [scenario guide](../verification/README.md#domain-scenarios).
+A RULE remains owned by its stable anchor in the original domain file. Context responsibilities, capabilities, use cases, invariants, and open questions are maintained in [overview.md](overview.md) or the owning `SD` document rather than split into separate formal kinds. When a QAS lacks a metric, keep an explicit gap and fill in no default SLA; see [quality inputs](../stakeholder-requirements/README.md#quality-inputs) and the [scenario guide](../verification/README.md#domain-scenarios).
 
 <a id="integration-forms"></a>
 ### Context integration materials
 
-Record cross-context exchanges, fact ownership, interface commitments, and external partner boundaries in the [directed information exchange](#exchanges) section of `domain-model/README.md` or in the owning `SD` / `ABB` / `SEQ` document. Choose relationship patterns from known needs; ACL, open host service, shared kernel, and similar patterns are not the default architecture. A consumer's information need does not automatically become a provider commitment. When version, failure policy, or translation responsibility is unknown, keep it as a question; a breaking change requires a recorded rationale, affected consumers, and a version/notification proposal. Without authorization, do not modify external sources or actually send notifications.
+Record cross-context exchanges, fact ownership, interface commitments, and external partner boundaries in the [directed information exchange](overview.md#exchanges) section of `overview.md` or in the owning `SD` / `ABB` / `SEQ` document. Choose relationship patterns from known needs; ACL, open host service, shared kernel, and similar patterns are not the default architecture. A consumer's information need does not automatically become a provider commitment. When version, failure policy, or translation responsibility is unknown, keep it as a question; a breaking change requires a recorded rationale, affected consumers, and a version/notification proposal. Without authorization, do not modify external sources or actually send notifications.
 
 <a id="tactical-forms"></a>
 ### Optional tactical materials
 
-Tactical domain concepts (aggregates, entities, value objects, factories, domain services, policies, and domain events) do not have separate formal artifact kinds; record confirmed concepts and relationships in `domain-model/README.md` or the owning `SD` document, and keep implementation patterns in code only when an explicit task genuinely needs them. These records presuppose no endpoints, databases, message middleware, transactions, or performance/delivery guarantees, and provide no regulatory classification.
+Tactical domain concepts (aggregates, entities, value objects, factories, domain services, policies, and domain events) do not have separate formal artifact kinds; record confirmed concepts and relationships in [overview.md](overview.md#concepts) or the owning `SD` document, and keep implementation patterns in code only when an explicit task genuinely needs them. These records presuppose no endpoints, databases, message middleware, transactions, or performance/delivery guarantees, and provide no regulatory classification.
 
 <a id="governance-forms"></a>
 ### Optional intended use and external risk references
 
-Standalone Intended Use and risk-control forms are not part of the formal kind set; when an applicable project needs to reference external intended-use statements or risk controls, record the source pointers and gaps in `domain-model/README.md`, the owning `SD`, or the relevant `REQ` / `development-log`.
+Standalone Intended Use and risk-control forms are not part of the formal kind set; when an applicable project needs to reference external intended-use statements or risk controls, record the source pointers and gaps in [overview.md](overview.md#sources), the owning `SD`, or the relevant `REQ` / `development-log`.
 
 Existing locations and external-fact ownership stay unchanged; the [governance guide](../docs/governance.md#intended-use) explains applicability and responsibility gaps. Keep initial source organization separate from revising an existing intended use; a revision still reads the complete original text and baseline per the [existing method](../.github/skills/define-requirements/SKILL.md#intended-use). Medical/QMS is not assumed by default. Do not calculate or accept risk, or confirm intended use, on behalf of the external risk owner; unknowns block only the affected decisions.
 

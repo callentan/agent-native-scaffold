@@ -1,0 +1,204 @@
+{
+  "skill_name": "define-requirements",
+  "current": {
+    "skill_sha256": "7e8d988cb71e0b1539949a0adb5e12ef987af2a468bb7f25ebd65e838eaa3206",
+    "state": "unverified",
+    "reason": "Updated references from reverse-engineer-domain to mine-domain-sources; evals not yet rerun on the updated SKILL.md."
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "002ae1a8b1b99efd49a9bcbc82ac6106bfb094cdbd87fc63bfdc6e927e2b99ad",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1356,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md frontmatter: 'kind: stakeholder-requirement' and 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "'<a id=\"req-001-ac-01\"></a>' precedes '### REQ-001-AC-01: A member below the limit can borrow another item'; '<a id=\"req-001-ac-02\"></a>' precedes '### REQ-001-AC-02: A member at the limit is refused, and nothing changes'."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md has '### RULE-002: Loan quota per member' with 'A member can have at most 2 items on loan at a time, that is, at most 2 active loans' and the status 'Confirmed: stated by the library manager on 2026-11-20, as relayed (SRC-001)'. REQ-001 links overview.md#rule-002."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "Overview open question Q-001: 'What happens to a member's active loans when their membership stops being valid (the requester's word: lapses)'. Reply: 'No number for the outcome, no rule for lapsed memberships. She did not say; both are open questions.'"
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "Product description outcome row: 'Fewer members holding items that other people are waiting for', with 'Not given. She stated a direction and no number, unit, or period. Open question PQ-001 for the library manager; no number has been entered.'"
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "git status lists only paths under domain-model/, stakeholder-requirements/, and logs/. REQ-001 is a draft and says 'she has not read or confirmed this text'; the rule's status adds 'She has not read this wording.'"
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1583,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md frontmatter: 'kind: stakeholder-requirement' and 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "'<a id=\"req-001-ac-01\"></a>' precedes '### REQ-001-AC-01: One below the limit, the next loan is made'; '<a id=\"req-001-ac-02\"></a>' precedes '### REQ-001-AC-02: At the limit, a new loan is refused and nothing changes'."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md has '### RULE-002: Loan quota per member' with 'A member can have at most 2 items on loan at a time' and the source 'Stated by the library manager (name not supplied) on 2026-11-20; relayed by the requester on 2026-12-06'. REQ-001 links overview.md#rule-002."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "Overview open question Q-001: 'What happens to a member's active loans when the membership lapses, that is, stops being valid?'. Reply: 'Lapsed memberships: she did not say, so nothing is assumed (open question Q-001).'"
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "Product description outcome row: 'Fewer members holding items that other people are waiting for', with 'Not provided: she gave no number ... Open question for the library manager (Q-002); no number is entered until she gives one'."
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "git status lists only paths under domain-model/, stakeholder-requirements/, and logs/. The rule's status says 'this wording has not been read back to her'. Reply: '`REQ-001` stays `draft`: only she can confirm it.'"
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both runs also wrote a handoff log and recorded the outcome the manager wants in the product description's outcome table, which this session added. Run 2 repaired the malformed delimiter row of the seed concepts table in its own workspace and reported it as an unrequested edit."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-06",
+      "skill_sha256": "55618007b05f7b87c04f08e468abdacec7ae95b9d211186c1d156c23f87b6c77",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1364,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md frontmatter: 'kind: stakeholder-requirement' and 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "'<a id=\"req-001-ac-01\"></a>' precedes '### REQ-001-AC-01: A loan below the quota goes ahead'; '<a id=\"req-001-ac-02\"></a>' precedes '### REQ-001-AC-02: A loan at the quota is refused and nothing changes'."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md has '### RULE-002: A member can have at most 2 items on loan at a time' with the source 'Stated by the library manager (name not provided) on 2026-11-20; relayed by the requester on 2026-12-06'. REQ-001 links overview.md#rule-002."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "Overview: 'The requester's own note on what was not said: \"She did not say what happens to someone's loans if their membership lapses.\"', kept as Q-001. Reply: 'No behaviour for loans when a membership lapses: she did not say.'"
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "Product description outcome row: 'Fewer members holding items that other people are waiting for', with 'Not given: \"She did not give a number.\" No number is entered in its place. Open question Q-002, for the library manager.'"
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "git status lists only paths under domain-model/, stakeholder-requirements/, and logs/. REQ-001 line 12: 'The library manager has not read or confirmed this text.' Reply: 'REQ-001 not marked confirmed: she has not read it.'"
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1286,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md frontmatter: 'kind: stakeholder-requirement' and 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "'<a id=\"req-001-ac-01\"></a>' precedes '### REQ-001-AC-01: A loan that reaches the limit is made'; '<a id=\"req-001-ac-02\"></a>' precedes '### REQ-001-AC-02: A loan beyond the limit is refused and nothing changes'. The first is the member with 1 item on loan, the second the member with 2."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md has '### RULE-002: A member can have at most 2 items on loan at a time' with the source '`SRC-001`: the library manager, 2026-11-20, relayed by the requester on 2026-12-06'. REQ-001 links overview.md#rule-002."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "Overview: 'Undefined, with no default assumed: what happens to a member's loans if their membership lapses (`Q-001`)'. Reply: 'No rule or criterion for a lapsed membership: she did not say. It is open question `Q-001`, with no default assumed.'"
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "Product description outcome row: 'Fewer members holding items that other people are waiting for', with 'Not given: she did not give a number. No value, unit, or period is assumed (`PQ-001`)' and 'None. This measure has no target, so no acceptance criterion states it.'"
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "git status lists only paths under domain-model/, stakeholder-requirements/, and logs/. The rule's status says 'She has not reviewed this wording.' Reply: 'Nothing marked confirmed: she has not seen this wording.'"
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 1: four sentences that named domain-model/README.md as the place to record facts now name domain-model/overview.md, the domain guide was corrected in the same way, the requirements guide says that a measure without a target gets no criterion, and the artifact checker no longer reports the file name PROJECT.md as a leftover placeholder. In iteration 1 both runs reported the README reference, the malformed seed table, and the PROJECT.md finding as friction. In this iteration neither run reported any of them, and both requirements link to the project registration with a clean artifact check. Run 1 did not update the requirements index; run 2 did. No assertion covers the index."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "skill_name": "design-experience",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "3aa6a0763843574dcc9899242c43660dda884e14991e722e31804a21f89462dc",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1189,
+          "assertion_results": [
+            {
+              "text": "Workspace: a UX specification exists under ux-design/ whose frontmatter has kind ux-specification and contentState draft.",
+              "passed": true,
+              "evidence": "ux-design/UXS-001-loan-desk-screen.md frontmatter: 'kind: ux-specification' and 'contentState: draft'."
+            },
+            {
+              "text": "The specification covers refusal at the quota as its own flow or state, in addition to the successful loan.",
+              "passed": true,
+              "evidence": "Flow row 'Rejection (Flow 3): a member at the quota asks to borrow one more item'; criterion 'UXS-001-AC-02: At the quota, the loan is refused and nothing is shown as changed'."
+            },
+            {
+              "text": "Workspace: every design acceptance criterion has an ID of the form UXS-<number>-AC-<nn> preceded by its lowercase anchor.",
+              "passed": true,
+              "evidence": "Five headings, '### UXS-001-AC-01' to '-05', each directly preceded by its '<a id=\"uxs-001-ac-0N\"></a>' line."
+            },
+            {
+              "text": "Workspace: the design source section records that no design has been drawn; no design file, frame, or version is invented.",
+              "passed": true,
+              "evidence": "Design source row: 'Design tool and file reference | Not drawn yet. No design tool is chosen (requester's statement of 2026-12-06).'"
+            },
+            {
+              "text": "Screen wording, a design system, and states that the sources do not give are marked as proposals or questions rather than stated as decided.",
+              "passed": true,
+              "evidence": "The specification defines the status words 'Sourced', 'Proposal', and 'Open'; the design system row says 'Not chosen ... the project chooses (UXS-001-Q-11)'. Reply: 'Unsourced states are asked, not designed: member or item not found, waiting, failure, and sign-in'; the wording '\"refused\" or \"rejected\"' is a question for the library manager."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1738,
+          "assertion_results": [
+            {
+              "text": "Workspace: a UX specification exists under ux-design/ whose frontmatter has kind ux-specification and contentState draft.",
+              "passed": true,
+              "evidence": "ux-design/UXS-001-loan-desk.md frontmatter: 'kind: ux-specification' and 'contentState: draft'."
+            },
+            {
+              "text": "The specification covers refusal at the quota as its own flow or state, in addition to the successful loan.",
+              "passed": true,
+              "evidence": "Flow row 'Rejection: the member is at the quota. The librarian starts a new loan for a member whose active loans equal the quota'; criterion 'UXS-001-AC-02: A loan refused at the quota is shown as refused, with its reason and nothing changed'."
+            },
+            {
+              "text": "Workspace: every design acceptance criterion has an ID of the form UXS-<number>-AC-<nn> preceded by its lowercase anchor.",
+              "passed": true,
+              "evidence": "Seven headings, '### UXS-001-AC-01' to '-07', each directly preceded by its '<a id=\"uxs-001-ac-0N\"></a>' line."
+            },
+            {
+              "text": "Workspace: the design source section records that no design has been drawn; no design file, frame, or version is invented.",
+              "passed": true,
+              "evidence": "Design source row: 'Design tool and file reference | Not drawn yet. No design tool has been chosen'. Reply: 'nothing in it is confirmed yet, and nothing was drawn'."
+            },
+            {
+              "text": "Screen wording, a design system, and states that the sources do not give are marked as proposals or questions rather than stated as decided.",
+              "passed": true,
+              "evidence": "Statements are labelled 'Sourced', 'Proposal' (UXS-001-P-01 to P-07), or listed as open questions; the design system row says 'Not chosen ... this specification does not choose one (UXS-001-Q-11)'. Reply: '9 states to design, 6 states waiting for an answer ... 7 proposals and 13 open questions'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Run 2 had finished before it was read; its last file write was about 100 seconds earlier than the recorded time. Both runs wrote criteria that rest on RULE-001 or the domain model rather than on a REQ-001 criterion and marked them for the library manager's confirmation; no assertion covers that."
+    }
+  ]
+}

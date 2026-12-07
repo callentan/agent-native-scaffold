@@ -2,7 +2,7 @@
 
 These optional tools read only local files explicitly selected for this run and return candidates; they do not write formal domain facts.
 Users check read authorization first; a readable file is not permission to process real private documents or send material.
-The [reverse-engineering method](../.github/skills/reverse-engineer-domain/SKILL.md) remains responsible for returning to the sources,
+The [source-mining method](../.github/skills/mine-domain-sources/SKILL.md) remains responsible for returning to the sources,
 comparing contradictory statements, requesting clarification, and later authorized drafting. Scoring cannot confirm business rules, authenticate speakers, or approve candidates.
 
 The tools use the [maintenance environment](development.md#maintenance-tools) and need no new media packages.

@@ -57,6 +57,8 @@ For reports accessible only on this machine, state the limitation and takeover a
 
 Keep original results and baselines; this table only records impact and pending work. For a result's current applicability, see the review records of that original result.
 
+- Friction with a method or rule in this session (a step that was unclear, missing, or wrong), and the change proposed to its owner: TBD, or none.
+
 <a id="handoff"></a>
 ## Blockers and next steps
 

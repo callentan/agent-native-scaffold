@@ -156,6 +156,7 @@ Actions:
 3. In each `targets` entry, declare the actual `scope/id#anchor` and a local `criterionAnchor`.
 4. In the VT body, keep for each item its independent criterion, observation method, preconditions/forbidden side effects, and open items. Do not also copy a target-relationship table.
 5. Trace each item back to its source owner, anchor, and layer. A single "all passed" result cannot cover multiple targets.
+   - When an upstream REQ asks for [independent review](../../../_templates/items/stakeholder-requirement.md#basis), also plan criteria for its rejection and forbidden-side-effect paths, and name the person who will review the evidence. That person did not make the change; their decision is recorded as [decisions](../../../docs/governance.md#decisions) describes.
 6. When Gherkin is needed, use the [feature file](../../../_templates/items/verification-test.feature) following the [companion guide](../../../verification/README.md#feature-companion). The feature file holds only the scenario text; the VT keeps navigation to the actual file/baseline and the criteria for each item.
    - Use only known normal/negative cases and measures. Safety tags need a named source.
    - Without step implementations or a runner, the feature file is only a text plan. Do not call it automated.

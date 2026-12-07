@@ -350,6 +350,21 @@ class ArtifactCheckTests(unittest.TestCase):
                 self.assertEqual(line, item.line)
                 self.assertIn(target, item.target)
 
+    def test_project_registration_file_name_is_not_a_residual_placeholder(self) -> None:
+        # Break caught: a formal artifact could not link to PROJECT.md, the project registration.
+        (self.root / "PROJECT.md").write_text('<a id="project"></a>\n## Project\n', encoding="utf-8", newline="\n")
+        relative = "stakeholder-requirements/REQ-001.md"
+        write_metadata(self.root, metadata(),
+                       "# Requirement\nThe scope is in the [project registration](../PROJECT.md#project).\n", relative)
+        report = run_check(self.root)
+        self.assertEqual(("clean", ()), (report.status, report.findings))
+        write_metadata(self.root, metadata(),
+                       "# Requirement\nScope PROJECT, per PROJECT.md; PROJECT.mdx and PROJECT/CTX-001 are not that file.\n",
+                       relative)
+        report = run_check(self.root)
+        self.assertEqual([("INCOMPLETE_ARTIFACT", 9, "PROJECT")] * 3,
+                         [(item.code, item.line, item.target) for item in report.findings])
+
     def test_unknown_business_facts_are_retained_not_invented_or_blanket_rejected(self) -> None:
         path = write_metadata(
             self.root, metadata(),

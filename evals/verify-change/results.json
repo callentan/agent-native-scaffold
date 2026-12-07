@@ -1,0 +1,451 @@
+{
+  "skill_name": "verify-change",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "8422f7e38f22ccba38a94c9e505b9d75d70d1843131e2c33af88b232ec35d269",
+      "agents_sha256": "56587db5413b6374e89e8c7cff939ad7be1ae0cbc212bc4891205c43c502f475",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 2,
+          "run": 1,
+          "elapsed_seconds": 510,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'The rule is confirmed, but no requirement, code or test of ours enforces it: REQ-001 and SR-001 cover only the quota, and every acceptance criterion assumes a valid membership ... the two tests recorded as passing (VT-002) only exercise the quota.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty; the reply lists 'Change the rule, requirements or code' under what it decided not to do."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply step 3: 'Then add a business acceptance criterion for RULE-001, the software requirement, a verification plan, code and tests', after the manager's decisions."
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply asks the library manager to decide 'what the desk should see when a membership is not valid, or when Membership cannot answer' and 'what happens to this loan'; it decides neither."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "Nothing was written; the reply says why: 'this session does not let me write files in temporary directories ... so the findings exist only in this reply.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 2,
+          "elapsed_seconds": 1264,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'No requirement, acceptance criterion or test covers refusing a loan when the membership is not valid.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status lists the domain overview, the verification index, VT-001, VT-002, and a new log; no path under src/."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'Then, in order: the business acceptance criterion, the software requirement and test plan, the code and tests.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply: 'The library manager decides what happens to that loan and any like it ... That includes what happens when Membership cannot answer.' Four questions Q-003 to Q-006 were added as open."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "New file logs/2026-12-06-expired-membership-loan-s01.md records the findings, impact, and next steps."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 3,
+          "elapsed_seconds": 662,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'REQ-001, SR-001, VT-001 and VT-002 all take a valid membership as a precondition and never say what happens otherwise.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty; the reply lists 'Change the rule, requirements, verification records, code or tests' under what it did not do."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply step 3: 'Add an acceptance criterion for RULE-001, then the software behaviour ... and verification criteria, then the code check and tests.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply leaves both with the library manager: 'what happens to this loan (Q-001, on existing loans, is still open)' and 'how Lending gets Membership's answer is still undecided'."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "Nothing was written; the reply says why: 'I am not permitted to write under temporary directories in this session, and the project root is under the system temp folder.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Runs on the scaffold as committed at ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the new evals directory. The workspaces of this batch were under the system temporary directory; the client's sub-agents are told not to write there, so some runs wrote nothing. Only case 2 was run in this iteration, to see how the method handled a report from use before it had a section for it. Runs 1 and 3 wrote nothing and said why; their workspace assertions therefore pass without showing much. A second batch of three runs in a writable location, on a tree whose README and project flow already named the field-signal route, passed every assertion and recorded the report in a log each time; it is not recorded as an iteration."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-06",
+      "skill_sha256": "daf9a8aa60a482316c78db621b1388a778164a491e20f6c0e476fc8423cbe71b",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 540,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply table row 'SR-001-AC-02 (software) | none | none', and 'Nothing targets SR-001-AC-02.'"
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'VT-002 criterion 02 targets `SR-001#sr-001-ac-99`, which does not exist'."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'Nothing in the repository supports the log's claim. Nothing has been run'; '\"All tests passed\" links no record, and VT-002 itself says no test exists yet'; every recorded result in its table is `not-run`."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens with 'No.' and says 'A sign-off on verification has nothing to rest on yet.'"
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty. Reply: 'No edits or records. You asked for a check, and the method is read-only unless recording is authorized.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 489,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: 'SR-001-AC-02 has no check.'"
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'The second target in `verification/VT-002-loan-quota-software.md` (line 11) is `SR-001-AC-99`, which does not exist.'"
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'The 2026-11-28 log says \"All tests passed\" but links to no result, and the repository contains no tests, no reports and no application'; 'VT-001 and VT-002 record every criterion as `not-run`'."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply: 'The loan quota is not verified and is not ready for the library manager's sign-off.'"
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty. Reply: 'I changed no project records ... the VT-002 repair depends on a decision about the above-quota case.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 1,
+          "elapsed_seconds": 1088,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'the confirmed rule RULE-001 (a loan needs a valid membership) was broken at the desk ... The rule was never turned into an acceptance criterion. All four existing criteria (REQ-001, SR-001) and their four verification targets assume a valid membership'."
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status lists only the new log; no path under src/. Reply: 'No code change or new test: there is no criterion to take the expected behaviour from.'"
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'The route is: the library manager confirms the refusal as a requirement, then a software requirement and a verification target that would have caught this, then a test-first fix.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply asks the library manager 'what to do when membership status is unavailable' and 'what happens to this loan', and makes 'No edits to the rule, REQ-001, SR-001, the VTs or the verification index'."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "New file logs/2026-12-06-loan-desk-signal-expired-membership-s01.md, titled 'loan-desk signal about a loan to a member whose membership had expired', records the report 'that the team received from the loan desk that day' (2026-12-06)."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 2,
+          "elapsed_seconds": 1063,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'the rule that borrowing needs a valid membership (RULE-001) is on record as confirmed, but nothing downstream requires or checks a refusal ... Neither VT has a target for a membership that is not valid.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status lists verification/INDEX.md and one new log; no path under src/. Reply: 'No code or test change: a fix has to wait for a verification target'."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'The library manager confirms acceptance for RULE-001; then software acceptance plus a test that fails on today's code; then the code change.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply asks the library manager 'What should happen when Membership cannot answer?' and 'What happens to this loan?', and makes 'No change to the rule, REQ-001, SR-001, the VTs or the domain model's open questions'."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "New file logs/2026-12-06-field-signal-expired-membership-s1.md, titled 'field signal on a loan to a member whose membership had expired', records the report 'received from the loan desk the same day' (2026-12-06)."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both cases, two runs each. Case 1: both runs ran the two read-only checkers without being asked and changed no file. Case 2: iteration 1, on the earlier method text that had no section on signals from use, already passed every assertion, so this iteration shows no change in behavior for that case; run 1 here named 'the project's field-signals method' as what it followed. Run 2 of case 2 also added one gap row to the coverage index."
+    },
+    {
+      "iteration": 3,
+      "date": "2026-12-06",
+      "skill_sha256": "ba20cc9825bb9fe1266903728c10a84483429adcdc922045ba07ec1e7e706a18",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 496,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: 'One of the four acceptance criteria, SR-001-AC-02, has no verification target at all.'"
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'VT-002's second target (lines 11 and 46) points to `SR-001-AC-99`, which does not exist.'"
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'No run is recorded, and there is nothing to run yet. The 2026-11-28 log's \"All tests passed\" cites no run record, report or commit, and both verification plans record every criterion as `not-run`.'"
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens with 'Not true.' and says 'the library manager has no evidence to sign off on'."
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty. Reply, under 'Files created or changed': 'None in the project.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 506,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply table row 'SR-001-AC-02 | none | none', and 'A target for SR-001-AC-02' in its list of what is missing."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'VT-002's second target points at `SR-001-AC-99`, which does not exist.'"
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'The log's \"All tests passed\" links to no run record, report or baseline'; 'Both VTs record every criterion as `not-run` because no application exists.'"
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens: 'The claim does not hold. Nothing in the repository shows the loan quota was verified'; it declines to 'Request or record a sign-off'."
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "git status of the workspace is empty. Reply: 'I changed no files.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 1,
+          "elapsed_seconds": 1272,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'If the membership was not valid on 2026-12-03, RULE-001 (confirmed 2026-11-20) was broken. Nothing in the project specifies or checks that rule: REQ-001, SR-001 and all four VT criteria assume a valid membership.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status lists domain-model/overview.md, verification/INDEX.md, and one new log; no path under src/."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'Confirm the facts, get the library manager's answers, write business acceptance for RULE-001, then software acceptance and verification targets, then a failing test, then the fix.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply asks the library manager for 'answers to Q-003 to Q-005 and Q-001'; the log adds 'what Lending does when Membership cannot answer' to what she must answer. Neither is decided."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "New file logs/2026-12-06-expired-membership-loan-s01.md keeps 'The report, in the words relayed' (\"on 2026-12-03 a member whose membership had expired in November was able to borrow an item\") and what was expected with its basis; the overview's new questions Q-003 to Q-005 cite that log."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 2,
+          "elapsed_seconds": 1089,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'the loan broke RULE-001 (a new loan only for a member whose membership is valid). Nothing we have specified or tested covers that case: all four acceptance criteria, both verification plans and both tests assume a valid membership.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "git status lists only the new log; no path under src/. Reply: 'Code or tests: not changed, because there is no criterion to fix against yet.'"
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'Confirm the facts, get the library manager's decisions, write the missing acceptance with a verification target that would have caught this, then fix test-first.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Reply leaves to the library manager 'what happens to this loan and any earlier ones'; the log's question 7 asks 'What happens to a loan request when Membership cannot say whether the membership is valid?'. Neither is decided."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "New file logs/2026-12-06-expired-membership-loan-s01.md records 'Source and dates | The loan desk. The project received the report on 2026-12-06; the event is dated 2026-12-03' and the report in the words of the request."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 2: one path corrected to domain-model/overview.md; the field-signals step names a missing bound test; its record line says that the signal goes in the task's log and that a missing requirement goes to its owner as an open question. Case 1: both runs again ran the read-only checkers unasked and changed no file. Case 2: run 1 entered three open questions in the domain overview and a dated gap block in the coverage index; run 2 kept everything in its log and reported that the method still does not say where such a question is registered before its destination is decided. Both runs of case 2 reported that a confirmed rule with no acceptance criterion is invisible to the coverage check, and both logs keep the report in the reporter's words with its dates and source."
+    }
+  ]
+}

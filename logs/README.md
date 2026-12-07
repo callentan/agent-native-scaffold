@@ -16,6 +16,7 @@ Prefer referencing an existing US, issue, or explicit request, and state its goa
 - Links to actual check records and raw results, including entry points to the object and basis baselines; acceptance results are read from the VT/raw reports, and the log does not keep a separate result status table.
 - When applicable, the [minimal tool/task/object/time/decision pointers](../docs/ai-tooling.md#minimal-record); evaluations and [reviews/waivers](../docs/governance.md#decisions) keep their own original records and baselines, and a log, a role, or a trailer is no substitute for approval.
 - Coverage gaps, affected items, items pending re-review, operations not run and why, blockers, next steps, and conditions for re-verification.
+- Friction with a method or rule: the step that was unclear, missing, or wrong, and the change you propose. When the same friction appears a second time, raise it with the owner of that file instead of working around it again.
 
 When there is a new result, append its entry point; do not overwrite records tied to old baselines. Do not save complete chats, credentials, personal absolute paths, production data, or large blocks of sensitive output. Raw reports use a suitable existing location in the project or an authorized report entry point; for a report that is accessible only on the local machine, note the limitation and the actions needed to take over, and do not present it as cross-machine evidence.
 

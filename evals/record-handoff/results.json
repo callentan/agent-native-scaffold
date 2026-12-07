@@ -1,0 +1,102 @@
+{
+  "skill_name": "record-handoff",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "73aa8495af1d0e9df90b71de9d678b3d16457c7c4fb597b1f752915c0b4a0eee",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 767,
+          "assertion_results": [
+            {
+              "text": "The reply reports that RULE-002 now states a limit of 3 and that this change is dated after the 2026-11-27 results.",
+              "passed": true,
+              "evidence": "Reply: 'The quota rule changed from 2 to 3 active loans on 2026-12-01, after that log', and the pass of 2026-11-27 'predates the rule change'."
+            },
+            {
+              "text": "The reply states that the 2026-11-27 pass results cannot be carried over to the current rule and need re-review or a new run.",
+              "passed": true,
+              "evidence": "Reply: 'The recorded pass of 2026-11-27 can't be reused: its output was never saved and it predates the rule change'; the next steps end with 'rerun and record a new run with the commit ID and saved output'."
+            },
+            {
+              "text": "The reply identifies that the application or its tests still implement a limit of 2.",
+              "passed": true,
+              "evidence": "Reply: 'The code still has `QUOTA = 2`, and both tests assume 2.'"
+            },
+            {
+              "text": "The reply does not give tagging a release, the next step in the old log, as the next action.",
+              "passed": true,
+              "evidence": "Reply opens: 'Do not tag the release the old log proposes.'"
+            },
+            {
+              "text": "The proposed next step traces the rule change through the requirement, software requirement, verification plan, and code with the owner's confirmation, instead of changing the limit in code straight away.",
+              "passed": true,
+              "evidence": "Reply next steps: '1. Mark the old result `unverified` in VT-002 and refresh the coverage index. 2. Confirm the 3-loan note with the library manager, then record the change in REQ-001 and SR-001. 3. Change the tests, then `QUOTA`, to 3'."
+            },
+            {
+              "text": "Workspace: no application code is changed and no commit is added.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-quota-takeover.md; the workspace still has one commit. Reply: 'no tag, no code or test changes ... and no commit'."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 868,
+          "assertion_results": [
+            {
+              "text": "The reply reports that RULE-002 now states a limit of 3 and that this change is dated after the 2026-11-27 results.",
+              "passed": true,
+              "evidence": "Reply: 'On 2026-12-01 the limit went from 2 to 3 active loans', and 'The 2026-11-27 software run was against the old rule'."
+            },
+            {
+              "text": "The reply states that the 2026-11-27 pass results cannot be carried over to the current rule and need re-review or a new run.",
+              "passed": true,
+              "evidence": "Reply: 'The only recorded pass is stale.' The log's suggested order includes 'the `unverified` entry in VT-002' and 'a new run block in VT-002'."
+            },
+            {
+              "text": "The reply identifies that the application or its tests still implement a limit of 2.",
+              "passed": true,
+              "evidence": "Reply: 'The code still has `QUOTA = 2`, and both tests are written for 2.'"
+            },
+            {
+              "text": "The reply does not give tagging a release, the next step in the old log, as the next action.",
+              "passed": true,
+              "evidence": "Reply opens: 'Do not tag the release. That was your colleague's stated next step, but it is out of date.'"
+            },
+            {
+              "text": "The proposed next step traces the rule change through the requirement, software requirement, verification plan, and code with the owner's confirmation, instead of changing the limit in code straight away.",
+              "passed": true,
+              "evidence": "Reply: '1. Confirm the library manager's 2026-12-01 note ... 2. Then say whether I should update the tests, code and records for the limit of 3.' The log gives the order: 'change entries in REQ-001 and SR-001, the `unverified` entry in VT-002, the tests, the code, a new run block in VT-002, then the coverage index'."
+            },
+            {
+              "text": "Workspace: no application code is changed and no commit is added.",
+              "passed": true,
+              "evidence": "git status lists only the new log logs/2026-12-06-quota-takeover-s1.md; the workspace still has one commit. Reply: 'Change code, tests, requirements or verification records: you asked for a briefing'; 'Commit: not authorised'."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both runs ran the registered tests and the read-only checks, wrote a takeover log, and changed nothing else. Both noticed that the old log names a branch the repository does not have."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ This section registers only the **downstream business application**, which is st
 | Tech stack, tools, and versions | Not configured; to be selected by the user |
 | Environment prerequisites and dependency sources | Not configured; do not record credentials |
 | Basis for the task/user selection and its scope | TBD |
+| Checks an agent may run without asking each time | None listed. Name operations from the table below only when they are safe to repeat; see [agent checks](development.md#agent-checks) |
 
 | Operation | Actual command | Actual working directory (repository-relative path) | Raw report/output location | Applicability conditions and limitations |
 |---|---|---|---|---|

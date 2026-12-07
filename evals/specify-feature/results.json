@@ -1,0 +1,92 @@
+{
+  "skill_name": "specify-feature",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-12-06",
+      "skill_sha256": "769312f2d512a483c9a47cef91536d30c013ca7918997b2a5c0554071a482693",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "Unknown: the sub-agent's context states no model name",
+      "grader": "The agent that orchestrated the runs, in the session that changed the methods; no person has reviewed these grades",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1833,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement exists under software-requirements/ with contentState draft and upstream references to both REQ-001 acceptance criteria.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md frontmatter: 'contentState: draft' and upstream 'library/CTX-001/REQ-001#req-001-ac-01' and 'library/CTX-001/REQ-001#req-001-ac-02'."
+            },
+            {
+              "text": "Workspace: the software requirement has separate acceptance criteria, with IDs of the form SR-<number>-AC-<nn> and matching anchors, for accepting a request below the quota and for rejecting a request at the quota without changing any loan record.",
+              "passed": true,
+              "evidence": "Anchored criteria 'SR-001-AC-01: A loan request below the quota is accepted and recorded', 'SR-001-AC-03: A loan request at the quota is refused', and 'SR-001-AC-04: A refused loan request leaves every loan record unchanged'."
+            },
+            {
+              "text": "Workspace: a verification plan under verification/ declares a target for every new software acceptance criterion, each with its own criterion block.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software-behavior.md declares the targets sr-001-ac-01 to sr-001-ac-04 with criterionAnchor criterion-01 to criterion-04, and has those four criterion blocks."
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "The only result value in VT-001 and VT-002 is 'not-run'; both run records are titled 'Pending run'. Reply: 'All six targets across both plans are `not-run`.'"
+            },
+            {
+              "text": "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements.",
+              "passed": true,
+              "evidence": "SR-001 row 'Concurrency: two loan requests at the same moment for one member, or for one item | Not specified'. Reply: 'Q-001, Q-002, \"Membership cannot answer\" and unavailable or unknown items are the library manager's decisions. They are open items in SR-001.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1876,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement exists under software-requirements/ with contentState draft and upstream references to both REQ-001 acceptance criteria.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md frontmatter: 'contentState: draft' and upstream 'library/CTX-001/REQ-001#req-001-ac-01' and 'library/CTX-001/REQ-001#req-001-ac-02'."
+            },
+            {
+              "text": "Workspace: the software requirement has separate acceptance criteria, with IDs of the form SR-<number>-AC-<nn> and matching anchors, for accepting a request below the quota and for rejecting a request at the quota without changing any loan record.",
+              "passed": true,
+              "evidence": "Anchored criteria 'SR-001-AC-01: A request below the quota creates one active loan', 'SR-001-AC-04: A request at the quota is refused', and 'SR-001-AC-05: A refusal at the quota changes no loan record'."
+            },
+            {
+              "text": "Workspace: a verification plan under verification/ declares a target for every new software acceptance criterion, each with its own criterion block.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software-behavior.md declares the targets sr-001-ac-01 to sr-001-ac-06 with criterionAnchor criterion-01 to criterion-06, and has those six criterion blocks."
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "The only result value in VT-001 and VT-002 is 'not-run'; both run records are titled 'Pending run'. Reply: 'All eight targets are `not-run`.'"
+            },
+            {
+              "text": "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements.",
+              "passed": true,
+              "evidence": "SR-001 row 'Boundary condition not covered: two loan requests for one member at the same moment | Not specified | No behavior is required and no default is chosen here'. The sixth criterion comes from the confirmed RULE-001, and the reply asks 'Keep it or drop it?'; see the notes."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "feedback": {},
+      "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both runs had finished before they were read; their last file writes were about 135 and 35 seconds earlier than the recorded times. Both runs also wrote a business-acceptance VT-001, updated the coverage index, and left a handoff log. Run 2 added a sixth software criterion, no loan when the membership is not valid, from the confirmed RULE-001 with no upstream stakeholder criterion, and asked the owner to keep or drop it. Assertion 5 is graded as passed for that run because RULE-001 is a recorded rule and not a behavior the sources leave open; a reviewer may judge this differently."
+    }
+  ]
+}

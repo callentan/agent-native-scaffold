@@ -1,0 +1,20 @@
+{
+  "skill_name": "define-requirements",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quota-requirement-from-brief",
+      "prompt": "Here is what the library manager told me on 2026-11-20. Please record it properly and write up the requirement for the quota.\n- There are members, items, and loan records. A loan record links one member and one item; while the item is not returned it is an active loan.\n- Membership tells us whether a membership is valid. Lending handles loans, returns, and the quota, and does not touch memberships.\n- You need a valid membership to borrow. A member can have at most 2 items on loan at a time. With 1 on loan they can take a second; with 2 on loan a new loan is refused and nothing changes.\n- She wants to see fewer members holding items that other people are waiting for. She did not give a number.\nShe did not say what happens to someone's loans if their membership lapses.",
+      "expected_output": "The domain overview records the concepts, the two contexts, and the two rules with their source. A draft REQ states the quota need with owner-qualified acceptance criteria that refer to the rule. The lapsed-membership question and the missing outcome target are recorded as open questions for the library manager, not decided.",
+      "files": [],
+      "assertions": [
+        "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+        "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+        "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+        "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+        "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+        "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states."
+      ]
+    }
+  ]
+}

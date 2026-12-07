@@ -1,4 +1,4 @@
-"""Read-only owner coverage and exact-base dependency impact candidates."""
+"""Read-only owner coverage, bound-test outcomes from an existing JUnit XML report, and exact-base impact candidates."""
 
 from __future__ import annotations
 
@@ -8,15 +8,18 @@ from collections.abc import Iterable
 from dataclasses import asdict, replace
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
+import xml.etree.ElementTree as ET
 
 from artifact_io import (
     Artifact, ArtifactInputError, PathInput, _ANCHOR, _parse_artifact_bytes,
     iter_markdown_lines,
 )
 from check_artifacts import (
-    CheckReport, Finding, _HEADING, _PLACEHOLDER, _error, _write_report, read_inventory,
+    CheckReport, Finding, _HEADING, _PLACEHOLDER, _error, _network_path, _write_report, read_inventory,
 )
 
 
@@ -43,6 +46,14 @@ _GENERIC = re.compile(
     r"as\s+required|see\s+(?:the\s+)?requirements?|same\s+as\s+above|pass|not[-\s]run|"
     r"to\s+be\s+confirmed|not\s+configured|n/?a|none|not\s+applicable)[.!\s]*", re.I,
 )
+_TEST_REPORT_LIMIT = 64 * 1024 * 1024
+_DTD_DECLARATION = re.compile(rb"<!(?:DOCTYPE|ENTITY)", re.I)
+_OUTCOMES = ("passed", "failed", "skipped")
+_TEST_FINDINGS = {
+    "not-found": ("TEST_NOT_IN_REPORT", "has no matching testcase in the test report"),
+    "failed": ("TEST_FAILED", "has a failure or error in the test report"),
+    "skipped": ("TEST_SKIPPED", "was only skipped in the test report"),
+}
 
 
 def section_lines(artifact: Artifact, anchor: str) -> tuple[tuple[int, str], ...]:
@@ -204,6 +215,127 @@ def _trace_inventory(inventory, delivery_ids, *, allow_empty: bool = False) -> C
     return _merge(report, findings)
 
 
+def _test_names(name: str, classname: str | None) -> set[str]:
+    """Exact identifiers one report testcase answers to; a testId never matches by substring."""
+    def unparametrized(value: str) -> str:
+        start = value.find("[")  # The parameter suffix runs from the first "[" to a final "]".
+        return value[:start] if start >= 0 and value.endswith("]") else value
+    base = unparametrized(name.removesuffix("()"))
+    names = {name, base}
+    if classname:
+        names.update(f"{classname}{separator}{item}" for separator in (".", "::") for item in (name, base))
+    return names
+
+
+def _read_test_report(root: str, value) -> tuple[dict, dict[str, dict[str, int]]]:
+    """Read one explicit local JUnit XML file once; nothing named in it is run."""
+    def invalid(message: str, path: Path | None = None, line: int = 1) -> ArtifactInputError:
+        return ArtifactInputError("INVALID_TEST_REPORT", str(value) if path is None else path, line, message)
+    text = os.fspath(value) if isinstance(value, (str, os.PathLike)) else None
+    if not isinstance(text, str) or not text.strip():
+        raise invalid("An explicit local JUnit XML file path is required")
+    if _network_path(text) or "://" in text:
+        raise invalid("Select a local JUnit XML file, not a network/URL path")
+    requested = Path(text)
+    if requested.anchor and not requested.is_absolute():
+        raise invalid("Drive-relative/rooted paths are ambiguous")
+    path = None
+    try:
+        # Relative to the selected root; ".." is lexical first, as for the other explicit paths.
+        path = Path(os.path.normpath(Path(root) / requested)).resolve()
+        details = path.stat()
+    except FileNotFoundError as error:
+        raise invalid("Test report does not exist", path) from error
+    except (OSError, ValueError, RuntimeError) as error:
+        reason = getattr(error, "strerror", None) or error
+        raise invalid(f"Cannot resolve the test report path: {reason}", path) from error
+    if not stat.S_ISREG(details.st_mode):
+        raise invalid("Test report is not a regular file", path)
+    if details.st_size > _TEST_REPORT_LIMIT:
+        raise invalid("Test report exceeds 64 MiB", path)
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        raise invalid(f"Cannot read the test report: {error.strerror or type(error).__name__}", path) from error
+    # NUL bytes are dropped for this scan only, so a UTF-16 declaration cannot hide from it.
+    if _DTD_DECLARATION.search(raw.replace(b"\0", b"")):
+        raise invalid("DOCTYPE/ENTITY declarations are refused; entities are never expanded", path)
+    try:
+        suite = ET.fromstring(raw)
+    except ET.ParseError as error:
+        raise invalid(f"Malformed XML: {error}", path, error.position[0]) from error
+    except (LookupError, ValueError) as error:
+        raise invalid(f"Unsupported XML encoding: {error}", path) from error
+    if suite.tag not in ("testsuites", "testsuite"):
+        raise invalid(f"Root element must be testsuites or testsuite, not {suite.tag!r}", path)
+    cases = list(suite.iter("testcase"))
+    if not cases:
+        raise invalid("No testcase element; zero discovered tests verify nothing", path)
+    totals = dict.fromkeys(_OUTCOMES, 0)
+    matches: dict[str, dict[str, int]] = defaultdict(lambda: dict.fromkeys(_OUTCOMES, 0))
+    for case in cases:
+        name = case.get("name")
+        if not name:
+            raise invalid("Every testcase needs a nonempty name attribute", path)
+        outcome = ("failed" if case.find("failure") is not None or case.find("error") is not None
+                   else "skipped" if case.find("skipped") is not None else "passed")
+        totals[outcome] += 1
+        for candidate in _test_names(name, case.get("classname")):
+            matches[candidate][outcome] += 1
+    return ({"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw),
+             "testcases": len(cases), **totals}, matches)
+
+
+def _execution(artifacts: Iterable[Artifact], selected: Iterable[str],
+               matches: dict[str, dict[str, int]]) -> tuple[list[dict], dict[str, int], list[Finding]]:
+    """One row per declared VT target of each selected acceptance; structure is judged elsewhere."""
+    declared: dict[str, list] = defaultdict(list)
+    for artifact, target in sorted(
+            ((artifact, target) for artifact in artifacts if artifact.kind == "verification-test"
+             for target in artifact.targets),
+            key=lambda pair: (pair[0].relative_path, pair[1].location.line)):
+        declared[target.target].append((artifact, target))
+    rows, findings = [], []
+    summary = dict.fromkeys((*_OUTCOMES, "not-found", "unbound", "uncovered"), 0)
+    for reference in selected:
+        summary["uncovered"] += reference not in declared
+        for artifact, target in declared.get(reference, ()):
+            matched = dict(matches.get(target.test_id) or dict.fromkeys(_OUTCOMES, 0))
+            outcome = ("unbound" if target.test_id is None else "not-found" if not any(matched.values())
+                       else next(name for name in ("failed", "passed", "skipped") if matched[name]))
+            summary[outcome] += 1
+            rows.append({"delivery": reference, "source": artifact.key, "path": artifact.relative_path,
+                         "line": target.location.line, "criterionAnchor": target.criterion_anchor,
+                         "testId": target.test_id, "outcome": outcome, "matched": matched})
+            if outcome in _TEST_FINDINGS:
+                code, text = _TEST_FINDINGS[outcome]
+                counts = ", ".join(f"{name}={count}" for name, count in matched.items())
+                findings.append(Finding(code, str(artifact.path), target.location.line, artifact.key, reference,
+                                        f"Bound test {target.test_id!r} {text} (matched {counts})"))
+    return rows, summary, findings
+
+
+def execution_report(root: PathInput, delivery_ids, test_report) -> dict:
+    """Per-target outcomes of bound tests in one existing JUnit XML report; nothing is executed."""
+    if isinstance(delivery_ids, Iterable) and not isinstance(delivery_ids, (str, bytes)):
+        delivery_ids = tuple(delivery_ids)  # Read a one-shot iterable once; it also orders the rows.
+    inventory = read_inventory(root)
+    report = _trace_inventory(inventory, delivery_ids)
+    identity, rows, summary = None, [], {}
+    if report.status != "input-error" and report.baseline is not None:
+        try:
+            identity, matches = _read_test_report(report.baseline.root, test_report)
+        except ArtifactInputError as error:
+            report = _merge(report, [_error(error)], input_error=True)
+        else:
+            # Without a selection error every supplied ID is valid, unique and known.
+            rows, summary, findings = _execution(inventory.artifacts, sorted(delivery_ids), matches)
+            report = _merge(report, findings)
+    result = report.to_dict()
+    result.update(test_report=identity, execution=rows, execution_summary=summary)
+    return result
+
+
 def impact_report(root: PathInput, base_sha: str, task_ids=()) -> dict:
     """Conservative canonical dependency candidates; no semantic/execution verdict."""
     if base_sha is None:
@@ -293,14 +425,18 @@ def main() -> int:
     mode.add_argument("--delivery", action="append")
     mode.add_argument("--base")
     parser.add_argument("--task", action="append", default=[])
+    parser.add_argument("--test-report")
     parser.add_argument("--report")
     arguments = parser.parse_args()
     if arguments.task and arguments.base is None:
         parser.error("--task requires --base impact mode")
+    if arguments.test_report is not None and arguments.base is not None:
+        parser.error("--test-report requires --delivery coverage mode")
     if arguments.base is not None:
         payload = impact_report(arguments.root, arguments.base, arguments.task)
     else:
-        payload = trace_report(arguments.root, arguments.delivery).to_dict()
+        payload = (trace_report(arguments.root, arguments.delivery).to_dict() if arguments.test_report is None
+                   else execution_report(arguments.root, arguments.delivery, arguments.test_report))
         payload["delivery_ids"] = arguments.delivery
     if arguments.report is not None:
         try:

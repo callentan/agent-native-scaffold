@@ -21,6 +21,8 @@ applyTo: "**/test/**,**/tests/**,**/Tests/**,**/*.test.*,**/*.spec.*,**/*_test.*
 
 - Map each test to specific behaviors, boundaries, and forbidden side effects, and use full acceptance IDs.
 - When requirements change, re-review the source and expected outcome first. Do not hide differences by changing assertions or deleting targets.
+- Take expected values from the acceptance criterion, not from the code under test. An expectation read off the implementation passes even when the implementation is wrong.
+- For a behavior change or a defect, write or change the test first and see it fail for the reason the criterion describes; then change the code. Keep the failing output with the evidence.
 
 ## Commands and evidence
 

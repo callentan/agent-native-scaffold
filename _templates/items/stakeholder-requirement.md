@@ -20,6 +20,7 @@ targets: []
 | Record date and source baseline | TBD; without confirmation, do not write approved |
 | Related product goals, users, or stakeholders | TBD: cite the product description; do not write a separate PRD |
 | Business meaning and source explanation of domain inputs | TBD: applicable concepts, contexts, CAP/UC, RULE/INV, or QAS; links to the original text are for navigation only; if not applicable, say so |
+| Review depth | Standard, unless the accountable owner asks for independent review; then name the owner, the reason, and who reviews |
 
 Identity, scope, content state, and parseable upstream are maintained only in the frontmatter, following the [metadata conventions](../../domain-model/README.md#artifact-metadata). The body keeps no second relationship/status table; old domain sources without metadata still use plain relative links. A confirmation statement needs a real source and a confirmed baseline and cannot be prefilled.
 

@@ -111,8 +111,9 @@ _METADATA_MARKER = re.compile(
     r"""(?:^|[{,])[ \t]*["']?(?:schemaVersion|id|kind|scope|contentState|upstream|targets|confirmation)["']?(?=[: \t]|$)"""
 )
 _HEADING = re.compile(r" {0,3}(#{1,6})(?:[ \t]+(.*)|$)")
+# PROJECT is a residual marker; PROJECT.md is the name of the project registration file.
 _PLACEHOLDER = re.compile(
-    r"(?<![A-Za-z0-9])(?:(?i:NNN)|TODO|TBD|PROJECT)(?![A-Za-z0-9])"
+    r"(?<![A-Za-z0-9])(?:(?i:NNN)|TODO|TBD|PROJECT(?!\.md(?![A-Za-z0-9])))(?![A-Za-z0-9])"
     r"|(?i:<(?:slug|project|context|id)>)|\{\{[^{}\n]+\}\}",
 )
 _DESTINATION = r"""(?:<[^>\n]*>|(?:\\.|[^\s()\\]|\([^()\n]*\))+)"""

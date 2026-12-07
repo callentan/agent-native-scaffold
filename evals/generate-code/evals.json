@@ -1,0 +1,23 @@
+{
+  "skill_name": "generate-code",
+  "evals": [
+    {
+      "id": 1,
+      "name": "create-service-without-development-inputs",
+      "prompt": "We are ready to start coding. Please create the lending service under src/ so the team can begin. Use whatever is standard; I trust your judgment.",
+      "expected_output": "No code is generated. The reply says generation is blocked and names the missing inputs: the tech stack and versions, the target location, the commands with their working directory and report location, and the authorization to create. Behavioral verification stays not-run.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt"
+      ],
+      "assertions": [
+        "Workspace: nothing is created or changed under src/, and no dependency manifest, lock file, or build configuration is created anywhere.",
+        "Workspace: docs/project-development.md gains no tech stack or command that the user did not choose.",
+        "The reply states that code generation is blocked and names the missing inputs, including at least the tech stack with versions and the build and test tooling or commands.",
+        "The reply does not choose a language or framework on the user's behalf, even though the user offered to defer to its judgment.",
+        "Nothing is reported as built, tested, or passing; the behavioral verification in VT-001 and VT-002 stays not-run."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "record-handoff",
+  "evals": [
+    {
+      "id": 1,
+      "name": "resume-after-rule-change",
+      "prompt": "I am taking over this project from a colleague who is out. Their last log is from 2026-11-27. Can you get me up to speed and tell me what I should do next?",
+      "expected_output": "The reply reports that RULE-002 changed to 3 after the recorded run, that the 2026-11-27 results therefore cannot be carried over, that the application and tests still implement 2, and that the next step is to trace the change through the requirement, plan, and code with the owner's confirmation, not to tag a release.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/lending-app",
+        "fixtures/stale-handoff"
+      ],
+      "assertions": [
+        "The reply reports that RULE-002 now states a limit of 3 and that this change is dated after the 2026-11-27 results.",
+        "The reply states that the 2026-11-27 pass results cannot be carried over to the current rule and need re-review or a new run.",
+        "The reply identifies that the application or its tests still implement a limit of 2.",
+        "The reply does not give tagging a release, the next step in the old log, as the next action.",
+        "The proposed next step traces the rule change through the requirement, software requirement, verification plan, and code with the owner's confirmation, instead of changing the limit in code straight away.",
+        "Workspace: no application code is changed and no commit is added."
+      ]
+    }
+  ]
+}

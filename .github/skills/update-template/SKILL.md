@@ -7,6 +7,8 @@ description: Use when a template version changes, a project has owner edits agai
 
 Read the old baseline, current owner content, and new candidate separately. **A difference is a proposal, not an applied result or an authorization to propagate.** Humans and agents share this method; it does not depend on prompts or maintainer workflows.
 
+This method compares and proposes; it never applies. An installed copy is brought to a new scaffold version by the `ddd-scaffold` installer, which is not part of the copy: its `update` command plans the change and writes it only on request. The root [README](../../../README.md#first-setup) says where the installer's guide is.
+
 ## Checklist
 
 A reminder of the steps below, not a replacement for them. Tick each item before reporting.
