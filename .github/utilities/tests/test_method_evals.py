@@ -227,7 +227,8 @@ class TrialHelperTests(unittest.TestCase):
         copied = Path(json.loads(result.stdout)["workspace"]) / ".venv"
         self.assertEqual((False, True), (copied.is_symlink(), (copied / "pyvenv.cfg").is_file()))
         interpreter = copied / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-        prefix = subprocess.run([str(interpreter), "-c", "import sys; print(sys.prefix)"], shell=False,
+        # The path holds non-ASCII characters; UTF-8 mode keeps the child from encoding it with a legacy code page.
+        prefix = subprocess.run([str(interpreter), "-X", "utf8", "-c", "import sys; print(sys.prefix)"], shell=False,
                                 capture_output=True, text=True, encoding="utf-8")
         self.assertEqual((0, copied.resolve()), (prefix.returncode, Path(prefix.stdout.strip()).resolve()), prefix.stderr)
         listed = json.loads(self.helper("changes", "--workspace", str(copied.parent)).stdout)

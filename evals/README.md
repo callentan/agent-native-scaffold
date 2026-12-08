@@ -23,14 +23,14 @@ The case format and the loop follow the Agent Skills guide [Evaluating skill out
 2. Prepare the workspace. The command installs the scaffold from this checkout, copies the case's fixture layers, copies the tool environment to `.venv`, and commits that state without it.
 
    ```text
-   <python> -B evals/trial.py prepare --method verify-change --id 1 --into <empty-directory> --name <run-name> --tools-venv <environment>
+   <python> -B -X utf8 evals/trial.py prepare --method verify-change --id 1 --into <empty-directory> --name <run-name> --tools-venv <environment>
    ```
 
 3. Give the printed `prompt` to an agent that starts with a clean context, one agent per run. Do not show it the case's assertions or expected output.
 4. When it stops, keep its reply and list what it changed.
 
    ```text
-   <python> -B evals/trial.py changes --workspace <workspace>
+   <python> -B -X utf8 evals/trial.py changes --workspace <workspace>
    ```
 
    `locked_changed` in the output names the changed files that are scaffold-owned.
@@ -69,7 +69,7 @@ Run the cases again as well when `AGENTS.md`, a rule file or guide the method re
 To see where every method stands, run the summary. For each method it says whether the latest iteration belongs to the current `SKILL.md` (`current`), is marked `unverified`, or is `stale`, and gives the pass counts, the failed assertions, the cases that were not run or whose assertions changed since, and the median cost of a run.
 
 ```text
-<python> -B evals/trial.py summary
+<python> -B -X utf8 evals/trial.py summary
 ```
 
 <a id="measures"></a>
