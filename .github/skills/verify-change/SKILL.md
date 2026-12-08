@@ -13,7 +13,7 @@ A reminder of the sections below, not a replacement for them. Tick each item bef
 
 - [ ] Read [AGENTS](../../../AGENTS.md), this method, and the [verification guide](../../../verification/README.md) in full.
 - [ ] [Mode](#review-mode) chosen: read-only by default; run or record only with authorization.
-- [ ] The full acceptance inventory is built from the delivery scope, not from existing VTs.
+- [ ] The full acceptance inventory is built from the delivery scope, not from existing VTs; rules that the criteria only assume are listed.
 - [ ] Every actual target is traced back by full owner-qualified ID; no number is invented.
 - [ ] Traceability, actual run, run success, and current applicability are reported separately ([conclusions](#conclusions)).
 - [ ] Baselines (object, requirement, VT) are stated for every result; old results keep their original baseline.
@@ -30,7 +30,7 @@ A reminder of the sections below, not a replacement for them. Tick each item bef
 <a id="review-mode"></a>
 ## Choose the mode first
 
-Choose the mode before any activity below. The mode decides which steps you perform and which you only list.
+Choose the mode before any activity below.
 
 1. Read the check mode and authorization from the task. If authorization for a step is insufficient, see Stop conditions.
 2. Choose the mode:
@@ -61,7 +61,8 @@ Each conclusion rests on its own basis. Never let one conclusion stand in for an
 
 Purpose: confirm that every delivery acceptance criterion in scope has a target able to judge it, and that every actual target traces back correctly.
 
-1. Build the full acceptance inventory per the [acceptance inventory](../../../verification/README.md#coverage-check): every acceptance source in scope, including related UC/INV/QAS, REQs, SRs, necessary design, maintenance conditions, and targets without a VT. List each item's owner, full ID, source link, layer, and baseline. Do not skip it even if every VT has valid file links. Exclude an item only on a confirmed basis; never remove gaps by narrowing scope.
+1. Build the full acceptance inventory per the [acceptance inventory](../../../verification/README.md#coverage-check): every acceptance source in scope, including related UC/INV/QAS, REQs, SRs, necessary design, maintenance conditions, and targets without a VT. List each item's owner, full ID, source link, layer, and baseline. Exclude an item only on a confirmed basis; never remove gaps by narrowing scope.
+   - Then list what those criteria take as given. For each confirmed rule or precondition they rely on, name the acceptance criterion that states what must happen when it does not hold. A rule that criteria only assume has no criterion: report it as an unverified assumption, for its accountable owner to bring into scope or to accept. Mechanical checks cannot see it, because they start from the criteria.
 2. Match each item to its targets: search VT/scenario target fields for the item, and check that the method, preconditions, boundaries, and independent criterion can judge that acceptance criterion.
 3. Trace back every actual target by metadata or `scope/id#anchor`. For old materials, use the original owner ID and stable links; do not migrate them just to look them up. Check that the file/anchor exists, the full ID and owner/item match, the layer is correct, and the criterion really covers the target.
 4. Report identity problems separately, with exact IDs/locations: same-number-different-owner IDs, generic headings, omissions, and dangling targets. If the input gives no identity, list the available sources and gaps, and ask for them. Do not invent target numbers.
@@ -69,9 +70,9 @@ Purpose: confirm that every delivery acceptance criterion in scope has a target 
    - The upstream basis stays in the [SR](../../../software-requirements/README.md#traceability).
    - Target relationships stay in the [VT/scenario target declarations](../../../verification/README.md#domain-scenarios). With adopted metadata, `upstream` / `targets` belong in frontmatter and body criteria are located by `criterionAnchor`; old records keep their original fields.
    - The [verification index](../../../verification/INDEX.md#coverage-index) only registers navigation, baselines, gaps, and reference differences. It copies no acceptance text, reverse mappings, or result table.
-6. When the tool environment is available, call `trace_report(root, delivery_ids)` through the [actual coverage interface](../../utilities/README.md#traceability) with the complete step-1 list (never one rebuilt from VTs), tracing back all actual targets and keeping input errors and source locations. Its layer and criterion checks are a mechanical lower bound, not a replacement for steps 2 and 3 and not proof of execution.
+6. When the tool environment is available, call `trace_report(root, delivery_ids)` through the [actual coverage interface](../../utilities/README.md#traceability) with the complete step-1 list (never one rebuilt from VTs), keeping input errors and source locations. Its layer and criterion checks are a mechanical lower bound, not a replacement for steps 2 and 3 and not proof of execution.
 
-- Return: the full inventory from step 1, the per-target findings from steps 2 to 4, and the exact gaps.
+- Return: the full inventory and the unverified assumptions from step 1, the per-target findings from steps 2 to 4, and the exact gaps.
 - Record: authorized results only, at the locations listed under Outputs.
 
 <a id="domain-review"></a>
@@ -87,7 +88,7 @@ Purpose: check domain artifacts against their sources and against each other, an
 6. Handle what is missing: state each missing file, ID, accountable owner, or evidence item separately. With no BL, suggest creating one; do not pretend it has been created or resolved.
 7. Do not confirm content as approved when it says "confirmed/approved" but lacks a named decision and an applicable baseline (see [Keep conclusions separate](#conclusions)).
 8. For candidate interpretations of language/boundaries, use [knowledge crunching](../define-requirements/SKILL.md#distill). Actual changes still go back to an authorized task.
-9. When a standalone record is needed, record it in a [development log](../../../_templates/items/development-log.md) following the [governance field guide](../../../docs/governance.md#ownership); for tool-use evaluation, also use the [tool record](../../../docs/ai-tooling.md#adoption) to locate version, configuration, inputs, evidence, and decision scope. In read-only mode, return only findings that match these fields; do not run checks or write forms. Run checks or save records only with authorization for this session. Keep actual decisions separate from VT results, and keep gaps for unknown risks or missing decisions rather than filling values to complete an export.
+9. When a standalone record is needed, record it in a [development log](../../../_templates/items/development-log.md) following the [governance field guide](../../../docs/governance.md#ownership); for tool-use evaluation, also use the [tool record](../../../docs/ai-tooling.md#adoption) to locate version, configuration, inputs, evidence, and decision scope. In read-only mode, return only findings that match these fields. Keep actual decisions separate from VT results, and keep gaps for unknown risks or missing decisions rather than filling values to complete an export.
 10. Do not automatically refactor, correct statuses, or declare the model healthy.
 
 - Return: the findings, with the fields from step 5, and the residual gaps.
@@ -102,7 +103,7 @@ Purpose: answer a question about which formal objects exist, from the actual fil
 2. Sort the matches stably by path and full identity.
 3. Report "no formal object" and "unreadable" as different conclusions.
 4. For coverage questions, still start from [all acceptance criteria](#coverage). Querying one kind of inventory is not full acceptance coverage.
-5. Beyond the [checks an agent may run](../../../docs/development.md#agent-checks), run tools only when authorized. The [parser and formal artifact checker](../../utilities/README.md#artifact-checker) covers metadata, identity, structure, placeholders, and local links, separately from the coverage interface. When authorized, record the explicit root, complete current inventory, optional exact base, actual counts, and read-set digest. `empty` does not count as a pass. When separately authorized to derive or check the model, use the [model interface](../../utilities/README.md#model-export) and [optional local source manifest](../../contracts/README.md#model-sources); the nine views' source states are not business results. Write files only with explicit authorization for new output.
+5. Beyond the [checks an agent may run](../../../docs/development.md#agent-checks), run tools only when authorized. The [parser and formal artifact checker](../../utilities/README.md#artifact-checker) is separate from the coverage interface. When authorized, record the explicit root, complete current inventory, optional exact base, actual counts, and read-set digest. `empty` does not count as a pass. When separately authorized to derive or check the model, use the [model interface](../../utilities/README.md#model-export) and [optional local source manifest](../../contracts/README.md#model-sources); the nine views' source states are not business results. Write files only with explicit authorization for new output.
 6. Do not generate a model, backfill artifacts, or create a persistent index.
 
 - Return: the matches, the scope actually read and not read, counts, source versions, and exact gaps; plus the step-5 run details when tools ran under authorization.
@@ -168,7 +169,7 @@ Purpose: before any run, trace what a change to rules, contexts, acceptance crit
 4. Following the [impact guide](../../../verification/README.md#change-impact), list the affected items with their sources, rationale, severity, who needs to confirm what, and the suggested order. Give a rationale for any no-impact judgment. A suggested order is not a change that has been made.
 5. Handle acceptance changes: clarify unconfirmed business changes first, and do not change rules or delete original acceptance criteria on your own. Update acceptance boundaries, error/forbidden side effects, and VT expectations only after confirmation and authorization. Keep regression scenarios that still hold.
 6. Mark old results for re-review: keep old runs' actual results with their original object, requirement, and VT baselines, and append an `unverified` entry for the current baseline, with the impact rationale, to the original result's [applicability section](../../../_templates/items/verification-test.md#applicability). Never rewrite an old success as a new success or a historical failure; append new checks as separate records.
-7. When the tool environment is available, use the [impact candidate interface](../../utilities/README.md#impact-candidates) `impact_report(root, base_sha, task_ids=())` with the exact full commit and any provided task keys; the tool reads the current snapshot. Old and new dependencies, deleted sources, and removed references keep their reasons. Candidates are not final business impact, severity, or confirmation, so still check non-canonical dependencies and unknown semantics per steps 1 to 4. The tool does not write back to rules or original results, and does not run VTs.
+7. When the tool environment is available, use the [impact candidate interface](../../utilities/README.md#impact-candidates) `impact_report(root, base_sha, task_ids=())` with the exact full commit and any provided task keys. Candidates are not final business impact, severity, or confirmation, so still check non-canonical dependencies and unknown semantics per steps 1 to 4. The tool does not write back to rules or original results, and does not run VTs.
 
 - Return: the changed items from step 1 and the affected items from step 4.
 - Record: the `unverified` applicability entries from step 6, and the confirmed and authorized updates from step 5.
@@ -218,7 +219,7 @@ Purpose: run only configured, authorized checks and record exactly what was obse
 You may report this check as complete, together with its scope, once all of these hold:
 
 - All acceptance criteria have been checked.
-- Dangling and uncovered items are explicit.
+- Dangling and uncovered items and unverified assumptions are explicit.
 - Semantic impact has been traced.
 - Actual evidence is locatable.
 - Items not run are kept.

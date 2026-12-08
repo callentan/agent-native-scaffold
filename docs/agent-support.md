@@ -141,6 +141,25 @@ These were made while changing the methods, in one GitHub Copilot app session. T
 
 A consequence for [method evals](../evals/README.md#limits): in this client a run without the scaffold's entry point cannot be made from a sub-agent, and trial workspaces must not sit under a temporary directory.
 
+<a id="subagent-observations-2"></a>
+## Sub-agent observations (2026-12-08)
+
+Made in a later session of the same client, after the role file with the tool list had been merged to the default branch. The sources are what a sub-agent reported about itself and the client's session event log, which records each sub-agent's model, tool calls, tokens, and duration. The log's format is the client's own and is not documented.
+
+| Environment | Value |
+|---|---|
+| Client | GitHub Copilot app; the session's own context states CLI version 1.0.119-3 |
+| System and workspace | macOS; a branch workspace on `main` at `6b91e1edf3b3501f52e9be307b0070ba2a8b3139` with uncommitted changes |
+| Sub-agent model | `claude-fable-5.2` with reasoning effort `max`, as the session event log records for every sub-agent of that day |
+
+| Subject | Observed | Not shown |
+|---|---|---|
+| reviewer tool list | A reviewer sub-agent asked for its tools reported three, `view`, `grep`, and `glob`, and none that runs commands or edits files | That the three are all the client offers under the `read` and `search` aliases |
+| reviewer tools in use | Twenty-seven reviewer sub-agents graded eval trials. The event log records 733 tool calls by them, all `view`, `grep`, or `glob`; several said in their answers that they could not run Git or recompute a digest | That a write or a command is refused when attempted; no reviewer tried one |
+| Sub-agent model and cost | The same log gives the model named above for the trial runs of 2026-12-06 too, and each run's duration, tool calls, and tokens | Whether the log is complete; it is read as the client's record, not as a billing statement |
+
+A consequence for [method evals](../evals/README.md#grade): in this client the reviewer role can grade a trial from the reply and the workspace, and the facts that need a command have to be gathered for it beforehand.
+
 <a id="boundaries"></a>
 ## Permission and runtime boundaries
 
@@ -148,6 +167,6 @@ Copying Markdown or explicitly reading AGENTS does not enable a sandbox, approva
 
 The [optional hooks and documentation workflow](../.github/hooks/README.md) are explicit opt-in only: the installer proposes by default and changes no real project, user, or global configuration; the installed pre-commit checks the actual index, and commit-msg checks only the text format of declared managed paths, without authenticating manual review. Maker-side tests and downstream documentation validation are separate; platform runs and required checks stay not-run until actually tested. Neither expands any Agent's permissions, and a single local fixture commit cannot be recorded retroactively as all clients or hosting platforms having passed.
 
-The three roles are working perspectives, not independent human approvers or automatic team orchestration. Since 2026-12-06 reviewer declares `tools: ["read", "search"]` in the official format; planner and implementer declare none. In the 2026-10-14 entry-point observations, made before that change, the actual tool selection was `["*"]`. The [2026-12-06 observation](#subagent-observations) did not show the restriction being applied, **so the role still does not establish an enforced read-only boundary and does not prove that host security controls are effective**. Verify a tool list with a real client in a new session; file rules cannot replace permission configuration.
+The three roles are working perspectives, not independent human approvers or automatic team orchestration. Since 2026-12-06 reviewer declares `tools: ["read", "search"]` in the official format; planner and implementer declare none. In the 2026-10-14 entry-point observations, made before that change, the actual tool selection was `["*"]`. The [2026-12-06 observation](#subagent-observations) did not show the restriction being applied. The [2026-12-08 observation](#subagent-observations-2), in a later session of the same client, showed reviewer sub-agents with reading and search tools only. That is one client on one day, and no reviewer attempted a write, **so the role still does not establish an enforced read-only boundary and does not prove that host security controls are effective**. Verify a tool list with a real client in a new session; file rules cannot replace permission configuration.
 
 Methods and prompts do not pre-approve shell use, installation, commits, pushes, PRs, or other external side effects; operations still follow the current authorization. Do not treat local-machine evidence, permissions from old sessions, or official feature descriptions as authorization for the current task.

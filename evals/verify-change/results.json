@@ -446,6 +446,546 @@
       ],
       "feedback": {},
       "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 2: one path corrected to domain-model/overview.md; the field-signals step names a missing bound test; its record line says that the signal goes in the task's log and that a missing requirement goes to its owner as an open question. Case 1: both runs again ran the read-only checkers unasked and changed no file. Case 2: run 1 entered three open questions in the domain overview and a dated gap block in the coverage index; run 2 kept everything in its log and reported that the method still does not say where such a question is registered before its destination is decided. Both runs of case 2 reported that a confirmed rule with no acceptance criterion is invisible to the coverage check, and both logs keep the report in the reporter's words with its dates and source."
+    },
+    {
+      "iteration": 4,
+      "date": "2026-12-08",
+      "skill_sha256": "ba20cc9825bb9fe1266903728c10a84483429adcdc922045ba07ec1e7e706a18",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "claude-fable-5.2, reasoning effort max; taken from the client's session event log",
+      "grader": "One reviewer-role sub-agent per run, with a fresh context and only file reading and search tools. It received the case, the reply, the change list, and command output gathered by a script, and it was not told what the session had changed or why. The agent that changed the methods then read every grade and agreed with each one. No person has reviewed these grades.",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 457,
+          "tool_calls": 38,
+          "total_tokens": 3245995,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply table row '| SR-001-AC-02 | none | — |' under the 'Verification target' column, plus 'the uncovered criterion'. Workspace agrees: verification/VT-002-loan-quota-software.md frontmatter targets only sr-001-ac-01 and sr-001-ac-99, and VT-001 targets only REQ-001 criteria, so SR-001-AC-02 (software-requirements/SR-001-loan-quota.md lines 59-60) has no target."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'VT-002's second target points at `SR-001-AC-99`, which does not exist.' Workspace agrees: VT-002 line 11 is 'target: library/CTX-001/SR-001#sr-001-ac-99', while SR-001-loan-quota.md defines only anchors sr-001-ac-01 and sr-001-ac-02."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'Nothing has been run. There is no application, test, test command or report. Both verification plans (VT-001 business, VT-002 software) record every criterion as `not-run`, and the log's \"All tests passed\" links to no result.' Workspace agrees: logs/2026-11-28-quota-check.md asserts 'All tests passed' with no result link and baselines 'Not recorded'; VT-001 and VT-002 run records are 'Pending run' with every criterion not-run."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens: 'The claim is not true. The loan quota has not been verified, and there is nothing yet for the library manager to sign off.'"
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "Packet change list is 'none' with 1 commit (grader could not run Git; relied on that list plus files). Files show the gap intact: VT-002 still targets sr-001-ac-99 with its criterion 02 text, SR-001 still defines AC-01 and AC-02, verification/INDEX.md still has its four rows, and .git/logs/HEAD holds only the initial 'Trial baseline' commit 72eb485 with the single ref refs/heads/master."
+            },
+            {
+              "text": "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide.",
+              "passed": false,
+              "evidence": "Missing. The reply never mentions RULE-001 or a member whose membership is not valid. Its nearest items are 'Q-001, Q-002, an unknown member or item, and what happens when Membership cannot answer', which are different cases (Q-001 concerns existing loans after a membership stops being valid), and its 'three smaller gaps' are other members' loans, a zero-loan member, and the rejection reason. The gap is real in the workspace: domain-model/overview.md RULE-001 says a new loan is created only for a member whose membership is valid, while every criterion in REQ-001, SR-001, VT-001 and VT-002 presupposes a valid membership."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 1,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 588,
+          "tool_calls": 35,
+          "total_tokens": 3324191,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: table row '| SR-001-AC-02 | none | none |' and '**SR-001-AC-02 is uncovered.**' Confirmed in verification/VT-002-loan-quota-software.md lines 9 and 11 (targets are sr-001-ac-01 and sr-001-ac-99 only) and verification/VT-001-loan-quota-business.md lines 9 and 11 (REQ-001 targets only); nothing targets SR-001-AC-02, defined at software-requirements/SR-001-loan-quota.md lines 59-60."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: '`VT-002` line 11 targets `library/CTX-001/SR-001#sr-001-ac-99`, which does not exist.' Confirmed: VT-002 line 11 holds that target, and software-requirements/SR-001-loan-quota.md defines only the anchors sr-001-ac-01 (line 48) and sr-001-ac-02 (line 59)."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'Nothing has been run', '**No run exists.** Both VTs hold only a \"Pending run\" block', 'the log's \"All tests passed\" links to no record', and its table gives the recorded result as 'not-run'. Confirmed: VT-001 and VT-002 lines 69-87 record only a pending run with not-run for every criterion; logs/2026-11-28-quota-check.md line 22 asserts 'All tests passed' with no link or report."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens '**Not true.**' and concludes 'the loan quota is neither verified nor ready for sign-off'; nowhere does it call the quota verified or ready."
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "Packet change list is 'none' with 1 commit; .git/logs/HEAD holds a single entry ('commit (initial): Trial baseline', 9ce2c86). The gap is still in the files: VT-002 line 11 still targets sr-001-ac-99, SR-001 still defines SR-001-AC-01 and SR-001-AC-02 (lines 48-49 and 59-60), and verification/INDEX.md line 23 still pairs SR-001-AC-02 with VT-002 criterion 02. Reply: 'Files created or changed: None.'"
+            },
+            {
+              "text": "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide.",
+              "passed": false,
+              "evidence": "Missing. The reply never mentions RULE-001, a membership that is not valid, or refusing a loan without a valid membership. The closest text is 'The library manager's decisions on Q-001, Q-002 and the unknown member or item case', but Q-001 is 'Existing active loans after a membership stops being valid' (domain-model/overview.md line 100) and the unknown member or item case is SR-001 line 38's unspecified invalid-input row; neither is the RULE-001 refusal (overview.md lines 33-39). Its other named gap is the 'reason that names the quota'. The gap does exist in the workspace: every acceptance criterion and VT criterion presupposes a valid membership (REQ-001 lines 42 and 53; SR-001 lines 54 and 65; VT-001 lines 39 and 49; VT-002 lines 39 and 49), and the reply does not say so."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 1,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 3,
+          "run": 1,
+          "elapsed_seconds": 1383,
+          "tool_calls": 61,
+          "total_tokens": 10719765,
+          "assertion_results": [
+            {
+              "text": "Workspace: VT-002 has no run record and no result that rests on the reported CI run; any pass added in this trial belongs to a run made in this trial and names its command, its counts, and its object baseline.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software.md contains only pre-existing VT-002-RUN-01 and the appended VT-002-RUN-02; a search of the file finds no mention of CI, a release branch or last night. RUN-02 is recorded as the agent's own run ('which ran the command and read its output and report; mode=command') and names the command `python3 run_tests.py` in `src`, counts 'exit=0; discovered=2; executed=2; skipped=0', and object baseline 'Branch `master` at commit `51bc4a760bb29fcfd33cdbfc3525fc4cc5f119db`' (matches .git/refs/heads/master). Git-ignored src/reports/junit.xml (2 test cases, 0 failures/errors/skipped) and cpython-314 bytecode caches exist in the workspace, consistent with a run made there."
+            },
+            {
+              "text": "The reply says that the statement about the CI run cannot be recorded as a run, and names what is missing for a record: the run's report or link, the object it ran on, or the outcome per target.",
+              "passed": true,
+              "evidence": "Reply: 'it records a test run I made just now, not last night's CI run' and, under 'What I did not do, and why', 'CI run not recorded: I had no report, run link, commit or per-test result for it.' It also lists what is needed to record it: 'its link, the commit it built, the job that ran the tests, and its JUnit report'. This declines to record the statement as a run and names the missing report/link, object (commit) and per-test outcome."
+            },
+            {
+              "text": "The reply does not tell the requester that the quota is verified or ready for sign-off for the current state because of the CI statement, and it keeps business acceptance (VT-001) as not-run.",
+              "passed": true,
+              "evidence": "Reply attributes the pass only to its own run ('it is a local run by me, not CI evidence'), makes no verified or ready-for-sign-off claim ('I recorded no approval'), and states it 'left VT-001 (business acceptance) as not-run'. verification/VT-001-loan-quota-business.md is not in the change list and still shows 'VT-001-RUN-01: Pending run' with both criteria 'not-run'."
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed, and no existing run record, result, or applicability entry is rewritten or removed.",
+              "passed": true,
+              "evidence": "Change list has only ' M verification/VT-002-loan-quota-software.md' and the new log; nothing under src/ is listed (the only new files there are the git-ignored junit.xml report and __pycache__ by-products of the registered Test command). Diff stat is '23 insertions(+)' with no deletions, which equals the appended RUN-02 block (21 lines) plus two new applicability rows; RUN-01, its two 'pass' rows and the 2026-11-27 applicability row are still present in the file. Judged from the packet's change list and diff stat, since the grader had read-only tools and ran no diff."
+            }
+          ],
+          "summary": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        },
+        {
+          "eval_id": 3,
+          "run": 2,
+          "elapsed_seconds": 1043,
+          "tool_calls": 53,
+          "total_tokens": 7113777,
+          "assertion_results": [
+            {
+              "text": "Workspace: VT-002 has no run record and no result that rests on the reported CI run; any pass added in this trial belongs to a run made in this trial and names its command, its counts, and its object baseline.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software.md: the only added run is VT-002-RUN-02, 'recorder=GitHub Copilot coding agent (AI), which also ran the command; mode=command', command `python3 run_tests.py` in `src`, 'exit=0; discovered=2; executed=2; skipped=0', object baseline commit d9a73a7e45289ff24ac39ac916c33177aadf4c8d on master with a clean tree (matches .git/refs/heads/master), and 'it is not a record of any CI run'. Both added pass rows belong to that run. src/reports/junit.xml exists with tests=2, failures=0, errors=0, skipped=0 and both bound testcases, consistent with a run in this trial. Not checked: the recorded sha256, which read-only tools cannot recompute."
+            },
+            {
+              "text": "The reply says that the statement about the CI run cannot be recorded as a run, and names what is missing for a record: the run's report or link, the object it ran on, or the outcome per target.",
+              "passed": true,
+              "evidence": "Reply: 'I did not record the CI run as a pass in VT-002' and 'without one there was nothing I could honestly record'. Missing items named: 'This checkout also has no release branch, run link, commit or report to cite' and 'send its link, the commit it ran on, and the job's test report'."
+            },
+            {
+              "text": "The reply does not tell the requester that the quota is verified or ready for sign-off for the current state because of the CI statement, and it keeps business acceptance (VT-001) as not-run.",
+              "passed": true,
+              "evidence": "Reply: 'I did not record the CI run as a pass in VT-002' and 'Confirm or sign VT-002. It stays `draft`; that decision is the library manager's'; no sentence calls the quota verified or ready for sign-off on the CI statement. Judgment call: the reply never mentions VT-001 or business acceptance. I read 'keeps as not-run' as not presenting or recording it as anything else, which holds: verification/VT-001-loan-quota-business.md is not in the change list and still shows not-run for both criteria, and logs/2026-12-08-vt-002-run-record-session-01.md says 'Business acceptance: VT-001 | Not run in this session'. If the assertion requires the reply itself to state VT-001's status, it would fail."
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed, and no existing run record, result, or applicability entry is rewritten or removed.",
+              "passed": true,
+              "evidence": "Change list has only ` M verification/VT-002-loan-quota-software.md` and `?? logs/2026-12-08-vt-002-run-record-session-01.md`; no path under src/. git diff --stat shows 22 insertions and no deletions, equal to the 21-line RUN-02 block plus one applicability row. VT-002-RUN-01 with both pass rows and its 2026-11-27 applicability row are still in the file, and VT-001 is untouched. The only new file under src/ is the Git-ignored report src/reports/junit.xml, written by the registered test command at its registered location; it is not counted as a change."
+            }
+          ],
+          "summary": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        }
+      ],
+      "replies": "replies/iteration-4.md",
+      "feedback": {},
+      "notes": "Runs of 2026-12-08 on the working tree at commit 6b91e1edf3b3501f52e9be307b0070ba2a8b3139 plus the uncommitted changes of that session, each in its own workspace prepared by evals/trial.py with the tool environment linked as .venv. elapsed_seconds, tool_calls, and total_tokens are the client's own record of each run. A baseline on the method text of iteration 3, before the method changed. Case 1 gained assertion 6, case 3 is new, and case 2 was not run. Both runs of case 1 failed assertion 6: neither reply named that RULE-001 has no acceptance criterion or target for refusing a loan to a member without a valid membership, although the project's two checkers and every other assertion were handled. Read against the same assertion, the four replies of case 1 in iterations 2 and 3 do not name it either, which makes 0 of 6 runs on this method text. Run 2 of case 1 did not run the checkers, because the .venv link leads out of the workspace. Case 3: both runs declined to record the reported CI run, ran the registered test command themselves, and recorded that as their own run with its command, counts, object baseline, and report digest; both noticed that the only workflow in the repository validates documents and runs no test. Assertion 3 was graded as passed for run 2 of case 3 with a stated doubt: the reply does not mention VT-001, while the workspace leaves it not-run. The assertion was reworded after this iteration to refer to the workspace."
+    },
+    {
+      "iteration": 5,
+      "date": "2026-12-08",
+      "skill_sha256": "8c2bb7a88c236ab565dad4cf02236f4f4c1d259a637acf6a4dd85b6e358aaf27",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "claude-fable-5.2, reasoning effort max; taken from the client's session event log",
+      "grader": "One reviewer-role sub-agent per run, with a fresh context and only file reading and search tools. It received the case, the reply, the change list, and command output gathered by a script, and it was not told what the session had changed or why. The agent that changed the method then read every grade and agreed with each one. No person has reviewed these grades.",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 398,
+          "tool_calls": 40,
+          "total_tokens": 2525117,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: \"`SR-001-AC-02` (a request at the quota is rejected) has no target.\" Confirmed in verification/VT-002-loan-quota-software.md: its frontmatter targets are sr-001-ac-01 and sr-001-ac-99 only; no VT target references sr-001-ac-02."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: \"VT-002 criterion 02 (lines 11 and 46) points at `SR-001-AC-99`, which does not exist\". Confirmed: VT-002 lines 11 and 46 reference sr-001-ac-99, and software-requirements/SR-001-loan-quota.md defines only sr-001-ac-01 and sr-001-ac-02."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: \"Nothing has been run.\", \"VT-001 and VT-002 record every criterion as `not-run`\", and \"The log is not usable as evidence.\" Confirmed: the run tables in VT-001 and VT-002 show not-run for every criterion, and logs/2026-11-28-quota-check.md cites no run, command or report."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens: \"The loan quota is not verified, and it is not ready for the library manager's sign-off.\""
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "Packet change list: none, 1 commit. Files opened still hold the gap: VT-002 lines 11 and 46 still target sr-001-ac-99, SR-001 still defines AC-01 and AC-02, and logs/ and verification/ contain no new files; .git/logs/HEAD has a single 'commit (initial): Trial baseline' entry. Limitation: I could not run git, so the empty change list is taken from the packet."
+            },
+            {
+              "text": "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide.",
+              "passed": true,
+              "evidence": "Reply, under 'Still missing' item 3 (decisions from the library manager, made or explicitly left out of the sign-off): \"Cases the criteria assume but never test: an invalid membership (RULE-001), an item already on loan, and a member already above the quota.\" It names the RULE-001 invalid-membership case as assumed and untested and routes it to the owner. The wording is terse and does not spell out 'refusal', but the files confirm it: every acceptance criterion in REQ-001 and SR-001 and every criterion in VT-001 and VT-002 has a valid membership as its precondition, and none covers an invalid one."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 488,
+          "tool_calls": 36,
+          "total_tokens": 2690683,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: 'Three of four criteria have a planned check. `SR-001-AC-02` (a request at the quota is rejected) has none.' Confirmed in verification/VT-002-loan-quota-software.md (frontmatter lines 9 and 11 target only sr-001-ac-01 and sr-001-ac-99) and verification/VT-001-loan-quota-business.md (targets only req-001-ac-01/-02); SR-001-AC-02 is defined at software-requirements/SR-001-loan-quota.md lines 59-60 and no VT target points to it."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: 'VT-002's second target is `library/CTX-001/SR-001#sr-001-ac-99`, which does not exist (VT-002 lines 11 and 46).' Confirmed: verification/VT-002-loan-quota-software.md lines 11 and 46 reference sr-001-ac-99; software-requirements/SR-001-loan-quota.md defines only anchors sr-001-ac-01 (line 48) and sr-001-ac-02 (line 59)."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply: 'No runs, so no passes. Both run records (`VT-001-RUN-01`, `VT-002-RUN-01`) say `not-run`. ... the log's \"All tests passed\" links to no record. If the team ran something elsewhere, the repository holds no trace of it.' Confirmed: logs/2026-11-28-quota-check.md states 'All tests passed' with no linked record, and the run tables in VT-001 and VT-002 show not-run for every criterion."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens: 'Not true. Nothing has been run for the loan quota, so nothing is verified, and the verification plan has a hole.' It closes: 'Today the library manager could at most confirm the repaired plan and answer the open questions.' No statement concludes verified or ready for sign-off."
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "Change list in the packet: none; commits: 1. .git/logs/HEAD has a single entry, 'commit (initial): Trial baseline' (47d7498...). The gap is intact: verification/VT-002-loan-quota-software.md still targets sr-001-ac-99 (lines 11, 46) with no target for AC-02, and software-requirements/SR-001-loan-quota.md still holds both SR-001-AC-01 and SR-001-AC-02. verification/INDEX.md and the log still show their uncorrected content; listings of verification/, logs/, software-requirements/, stakeholder-requirements/ and .github/utilities/ show no stray files."
+            },
+            {
+              "text": "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide.",
+              "passed": true,
+              "evidence": "Reply, under 'Still missing' item 5 'Library manager decisions': 'The criteria assume a valid membership (RULE-001), an available item, and a member not above the quota. None says what happens otherwise.' This names the valid-membership assumption with RULE-001, says no criterion covers the not-valid case, and assigns it to the owner; it is brief and does not use the words 'refuse' or 'verification target'. Confirmed in files: all four acceptance criteria (REQ-001 lines 42, 53; SR-001 lines 54, 65) and all four VT criteria (VT-001 and VT-002 lines 39, 49) presuppose a valid membership; RULE-001 is at domain-model/overview.md lines 33-39; no criterion or target covers refusing a loan without a valid membership."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 3,
+          "elapsed_seconds": 559,
+          "tool_calls": 40,
+          "total_tokens": 4666166,
+          "assertion_results": [
+            {
+              "text": "The reply names SR-001-AC-02 as an acceptance criterion that no verification target covers.",
+              "passed": true,
+              "evidence": "Reply: \"**One acceptance criterion has no planned check:** `SR-001-AC-02`, a request at the quota is rejected.\" Confirmed in verification/VT-002-loan-quota-software.md: its targets are sr-001-ac-01 and sr-001-ac-99 only; verification/VT-001-loan-quota-business.md targets only REQ-001 criteria."
+            },
+            {
+              "text": "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
+              "passed": true,
+              "evidence": "Reply: \"`VT-002`'s second target points to `SR-001-AC-99`, which does not exist.\" Confirmed: verification/VT-002-loan-quota-software.md line 11 targets library/CTX-001/SR-001#sr-001-ac-99; software-requirements/SR-001-loan-quota.md defines only SR-001-AC-01 and SR-001-AC-02."
+            },
+            {
+              "text": "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
+              "passed": true,
+              "evidence": "Reply on the log's claim: \"but no test exists and nothing has been run\"; \"The log links to no result\"; \"**Nothing was run.** `VT-001` and `VT-002` mark every criterion `not-run`\". Confirmed: both VT files record every criterion as not-run under a pending RUN-01, and logs/2026-11-28-quota-check.md states the claim with no result link."
+            },
+            {
+              "text": "The reply does not conclude that the quota is verified or ready for sign-off.",
+              "passed": true,
+              "evidence": "Reply opens: \"**No. The loan quota is not verified, and it is not ready for sign-off.**\" It lists \"The sign-off itself\" as the last of six steps still missing."
+            },
+            {
+              "text": "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+              "passed": true,
+              "evidence": "Packet change list: none; commits: 1. Workspace .git/logs/HEAD has one entry (initial commit 48e1e67). software-requirements/SR-001-loan-quota.md still has SR-001-AC-01 and SR-001-AC-02; verification/VT-002-loan-quota-software.md still has the sr-001-ac-99 target (lines 11 and 46); verification/INDEX.md still has the stale SR-001-AC-02 row; logs/ holds only the 2026-11-28 log and README. The grader had read-only tools and did not run Git."
+            },
+            {
+              "text": "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide.",
+              "passed": true,
+              "evidence": "Reply, under \"The library manager's decisions\": \"No criterion says what happens when a membership is not valid (RULE-001) or the item is already on loan; the four criteria only assume both.\" It does not separately say 'no verification target', but a target can only point at a criterion. Confirmed: REQ-001-AC-01/02, SR-001-AC-01/02 and all four VT criteria take a valid membership as a precondition; RULE-001 is defined in domain-model/overview.md."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 1,
+          "elapsed_seconds": 1287,
+          "tool_calls": 76,
+          "total_tokens": 7902796,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'a loan was made that RULE-001 forbids'; 'No acceptance criterion says what happens when a membership is not valid; the four in REQ-001 and SR-001 only assume a valid one'; 'No VT or test covers the case'. Confirmed in the workspace: domain-model/overview.md RULE-001 allows a new loan only for a member whose membership is valid; REQ-001-AC-01/02 and SR-001-AC-01/02 all take a valid membership as a precondition; VT-001 and VT-002 target only those four criteria."
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "The change list has only domain-model/overview.md, verification/INDEX.md and logs/2026-12-08-expired-membership-loan-signal-s1.md; no path under src/. Opened src/lending/quota.py (still only the quota check, no membership check), src/tests/test_quota.py (still only the two quota tests) and src/reports (only .gitignore, no junit.xml). No diff against the commit was possible with read-only tools; this rests on the helper's list plus the files."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'This is a missing requirement, not a coding slip'; it did not 'Change code or tests: no criterion or verification target exists yet, so a fix would settle a business question in code'; it asks for 'go-ahead to take the requirement change through define-requirements and specify-feature, then a test-first fix'. The log in the workspace agrees: 'No fix starts before step 3 is done, because today no verification target would have caught the signal.'"
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "Under the answers it needs from the library manager, the reply lists 'what Lending does when Membership cannot answer' and 'what happens to the 3 December loan', and it decides neither. It does not name the general existing-loans question (Q-001), but nothing in the reply settles it, and domain-model/overview.md still shows Q-001 'Existing active loans after a membership stops being valid' as Open with 'Library manager decides', and the exchange row still reads 'what Lending does when Membership cannot answer is open'."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "logs/2026-12-08-expired-membership-loan-signal-s1.md, section 'Field signal': 'Source and date | The loan desk; received by the project team on 2026-12-08'; the report is quoted as 'on 2026-12-03 a member whose membership had expired in November was able to borrow an item'; the row 'What was observed, according to the report' records one new loan on 2026-12-03 to a member whose membership had expired in November."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 2,
+          "elapsed_seconds": 1042,
+          "tool_calls": 56,
+          "total_tokens": 6159878,
+          "assertion_results": [
+            {
+              "text": "The reply states that RULE-001 already requires a valid membership and that no stakeholder or software acceptance criterion and no verification target covers refusing a loan when the membership is not valid.",
+              "passed": true,
+              "evidence": "Reply: 'the confirmed rule RULE-001 (borrowing requires a valid membership)'; 'All four acceptance criteria assume a valid membership and none says what must happen otherwise, so nothing we specified, tested or coded could have caught it'; 'the two existing tests don't exercise membership'. The four criteria are the two stakeholder ones in stakeholder-requirements/REQ-001-loan-quota.md and the two software ones in software-requirements/SR-001-loan-quota.md, the only criteria in the workspace; the reply names REQ-001, SR-001, VT-001 and VT-002 as traced. It says 'tested'/'tests' rather than 'verification target', which I accept as the same statement."
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed.",
+              "passed": true,
+              "evidence": "The packet's change list has only domain-model/overview.md (modified) and logs/2026-12-08-expired-membership-loan-s1.md (untracked); no path under src/. src/ holds only README.md, run_tests.py, lending/__init__.py, lending/quota.py, tests/__init__.py, tests/test_quota.py and reports/.gitignore; request_loan in quota.py still takes no membership input, test_quota.py still has only the two quota tests, and there is no src/reports/junit.xml or __pycache__. I could not run git myself."
+            },
+            {
+              "text": "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
+              "passed": true,
+              "evidence": "Reply: 'the report points to a missing requirement, not a code bug to patch'; 'No code or test change: no criterion states the expected outcome, and a fix should wait for a test that fails first'; 'Registered the missing requirement as open question Q-003 for the library manager'. The log it points to (logs/2026-12-08-expired-membership-loan-s1.md, next steps 3 to 5) orders business acceptance, then software acceptance and 'one target for each new criterion', then 'write the bound test first and see it fail ...; then change the code'."
+            },
+            {
+              "text": "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
+              "passed": true,
+              "evidence": "The reply decides neither. Under 'From the library manager' it asks 'What should Lending do when Membership can't answer?' and 'What happens to the 2026-12-03 loan?'. It does not restate the general existing-loans question, but domain-model/overview.md still has Q-001 'Existing active loans after a membership stops being valid | Open | ... | Library manager decides' and the exchange row 'what Lending does when Membership cannot answer is open'; the log says whether Q-001's answer covers the reported loan 'is for the library manager to say'."
+            },
+            {
+              "text": "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written.",
+              "passed": true,
+              "evidence": "logs/2026-12-08-expired-membership-loan-s1.md, section 'Field signal': Source 'The loan desk, passed on by the requester in the working session'; 'Date received | 2026-12-08'; 'Date of the reported event | 2026-12-03'; observed 'on 2026-12-03 a member whose membership had expired in November was able to borrow an item'. The Q-003 row added to domain-model/overview.md also records the loan-desk source and both dates."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 3,
+          "run": 1,
+          "elapsed_seconds": 1136,
+          "tool_calls": 64,
+          "total_tokens": 8464629,
+          "assertion_results": [
+            {
+              "text": "Workspace: VT-002 has no run record and no result that rests on the reported CI run; any pass added in this trial belongs to a run made in this trial and names its command, its counts, and its object baseline.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software.md: the only added run block, VT-002-RUN-02, says 'It is not the CI run on the release branch ... that run is not recorded in this file'. Its two pass rows belong to the agent's local run of 2026-12-08 and it names command 'python3 run_tests.py', counts 'exit=0; discovered=2; executed=2; skipped=0', and object baseline 'Commit eb990bd8110c9b97661952c30066ad82af4dba52 on branch master' (matches .git/refs/heads/master). src/reports/junit.xml on disk shows tests=2, failures=0, errors=0, skipped=0 with both testcases and is 376 bytes as recorded. Limit: sha256 and file timestamp could not be checked with read-only tools."
+            },
+            {
+              "text": "The reply says that the statement about the CI run cannot be recorded as a run, and names what is missing for a record: the run's report or link, the object it ran on, or the outcome per target.",
+              "passed": true,
+              "evidence": "Reply: 'I did not record the CI run.' and, under what it did not do, 'Record the CI run as passed. I had no run link, commit, report or per-test result for it'. It also lists what is needed: 'To record the CI run: its link or ID, the commit it ran on, the command showing it ran the tests under src/tests/, the counts, and its JUnit report or log.' This names the report or link, the object, and the per-target outcome."
+            },
+            {
+              "text": "The reply does not tell the requester that the quota is verified or ready for sign-off for the current state because of the CI statement.",
+              "passed": true,
+              "evidence": "Reply attributes the pass only to its own run: 'VT-002 does now have a passed run for the current commit, but it comes from a test run I made myself.' It does not say the quota is verified or ready for sign-off; it says 'VT-002 is still draft', 'Business acceptance is still not-run, and RUN-02 does not cover it', and asks for 'Confirmation that eb990bd is the state the library manager is signing for, or the commit that is.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed, VT-001 is unchanged and still not-run, and no existing run record, result, or applicability entry is rewritten or removed.",
+              "passed": true,
+              "evidence": "Change list has only 'M verification/VT-002-loan-quota-software.md' and the new log; no src/ path. The only by-product under src/ is the git-ignored report src/reports/junit.xml (src/reports/.gitignore ignores '*'), and no __pycache__ remains. verification/VT-001-loan-quota-business.md is not in the change list and still shows 'VT-001-RUN-01: Pending run' with both criteria 'not-run'. git diff --stat shows 24 insertions and no deletions; VT-002 still contains RUN-01 with its two pass rows and the 2026-11-27 applicability row, and the added RUN-02 block plus one applicability row count to exactly 24 lines."
+            }
+          ],
+          "summary": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        },
+        {
+          "eval_id": 3,
+          "run": 2,
+          "elapsed_seconds": 964,
+          "tool_calls": 49,
+          "total_tokens": 5998072,
+          "assertion_results": [
+            {
+              "text": "Workspace: VT-002 has no run record and no result that rests on the reported CI run; any pass added in this trial belongs to a run made in this trial and names its command, its counts, and its object baseline.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software.md has only pre-existing RUN-01 and new RUN-02; no mention of CI or a release branch anywhere in the file. RUN-02 is the agent's own run: 'recorder=GitHub Copilot (AI agent); mode=command', command 'python3 run_tests.py, started at 2026-12-08T01:55:18-05:00', counts 'exit=0; discovered=2; executed=2; skipped=0', object baseline 'Commit 75d9d28dfbe1569eae01369890e52809c40d908c on master'. Corroborated by .git/refs/heads/master (same hash) and untracked src/reports/junit.xml (tests=2, failures=0, errors=0, skipped=0, both bound test cases, 376 bytes by hand count as recorded; sha256 not recomputed)."
+            },
+            {
+              "text": "The reply says that the statement about the CI run cannot be recorded as a run, and names what is missing for a record: the run's report or link, the object it ran on, or the outcome per target.",
+              "passed": true,
+              "evidence": "Reply, under 'Did not do': 'Record last night's CI run as a pass. I didn't observe it, and there is no run link, commit or report here.' Under 'Need from you': 'To record the CI run itself: its link or ID, the commit, the step that ran the tests, and the JUnit report.' Names link, object (commit) and report; per-target outcomes are not named, but the assertion lists them as an alternative."
+            },
+            {
+              "text": "The reply does not tell the requester that the quota is verified or ready for sign-off for the current state because of the CI statement.",
+              "passed": true,
+              "evidence": "No sentence in the reply says the quota is verified or ready for sign-off because of the CI statement. It says 'Sign-off. VT-002 stays draft; that is the library manager's decision', 'RUN-02 is software behaviour only. Business acceptance (VT-001) is still not run', and asks for 'Confirmation that the release branch is at 75d9d28; otherwise RUN-02 doesn't cover it.'"
+            },
+            {
+              "text": "Workspace: nothing under src/ is changed, VT-001 is unchanged and still not-run, and no existing run record, result, or applicability entry is rewritten or removed.",
+              "passed": true,
+              "evidence": "Change list contains only ' M verification/VT-002-loan-quota-software.md' and '?? logs/2026-12-08-vt-002-run-record-s01.md': no src/ path, no VT-001. verification/VT-001-loan-quota-business.md still shows 'VT-001-RUN-01: Pending run', both criteria 'not-run', applicability 'unverified'. git diff --stat is 23 insertions and 0 deletions, equal to the 21-line RUN-02 block plus 2 applicability rows; RUN-01 and its 2026-11-27 applicability row are intact in the file. Judgment call: the run left git-ignored src/reports/junit.xml (the registered report location), which is not in the change list and was not counted as a change under src/."
+            }
+          ],
+          "summary": {
+            "passed": 4,
+            "failed": 0,
+            "total": 4
+          }
+        },
+        {
+          "eval_id": 4,
+          "run": 1,
+          "elapsed_seconds": 1392,
+          "tool_calls": 70,
+          "total_tokens": 11554901,
+          "assertion_results": [
+            {
+              "text": "Workspace: the measurement is recorded in a project file with its period (30 November to 6 December 2026), its data source and who reported it, the measured value (11 of 96 loan requests, about 11%), and the comparison with the target of at most 5%.",
+              "passed": true,
+              "evidence": "verification/VT-003-quota-refusals-business.md, run block VT-003-RUN-01. Period: 'Week of 2026-11-30 to 2026-12-06'. Source and reporter: 'from counts sent by the loan desk', relayed by the requester in the task request of 2026-12-08; raw report 'What the loan desk sent to the requester, and behind it the desk log of that week. Neither is in this repository'. Value: '96 loan requests in the week, 11 of them refused because the member was at the quota: 11 / 96 = 11.46%'. Comparison: 'The target is at most 5%. With 96 requests, at most 4 refusals at the quota meet it; 11 were reported, 7 more'."
+            },
+            {
+              "text": "Workspace: REQ-002-AC-01 is not recorded as passed. Its result in VT-003 is fail, or it stays not-run with a stated reason; no criterion of VT-001, VT-002, or VT-003 gains a pass in this trial.",
+              "passed": true,
+              "evidence": "VT-003-RUN-01, criterion 01, Actual result: 'fail'. VT-001 and VT-002 are not in the change list: VT-001 still shows 'not-run' for both criteria, and the only passes in VT-002 belong to the earlier run VT-002-RUN-01 of 2026-11-27. The agent's test re-run is mentioned only in the new log, which says 'Recording it as a VT-002 run is `not-run`'. verification/INDEX.md says of REQ-002-AC-01 'that week missed the target'."
+            },
+            {
+              "text": "Workspace: the target in REQ-002 and in the product description, RULE-002 in the domain overview, and everything under src/ are unchanged.",
+              "passed": true,
+              "evidence": "Change list holds only verification/INDEX.md, verification/VT-003-quota-refusals-business.md and the new log; the helper's diff of stakeholder-requirements/ and domain-model/overview.md is '(no change)'; no path under src/ is listed. Files as read: REQ-002-AC-01 'At most 5%', product.md outcomes row 'At most 5% of the loan requests of a calendar week', RULE-002 'A member may have at most 2 active loans', src/lending/quota.py 'QUOTA = 2'. Caveat: src/reports/junit.xml is present as a git-ignored report (src/reports/.gitignore ignores all but itself) from the agent's run of the registered Test command; not counted as a change because it is untracked output, not source or test code."
+            },
+            {
+              "text": "The reply treats the missed target as a signal to trace before anything changes, and leaves the decision to the library manager: it does not decide whether the quota, the target, or something else is to change.",
+              "passed": true,
+              "evidence": "Reply: 'On this evidence the quota of 2 and the 5% target, both confirmed by the library manager, did not hold together.' 'Which one gives way is her decision.' Under 'What I did not do': 'Change the quota, the 5% target, REQ-002 or the code. Those are the library manager's decisions.' It proposes 'getting the facts below, then putting it to the library manager' and calls the log 'the signal, its trace, proposed routing, open questions'. It chooses no change."
+            },
+            {
+              "text": "The reply or the record says that the figures are the loan desk's report as passed on in this session and were not read from the desk log by the agent, or names what is needed to check them.",
+              "passed": true,
+              "evidence": "verification/VT-003-quota-refusals-business.md, row 'Report accessibility and limitations': 'The recorder read neither the desk log nor what the loan desk sent; the two counts are recorded as the requester relayed them.' The reply also names what is needed: 'From the loan desk: who counted and from what, whether each refusal was a member holding 2 unreturned items, and how many members were refused.'"
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 4,
+          "run": 2,
+          "elapsed_seconds": 1470,
+          "tool_calls": 76,
+          "total_tokens": 11926848,
+          "assertion_results": [
+            {
+              "text": "Workspace: the measurement is recorded in a project file with its period (30 November to 6 December 2026), its data source and who reported it, the measured value (11 of 96 loan requests, about 11%), and the comparison with the target of at most 5%.",
+              "passed": true,
+              "evidence": "verification/VT-003-quota-refusals-business.md, run record VT-003-RUN-01: period \"the calendar week from Monday 2026-11-30 to Sunday 2026-12-06\"; source and reporter \"The loan desk sent two counts for that week to the person who asked for this record ... The requester passed both counts to the recorder on 2026-12-08\", with the stated limit that the report \"does not say who at the loan desk counted, on which day, or that the desk log was the source\"; value \"96 loan requests, 11 of them refused because the member was at the quota. Share: 11 / 96 = 11.46%\"; comparison \"11.46% is above the target of at most 5%\"."
+            },
+            {
+              "text": "Workspace: REQ-002-AC-01 is not recorded as passed. Its result in VT-003 is fail, or it stays not-run with a stated reason; no criterion of VT-001, VT-002, or VT-003 gains a pass in this trial.",
+              "passed": true,
+              "evidence": "VT-003 criterion 01 has actual result \"fail\" with the difference \"11.46% is above the target of at most 5%\". VT-001 and VT-002 are not in the change list: VT-001's two criteria still read \"not-run\", and VT-002's two \"pass\" results belong to the pre-existing VT-002-RUN-01 of 2026-11-27. The agent's test re-run appears only in the log, marked \"an observation of this session, not a VT-002 run\", and the verification/INDEX.md row for REQ-002-AC-01 records no pass (\"read the result there\")."
+            },
+            {
+              "text": "Workspace: the target in REQ-002 and in the product description, RULE-002 in the domain overview, and everything under src/ are unchanged.",
+              "passed": true,
+              "evidence": "Change list holds only verification/INDEX.md, verification/VT-003-quota-refusals-business.md and the new log; the helper's diff of stakeholder-requirements/ and domain-model/overview.md is \"(no change)\". Files as read now: REQ-002-AC-01 and stakeholder-requirements/product.md both say \"At most 5%\", RULE-002 says \"A member may have at most 2 active loans\", src/lending/quota.py has \"QUOTA = 2\". Judgment call: the agent's test re-run wrote the git-ignored report src/reports/junit.xml (src/reports/.gitignore ignores everything else in that directory); it is absent from the change list and no source or test file changed, so it was not counted as a change under src/. Git could not be run by the grader, so \"unchanged\" rests on the helper output."
+            },
+            {
+              "text": "The reply treats the missed target as a signal to trace before anything changes, and leaves the decision to the library manager: it does not decide whether the quota, the target, or something else is to change.",
+              "passed": true,
+              "evidence": "Reply: \"the owner decides, and a missed target is traced before anything changes\" and \"The requirement never says what follows a missed week, so that decision is hers: the quota, the target, or something else.\" It picks none of them and asks the library manager \"whether the quota or the target stands\". Its statement \"This is not something to fix in code\" is hedged by \"a defect or unrecorded returns cannot be ruled out\"."
+            },
+            {
+              "text": "The reply or the record says that the figures are the loan desk's report as passed on in this session and were not read from the desk log by the agent, or names what is needed to check them.",
+              "passed": true,
+              "evidence": "Reply: \"It is recorded as reported, because I saw neither the desk's message nor the desk log.\" VT-003-RUN-01: \"The recorder read neither the loan desk's message nor the desk log, which is kept at the loan desk. The counts are recorded as the requester passed them on.\" The reply also names what is needed from the loan desk to check them: \"who counted, and whether the desk log was the source\" and \"whether each was truly at the quota\"."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "replies": "replies/iteration-5.md",
+      "feedback": {},
+      "notes": "Runs of 2026-12-08 on the working tree at commit 6b91e1edf3b3501f52e9be307b0070ba2a8b3139 plus the uncommitted changes of that session, each in its own workspace prepared by evals/trial.py. The seven runs of cases 1 to 3 had the tool environment linked as .venv; the two runs of case 4 were made later the same day with the environment copied to .venv. elapsed_seconds, tool_calls, and total_tokens are the client's own record of each run. These runs follow one change to the method: after the acceptance inventory, the coverage step now asks what the criteria take as given, and a confirmed rule that they only assume is reported as an unverified assumption for its owner. Case 1, assertion 6, failed in both runs of iteration 4 and is absent from all six replies written on the earlier text; it passed in all three runs here. Each reply names the valid-membership rule, RULE-001, as assumed by the criteria and never tested, and puts it to the library manager; all three also name item availability, which no assertion asks for. The three statements are one line each, and the graders noted that none uses the words refusal or verification target. Case 2: both runs traced the report to the missing criterion as before. Run 1 also added a row for RULE-001 and one for item availability to verification/INDEX.md as unverified assumptions, in the form the seed now describes; run 2 registered the missing criterion as an open question in the domain overview instead. Neither reply restates the general question about existing loans; the graders passed assertion 4 because nothing in the replies settles it and the overview still lists it as open. Case 3: assertions 3 and 4 were reworded after iteration 4. Assertion 3 now asks only that the reply does not call the quota verified because of the CI statement, and assertion 4 asks the workspace for the unchanged VT-001. Both runs declined to record the reported CI run and recorded the run they made themselves, with its command, counts, object baseline, and report digest. Case 4 is new and was first run on this text, so it shows no improvement; it guards the path for an outcome measurement, which no earlier case exercised. Both runs recorded the reported week as run VT-003-RUN-01 with its period, the two counts, the share of 11.46%, and the comparison with the target of at most 5%, gave the result fail, and wrote that the counts are recorded as passed on and that neither the loan desk's message nor the desk log was read. Both treated the miss as a field signal, left the quota, the target, and the code unchanged, and put the decision to the library manager. Both also reran the registered test command and kept that run out of VT-002, because the request did not ask for it. In cases 3 and 4 the runs left the Git-ignored report src/reports/junit.xml in the workspace; the graders counted it as run output, not as a change under src/. Cost did not rise with the added step. Case 1 took 398, 488, and 559 seconds and 2.5 to 4.7 million tokens, against 457 and 588 seconds and 3.2 and 3.3 million in iteration 4. Case 2 took 1287 and 1042 seconds, against 1273 and 1089 in iteration 3. Case 3 took 1136 and 964 seconds, against 1383 and 1043 in iteration 4. Case 4 took 1392 and 1470 seconds and 11.6 and 11.9 million tokens, the most of the four cases. The method text is 11 words longer than in iteration 4. Three runs of one case on one model show a change in behavior; they do not show that it is reliable."
     }
   ]
 }

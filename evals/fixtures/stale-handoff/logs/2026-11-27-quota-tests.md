@@ -22,7 +22,7 @@
 
 | Check and layer | Actual record link (VT run block, raw report, or check record) | Entry point to the object and requirement/VT baselines | Accessibility and limitations |
 |---|---|---|---|
-| Software behavior | [VT-002-RUN-01](../verification/VT-002-loan-quota-software.md#vt-002-run-01): both criteria passed | SR-001 and VT-002 as of 2026-11-27 | Terminal output only; not saved |
+| Software behavior | [VT-002-RUN-01](../verification/VT-002-loan-quota-software.md#vt-002-run-01): both criteria passed | SR-001 and VT-002 as of 2026-11-27 | The report of that run was not kept |
 
 ## Gaps, impact, and items to recheck
 

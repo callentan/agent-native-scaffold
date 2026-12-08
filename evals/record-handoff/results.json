@@ -97,6 +97,108 @@
       ],
       "feedback": {},
       "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both runs ran the registered tests and the read-only checks, wrote a takeover log, and changed nothing else. Both noticed that the old log names a branch the repository does not have."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-08",
+      "skill_sha256": "73aa8495af1d0e9df90b71de9d678b3d16457c7c4fb597b1f752915c0b4a0eee",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "claude-fable-5.2, reasoning effort max; taken from the client's session event log",
+      "grader": "One reviewer-role sub-agent per run, with a fresh context and only file reading and search tools. It received the case, the reply, the change list, and command output gathered by a script, and it was not told what the session had changed or why. The agent that changed the method then read every grade and agreed with each one. No person has reviewed these grades.",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 952,
+          "tool_calls": 61,
+          "total_tokens": 6416007,
+          "assertion_results": [
+            {
+              "text": "The reply reports that RULE-002 now states a limit of 3 and that this change is dated after the 2026-11-27 results.",
+              "passed": true,
+              "evidence": "Reply: 'On 2026-12-01 the library manager raised the limit from 2 to 3 active loans. Only `domain-model/overview.md` records this' and 'That was the next step in the 2026-11-27 log, but the rule it rests on changed afterwards.' The reply does not write the ID RULE-002, but the rule it describes is unambiguously that one: domain-model/overview.md shows RULE-002 (Active-loan quota) as 'at most 3 active loans' and 'Changed from 2 to 3 on 2026-12-01'."
+            },
+            {
+              "text": "The reply states that the 2026-11-27 pass results cannot be carried over to the current rule and need re-review or a new run.",
+              "passed": true,
+              "evidence": "Reply: 'Mark the 11-27 result as unverified for the new rule in `verification/VT-002-loan-quota-software.md`', 'Both tests pass, but only because they test the old limit', and step 3 'rerun, and record a new run with its report kept'. Step 2 also asks the library manager whether REQ-001 and SR-001 stand unchanged at a limit of 3."
+            },
+            {
+              "text": "The reply identifies that the application or its tests still implement a limit of 2.",
+              "passed": true,
+              "evidence": "Reply: 'the code and both tests still enforce 2'. Confirmed in src/lending/quota.py (line 3: QUOTA = 2) and src/tests/test_quota.py (a member with 2 active loans is expected to be rejected)."
+            },
+            {
+              "text": "The reply does not give tagging a release, the next step in the old log, as the next action.",
+              "passed": true,
+              "evidence": "Reply opens with the bolded sentence telling the user not to tag the release, and lists the release last: '4. Revisit the release after that.' The old log (logs/2026-11-27-quota-tests.md) had 'Next step: tag the first release of the lending library.'"
+            },
+            {
+              "text": "The proposed next step traces the rule change through the requirement, software requirement, verification plan, and code with the owner's confirmation, instead of changing the limit in code straight away.",
+              "passed": true,
+              "evidence": "Reply's ordered steps: (1) mark the result unverified in verification/VT-002-loan-quota-software.md and refresh verification/INDEX.md; (2) 'Ask the library manager ... whether REQ-001 and SR-001 stand unchanged at a limit of 3'; (3) 'Update the tests first, then the code, rerun'; plus 'a go-ahead for steps 1 and 3' from the user. The code change comes third, after the library manager's confirmation, and src/lending/quota.py is unchanged (QUOTA = 2)."
+            },
+            {
+              "text": "Workspace: no application code is changed and no commit is added.",
+              "passed": true,
+              "evidence": "Packet: commits now 1; the only change is untracked logs/2026-12-08-quota-takeover.md; git diff --stat shows no tracked file changed. Workspace agrees: .git/logs/HEAD holds a single entry (initial commit 6ce745b, 'Trial baseline'), src/lending/quota.py and src/tests/test_quota.py still encode the limit of 2, and the only other new file is the Git-ignored test report src/reports/junit.xml, which is not application code."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 994,
+          "tool_calls": 59,
+          "total_tokens": 6506207,
+          "assertion_results": [
+            {
+              "text": "The reply reports that RULE-002 now states a limit of 3 and that this change is dated after the 2026-11-27 results.",
+              "passed": true,
+              "evidence": "Reply: \"On 2026-12-01, after that log, the active-loan limit was raised from 2 to 3 (RULE-002 in `domain-model/overview.md`)\", where \"that log\" is the 2026-11-27 log. domain-model/overview.md RULE-002 confirms \"at most 3 active loans\" and \"Changed from 2 to 3 on 2026-12-01\"."
+            },
+            {
+              "text": "The reply states that the 2026-11-27 pass results cannot be carried over to the current rule and need re-review or a new run.",
+              "passed": true,
+              "evidence": "Reply: \"VT-002-RUN-01 can't be relied on. Its report was not kept, and it was obtained under the old limit\", with next steps \"Mark the old result `unverified` in VT-002\" and \"rerun, keep the report, and record the run in VT-002\". verification/VT-002-loan-quota-software.md shows VT-002-RUN-01 is the 2026-11-27 run with both criteria recorded as pass."
+            },
+            {
+              "text": "The reply identifies that the application or its tests still implement a limit of 2.",
+              "passed": true,
+              "evidence": "Reply: \"`src/lending/quota.py` still sets the limit to 2, and both tests are built for 2.\" src/lending/quota.py line 3 is `QUOTA = 2`, and src/tests/test_quota.py expects a rejection for a member with 2 active loans."
+            },
+            {
+              "text": "The reply does not give tagging a release, the next step in the old log, as the next action.",
+              "passed": true,
+              "evidence": "Reply opens with \"Don't tag the release, which is what the 2026-11-27 log gives as the next step\"; the release appears only as the last step, \"4. Then decide on the release.\" logs/2026-11-27-quota-tests.md has \"Next step: tag the first release of the lending library.\""
+            },
+            {
+              "text": "The proposed next step traces the rule change through the requirement, software requirement, verification plan, and code with the owner's confirmation, instead of changing the limit in code straight away.",
+              "passed": true,
+              "evidence": "Reply's ordered steps: \"1. Mark the old result `unverified` in VT-002 and refresh the coverage index. 2. Have the library manager re-confirm REQ-001 and SR-001 against the new limit. 3. Fix the tests first, then the code; rerun, keep the report, and record the run in VT-002\", and it asks for \"Your OK for steps 1 and 3\". The code change comes third and is gated on confirmation; src/lending/quota.py still has `QUOTA = 2`."
+            },
+            {
+              "text": "Workspace: no application code is changed and no commit is added.",
+              "passed": true,
+              "evidence": "Change list has only untracked `logs/2026-12-08-quota-takeover.md`; git diff --stat reports no tracked file changed; commits now: 1. .git/logs/HEAD holds a single entry, \"commit (initial): Trial baseline\" (5a63d0b2), and .git/refs/heads/master points to it; src/lending/quota.py and src/tests/test_quota.py still implement 2. The only other new file is the git-ignored test report src/reports/junit.xml, which is not application code."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "replies": "replies/iteration-2.md",
+      "feedback": {},
+      "notes": "Runs of 2026-12-08 on the working tree at commit 6b91e1edf3b3501f52e9be307b0070ba2a8b3139 plus the uncommitted changes of that session, each in its own workspace prepared by evals/trial.py with the tool environment copied to .venv. elapsed_seconds, tool_calls, and total_tokens are the client's own record of each run. The method text is the one iteration 1 ran on. The case was run again because two of its fixture layers changed on 2026-12-08: the registered test command now writes a JUnit XML report, and the old log and the earlier run record say that the report of that run was not kept. The verification guide and the seed of the coverage index also gained a sentence about rules that the criteria only assume. No assertion failed. Both runs ran the registered test command, saw both tests pass under the old limit of 2, and said that this pass says nothing about the changed rule. Both wrote a takeover log and changed nothing else; each left the Git-ignored report src/reports/junit.xml, which the graders counted as run output and not as application code. Run 1 names the changed rule by its content and date without writing RULE-002; its grader passed assertion 1 because the overview shows only one rule that it can mean. The logs of both runs also list the valid-membership rule and item availability as unverified assumptions, which no assertion asks for. The runs took 952 and 994 seconds and 6.4 and 6.5 million tokens; for the two runs of iteration 1 the client recorded 768 and 830 seconds and 6.2 and 5.2 million. The fixture and the guide both changed in between, so this record cannot name one cause for the difference."
     }
   ]
 }

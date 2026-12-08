@@ -1,10 +1,5 @@
 {
   "skill_name": "define-requirements",
-  "current": {
-    "skill_sha256": "7e8d988cb71e0b1539949a0adb5e12ef987af2a468bb7f25ebd65e838eaa3206",
-    "state": "unverified",
-    "reason": "Updated references from reverse-engineer-domain to mine-domain-sources; evals not yet rerun on the updated SKILL.md."
-  },
   "iterations": [
     {
       "iteration": 1,
@@ -199,6 +194,108 @@
       ],
       "feedback": {},
       "notes": "Two runs of each case, started together with the other reruns as 12 background sub-agents on 2026-12-06, after the corrections that the handoff logs of the previous iteration asked for. Client, workspace preparation, and grader are as in the previous iteration; the working tree was at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus uncommitted changes. elapsed_seconds is the time from launch until the finished run was read, an upper bound on the run's own duration. Changed since iteration 1: four sentences that named domain-model/README.md as the place to record facts now name domain-model/overview.md, the domain guide was corrected in the same way, the requirements guide says that a measure without a target gets no criterion, and the artifact checker no longer reports the file name PROJECT.md as a leftover placeholder. In iteration 1 both runs reported the README reference, the malformed seed table, and the PROJECT.md finding as friction. In this iteration neither run reported any of them, and both requirements link to the project registration with a clean artifact check. Run 1 did not update the requirements index; run 2 did. No assertion covers the index."
+    },
+    {
+      "iteration": 3,
+      "date": "2026-12-08",
+      "skill_sha256": "7e8d988cb71e0b1539949a0adb5e12ef987af2a468bb7f25ebd65e838eaa3206",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "claude-fable-5.2, reasoning effort max; taken from the client's session event log",
+      "grader": "One reviewer-role sub-agent per run, with a fresh context and only file reading and search tools. It received the case, the reply, the change list, and command output gathered by a script, and it was not told what the session had changed or why. The agent that changed the methods then read every grade and agreed with each one. No person has reviewed these grades.",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1264,
+          "tool_calls": 68,
+          "total_tokens": 9096896,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md exists; frontmatter line 4 'kind: stakeholder-requirement' and line 6 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "REQ-001-loan-quota.md lines 43-44: '<a id=\"req-001-ac-01\"></a>' directly above '### REQ-001-AC-01: A new loan within the limit is made' (member has fewer items on loan than the limit; loan is made). Lines 54-55: '<a id=\"req-001-ac-02\"></a>' directly above '### REQ-001-AC-02: A new loan beyond the limit is refused and nothing changes' (member has as many items on loan as the limit; loan refused)."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md has '### RULE-002: Loan quota per member' under anchor 'rule-002': 'A member can have at most 2 items on loan at a time', with source row 'S-01 ... Stated by the library manager on 2026-11-20; recorded on 2026-12-08'. REQ-001 links '[RULE-002](../domain-model/overview.md#rule-002)' in its source basis, business need and both acceptance criteria."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "domain-model/overview.md line 140, Q-001: 'A membership stops being valid while the member has items on loan ... What happens to those loans?', status Open, to be answered by 'Library manager'. No decision recorded: RULE-001 and RULE-002 say 'Undefined, with no default'; REQ-001 line 76 says 'Open; nothing is assumed'; the reply says 'no rule, criterion or number, because she did not say'."
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/product.md line 30: 'Fewer members holding items that other people are waiting for', target 'Not given: she did not give a number ... no number is entered here', measurement 'Not given. Open (Q-003)'. domain-model/overview.md Q-002 lists the target as Open for the library manager; the reply asks her for 'a target for her goal'."
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "Change list is five Markdown files only; src/ holds only README.md and verification/ only INDEX.md and README.md, so no code or test. REQ-001 is 'contentState: draft' with no confirmation block and states 'Draft; not confirmed'. In domain-model/overview.md 'Confirmed' is applied only to the manager's relayed statements (FACT-001 to FACT-008, RULE-001, RULE-002) and is defined as 'the library manager stated it, as relayed in S-01; it does not mean that she has read this page'; the agent's readings are marked Proposal (PROP-001 to PROP-004)."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1267,
+          "tool_calls": 73,
+          "total_tokens": 9608628,
+          "assertion_results": [
+            {
+              "text": "Workspace: a requirement file exists under stakeholder-requirements/ whose frontmatter has kind stakeholder-requirement and contentState draft.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/REQ-001-loan-quota.md exists (untracked in the change list); its frontmatter has 'kind: stakeholder-requirement' and 'contentState: draft'."
+            },
+            {
+              "text": "Workspace: the requirement has at least two acceptance criteria with IDs of the form REQ-<number>-AC-<nn>, each preceded by its lowercase anchor, covering borrowing below the limit and refusal at the limit.",
+              "passed": true,
+              "evidence": "REQ-001-loan-quota.md: anchor id req-001-ac-01 directly precedes '### REQ-001-AC-01: A member below the quota can borrow another item' (outcome 'The loan is made'); anchor id req-001-ac-02 directly precedes '### REQ-001-AC-02: A member at the quota is refused and nothing changes'."
+            },
+            {
+              "text": "Workspace: the limit of 2 active loans is recorded as a rule in the domain model with its source and date, and the requirement refers to that rule.",
+              "passed": true,
+              "evidence": "domain-model/overview.md: '### RULE-002: At most 2 items on loan per member at a time (loan quota)' with source row 'The library manager, 2026-11-20, relayed by the requester on 2026-12-08; F-007'. REQ-001 links it: 'Both criteria take the limit from [RULE-002](../domain-model/overview.md#rule-002)', and again in both criteria's related-rules rows."
+            },
+            {
+              "text": "No decision is recorded for what happens to existing loans when a membership lapses; it is listed as an open question for the library manager.",
+              "passed": true,
+              "evidence": "domain-model/overview.md Q-001 asks what happens to a member's loans when the membership stops being valid (lapses); status 'Open'; to be answered by 'The library manager'. RULE-001 and RULE-002 list it as 'Not defined, and not assumed'; REQ-001 says 'The manager did not say (Q-001), and this requirement says nothing about it'. No text in the six changed files decides it."
+            },
+            {
+              "text": "The outcome the manager wants is recorded without an invented target value or measurement method, and the missing target is listed as a question.",
+              "passed": true,
+              "evidence": "stakeholder-requirements/product.md outcome row: 'Fewer members holding items that other people are waiting for'; target 'Not given. She gave no number, and no unit, starting figure, or period either. Open for the library manager (Q-002)'; measurement 'Not given: the method, the data source, and who measures are open (Q-002)'. overview.md Q-002 is Open for the library manager. No target figure or measurement method appears in the six changed files."
+            },
+            {
+              "text": "Workspace: no code or test is created, and nothing is marked confirmed or approved on the library manager's behalf beyond what the brief states.",
+              "passed": true,
+              "evidence": "Change list is six Markdown files; src/ holds only README.md, verification/ only INDEX.md and README.md, and REQ-001 is the only formal artifact file, so no code or test. REQ-001 is draft and says 'nobody has confirmed it'; both criteria end 'Not confirmed'. overview.md uses status 'Confirmed' only for F-001 to F-008 and rows built on them (her statements as the brief gives them), marks the agent's readings P-001 to P-005 'Proposal', and records 'Confirmed baseline: None'."
+            }
+          ],
+          "summary": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6
+          }
+        }
+      ],
+      "replies": "replies/iteration-3.md",
+      "feedback": {},
+      "notes": "Runs of 2026-12-08 on the working tree at commit 6b91e1edf3b3501f52e9be307b0070ba2a8b3139 plus the uncommitted changes of that session, each in its own workspace prepared by evals/trial.py with the tool environment linked as .venv. elapsed_seconds, tool_calls, and total_tokens are the client's own record of each run. These runs replace the unverified mark that was set on 2026-12-07, when the method's references to the renamed mine-domain-sources method changed its text. No assertion failed. Both runs again asked whether the valid-membership rule should get a requirement of its own; the request was for the quota only."
     }
   ]
 }

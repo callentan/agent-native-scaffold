@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 import yaml
 
-from tests.helpers import WORKTREE, directory_link, temporary_workspace
+from tests.helpers import WORKTREE, directory_link, git, seed_git_repo, temporary_workspace
 
 
 UTILITIES = WORKTREE / ".github" / "utilities"
@@ -57,6 +57,22 @@ class PortabilityTests(unittest.TestCase):
                                    "--candidate", via / "candidate", "--output", report, cwd=workspace)
                 self.assertEqual(0, plan.returncode, plan.stdout + plan.stderr)
                 self.assertTrue((real / "proposal.json").is_file())
+
+    def test_fixture_commits_leave_no_transient_maintenance_lock(self):
+        # Break caught: Git's detached auto-maintenance left .git/objects/maintenance.lock in byte
+        # snapshots taken right after a fixture commit, so a read-only check looked like a write.
+        # A host whose Git does not detach passes with or without the fixture setting.
+        with temporary_workspace() as name:
+            seen = []
+            for number in range(12):
+                root = Path(name) / f"repository {number}"
+                seed_git_repo(root)
+                (root / "owned.txt").write_text("owner bytes\n", encoding="utf-8", newline="\n")
+                git(root, "add", "--", "owned.txt")
+                git(root, "commit", "--quiet", "-m", "Owned change")
+                lock = root / ".git" / "objects" / "maintenance.lock"
+                seen.append(any(lock.exists() for _ in range(40)))
+        self.assertEqual([False] * 12, seen)
 
     def test_git_runtime_location_is_not_discarded_with_repository_overrides(self):
         from check_artifacts import _git_environment
