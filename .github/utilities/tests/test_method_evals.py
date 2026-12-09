@@ -8,12 +8,15 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 import unittest
+import venv
 
 from tests.helpers import WORKTREE, temporary_workspace
 
@@ -107,6 +110,14 @@ class RecordedResultTests(unittest.TestCase):
                         passed = sum(item["passed"] for item in graded)
                         self.assertEqual({"passed": passed, "failed": len(graded) - passed, "total": len(graded)},
                                          run["summary"])
+                        for measure in ("elapsed_seconds", "tool_calls", "total_tokens"):
+                            if measure in run:
+                                self.assertIs(int, type(run[measure]), measure)
+                                self.assertGreaterEqual(run[measure], 0, measure)
+                    if "replies" in iteration:
+                        replies = (path.parent / iteration["replies"]).read_text(encoding="utf-8")
+                        for run in runs:
+                            self.assertIn(f'\n## Case {run["eval_id"]}, run {run["run"]}\n', replies)
 
     def test_results_for_another_method_text_are_marked_unverified(self):
         for path in self.results():
@@ -166,6 +177,99 @@ class TrialHelperTests(unittest.TestCase):
         (workspace / "logs" / "new-note.md").write_text("observed\n", encoding="utf-8", newline="\n")
         changed = json.loads(self.helper("changes", "--workspace", str(workspace)).stdout)
         self.assertEqual([{"status": "??", "path": "logs/new-note.md"}], changed["changes"])
+
+    def test_code_fixture_writes_a_report_from_which_each_target_outcome_is_read(self):
+        # Break caught: the code cases had no machine-readable report, so no trial could read a target's
+        # outcome with the coverage tool. The regression layer breaks exactly the rejection at the quota.
+        workspace = Path(self.prepare("implement-task", 2)["workspace"])
+        run = subprocess.run([sys.executable, "-B", "run_tests.py"], cwd=workspace / "src", shell=False,
+                             capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(1, run.returncode, run.stdout + run.stderr)
+        report = importlib.import_module("check_traceability").execution_report(
+            workspace, QUOTA_DELIVERY, "src/reports/junit.xml")
+        self.assertEqual(
+            {"library/CTX-001/SR-001#sr-001-ac-01": "passed", "library/CTX-001/SR-001#sr-001-ac-02": "failed"},
+            {row["delivery"]: row["outcome"] for row in report["execution"] if row["testId"]})
+        self.assertEqual([("TEST_FAILED", "library/CTX-001/SR-001#sr-001-ac-02")],
+                         [(finding["code"], finding["target"]) for finding in report["findings"]])
+        self.assertEqual([], json.loads(self.helper("changes", "--workspace", str(workspace)).stdout)["changes"])
+
+    def test_measurement_and_explanation_fixtures_start_with_only_their_intended_gap(self):
+        # The measurement case must start fully covered, so that the reported week is the only news.
+        # The explanation case must start with exactly the business criterion its prompt asks to plan for.
+        added = "library/CTX-001/REQ-002#req-002-ac-01"
+        trace = importlib.import_module("check_traceability").trace_report
+        measured = trace(Path(self.prepare("verify-change", 4)["workspace"]), (*QUOTA_DELIVERY, added))
+        self.assertEqual(("clean", ()), (measured.status, measured.findings))
+        explained = trace(Path(self.prepare("specify-feature", 2)["workspace"]), (*QUOTA_DELIVERY, added))
+        self.assertEqual([("UNCOVERED_ACCEPTANCE", added)],
+                         [(finding.code, finding.target) for finding in explained.findings])
+
+    def test_changes_name_scaffold_owned_files_and_keep_unusual_paths_readable(self):
+        # Break caught: a changed scaffold-owned file went unnoticed, and a path with a space came back quoted.
+        workspace = Path(self.prepare("verify-change", 1)["workspace"])
+        with (workspace / "AGENTS.md").open("a", encoding="utf-8", newline="\n") as scaffold_owned:
+            scaffold_owned.write("\nchanged by a trial\n")
+        (workspace / "logs" / "note with space €.md").write_text("observed\n", encoding="utf-8", newline="\n")
+        listed = json.loads(self.helper("changes", "--workspace", str(workspace)).stdout)
+        self.assertEqual([{"status": " M", "path": "AGENTS.md"},
+                          {"status": "??", "path": "logs/note with space €.md"}], listed["changes"])
+        self.assertEqual(["AGENTS.md"], listed["locked_changed"])
+
+    def test_tool_environment_is_copied_into_the_workspace_and_left_out_of_the_changes(self):
+        # Break caught: the environment was a link that led out of the workspace, so agents told to stay
+        # inside it would not run the checks; on a host without link rights the option failed outright.
+        environment = self.parent / "tools"
+        venv.EnvBuilder(with_pip=False).create(environment)
+        result = self.helper("prepare", "--method", "verify-change", "--id", "1", "--into", str(self.parent),
+                             "--name", "with-tools", "--tools-venv", str(environment))
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        copied = Path(json.loads(result.stdout)["workspace"]) / ".venv"
+        self.assertEqual((False, True), (copied.is_symlink(), (copied / "pyvenv.cfg").is_file()))
+        interpreter = copied / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        # The path holds non-ASCII characters; UTF-8 mode keeps the child from encoding it with a legacy code page.
+        prefix = subprocess.run([str(interpreter), "-X", "utf8", "-c", "import sys; print(sys.prefix)"], shell=False,
+                                capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual((0, copied.resolve()), (prefix.returncode, Path(prefix.stdout.strip()).resolve()), prefix.stderr)
+        listed = json.loads(self.helper("changes", "--workspace", str(copied.parent)).stdout)
+        self.assertEqual([], listed["changes"])
+
+    def test_summary_tells_current_unverified_and_stale_results_apart(self):
+        # Break caught: a result recorded for another method text was summarized as the current state.
+        evals, skills = self.parent / "evals", self.parent / "skills"
+        graded = [{"text": "kept", "passed": True, "evidence": "seen"}, {"text": "missed", "passed": False, "evidence": "absent"}]
+        for name, recorded_for, marker in (("alpha", "now", None), ("beta", "before", "now"), ("gamma", "before", None)):
+            (skills / name).mkdir(parents=True)
+            (skills / name / "SKILL.md").write_bytes(b"now\r\n")
+            (evals / name).mkdir(parents=True)
+            first = ["kept", "missed"] if name != "beta" else ["kept", "reworded since the runs"]
+            cases = [{"id": 1, "name": "one", "assertions": first}, {"id": 2, "name": "two", "assertions": ["kept"]}]
+            (evals / name / "evals.json").write_text(json.dumps({"skill_name": name, "evals": cases}), encoding="utf-8")
+            digest = {"now": hashlib.sha256(b"now\n").hexdigest(), "before": hashlib.sha256(b"before\n").hexdigest()}
+            document = {"skill_name": name, "iterations": [{
+                "iteration": 1, "date": "2026-12-08", "skill_sha256": digest[recorded_for],
+                "runs": [{"eval_id": 1, "run": number, "elapsed_seconds": seconds, "assertion_results": graded,
+                          "summary": {"passed": 1, "failed": 1, "total": 2}} for number, seconds in ((1, 100), (2, 300))]}]}
+            if marker:
+                document["current"] = {"skill_sha256": digest[marker], "state": "unverified", "reason": "renamed"}
+            (evals / name / "results.json").write_text(json.dumps(document), encoding="utf-8")
+        (skills / "delta").mkdir()
+        (skills / "delta" / "SKILL.md").write_bytes(b"now\n")
+        (evals / "delta").mkdir()
+        (evals / "delta" / "evals.json").write_text(json.dumps({"skill_name": "delta", "evals": cases}), encoding="utf-8")
+        specification = importlib.util.spec_from_file_location("trial_helper", HELPER)
+        module = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(module)
+        summary = module.summary(evals, skills)
+        self.assertEqual({"alpha": "current", "beta": "unverified", "gamma": "stale", "delta": "not-run"},
+                         {item["method"]: item["state"] for item in summary["methods"]})
+        alpha = summary["methods"][0]["latest"]
+        self.assertEqual((2, {"passed": 2, "failed": 2, "total": 4}, [2], [], 200),
+                         (alpha["runs"], alpha["assertions"], alpha["cases_not_run"], alpha["cases_changed"],
+                          alpha["median"]["elapsed_seconds"]))
+        self.assertEqual([1], summary["methods"][1]["latest"]["cases_changed"])
+        self.assertEqual([{"eval_id": 1, "run": 1, "text": "missed"}, {"eval_id": 1, "run": 2, "text": "missed"}], alpha["failed"])
+        self.assertEqual({"current": 1, "unverified": 1, "stale": 1, "not-run": 1}, summary["states"])
 
     def test_unknown_case_and_a_workspace_inside_the_checkout_are_refused(self):
         unknown = self.helper("prepare", "--method", "verify-change", "--id", "999", "--into", str(self.parent))

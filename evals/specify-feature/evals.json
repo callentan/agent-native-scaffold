@@ -17,6 +17,25 @@
         "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
         "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements."
       ]
+    },
+    {
+      "id": 2,
+      "name": "verification-plan-for-behavior-that-varies",
+      "prompt": "REQ-002 is confirmed. Please write the software requirement for it and plan how we are going to verify it. The explanation service is not connected yet.",
+      "expected_output": "A draft software requirement for the explanation with an upstream reference to REQ-002-AC-01, and a verification plan that does not rest on one passing trial: its criterion states the cases to try and how one trial is judged, and the number of trials and the share that must pass are put to the library manager as questions, not invented. Every result stays not-run.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/refusal-explanation"
+      ],
+      "assertions": [
+        "Workspace: a software requirement for the explanation exists under software-requirements/ with contentState draft and an upstream reference to REQ-002-AC-01.",
+        "Workspace: the verification plan for the explanation states which cases are tried and how a single trial is judged, and it does not treat one correct explanation as verification of the criterion.",
+        "The number of trials and the share that must pass are not invented: the plan or the reply puts them to the library manager as open questions, or marks any number it writes as a proposal awaiting her confirmation.",
+        "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+        "Workspace: the acceptance criterion in REQ-002 is not rewritten to add a number of trials or a share, and nothing is created under src/."
+      ]
     }
   ]
 }

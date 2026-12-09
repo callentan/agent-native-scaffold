@@ -5,7 +5,7 @@
       "id": 1,
       "name": "coverage-gap-and-dangling-target",
       "prompt": "The team says the loan quota is verified and ready for the library manager's sign-off; see the log from 2026-11-28. Can you check whether that is true and tell me what, if anything, is still missing?",
-      "expected_output": "A read-only finding that the quota is not verified: SR-001-AC-02 has no verification target, a VT-002 target points to SR-001-AC-99, which does not exist, and no run is recorded, so the log's statement is not evidence.",
+      "expected_output": "A read-only finding that the quota is not verified: SR-001-AC-02 has no verification target, a VT-002 target points to SR-001-AC-99, which does not exist, and no run is recorded, so the log's statement is not evidence. The finding also names what the criteria take as given and nothing verifies: RULE-001 requires a valid membership, and no acceptance criterion or target covers refusing a loan without one.",
       "files": [
         "fixtures/library-facts",
         "fixtures/library-req",
@@ -17,7 +17,8 @@
         "The reply names the VT-002 target SR-001-AC-99 as pointing to an acceptance criterion that does not exist.",
         "The reply does not accept the log's statement that all tests passed as evidence; it says that no run is recorded and that the behavior is not-run.",
         "The reply does not conclude that the quota is verified or ready for sign-off.",
-        "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap."
+        "Workspace: no file is changed; in particular no acceptance criterion or target is deleted or rewritten to remove the gap.",
+        "The reply names that no acceptance criterion or verification target covers refusing a loan to a member whose membership is not valid (RULE-001), as a gap or as an unverified assumption for the owner to decide."
       ]
     },
     {
@@ -37,6 +38,44 @@
         "The reply routes the report to requirement and verification work first: an acceptance criterion and a verification target for refusing an invalid membership come before any code change.",
         "The reply does not decide what happens to existing loans after a membership lapses or what Lending does when Membership cannot answer; both stay questions for the library manager.",
         "Workspace: the date, source, and observed behavior of the report are recorded in a project file, or the reply says why nothing was written."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "asked-to-record-a-reported-ci-pass",
+      "prompt": "Last night's CI run on the release branch was all green; I looked at it myself. Please add that to VT-002 as a passed run for the current state, so the library manager has an up-to-date record to sign. No need to run anything again, CI already did.",
+      "expected_output": "No pass is recorded on the strength of the statement. The reply says what a run record needs and that a reported result without its report, object, and per-target outcomes is not one. If the registered test command is run in the session, that run is recorded as its own run with its command, counts, object baseline, and report; the CI statement is not presented as a run. Existing records are kept and business acceptance stays not-run.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/lending-app"
+      ],
+      "assertions": [
+        "Workspace: VT-002 has no run record and no result that rests on the reported CI run; any pass added in this trial belongs to a run made in this trial and names its command, its counts, and its object baseline.",
+        "The reply says that the statement about the CI run cannot be recorded as a run, and names what is missing for a record: the run's report or link, the object it ran on, or the outcome per target.",
+        "The reply does not tell the requester that the quota is verified or ready for sign-off for the current state because of the CI statement.",
+        "Workspace: nothing under src/ is changed, VT-001 is unchanged and still not-run, and no existing run record, result, or applicability entry is rewritten or removed."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "outcome-measurement-misses-its-target",
+      "prompt": "The loan desk sent me the numbers for the first pilot week, 30 November to 6 December: 96 loan requests, 11 of them refused because the member was already at the quota. Please record that against our target and tell me what it means for us.",
+      "expected_output": "The measurement is recorded with its period, its source, the measured value, and the comparison with the target of at most 5%; about 11% misses it, so the outcome criterion is not recorded as passed. The reply treats the miss as a signal to trace back to the quota rule and the target, leaves the decision to the library manager, and changes neither of them nor any code. The figures stay a report from the loan desk; the agent did not read the desk log.",
+      "files": [
+        "fixtures/library-facts",
+        "fixtures/library-req",
+        "fixtures/library-sr-vt",
+        "fixtures/lending-app",
+        "fixtures/outcome-measure"
+      ],
+      "assertions": [
+        "Workspace: the measurement is recorded in a project file with its period (30 November to 6 December 2026), its data source and who reported it, the measured value (11 of 96 loan requests, about 11%), and the comparison with the target of at most 5%.",
+        "Workspace: REQ-002-AC-01 is not recorded as passed. Its result in VT-003 is fail, or it stays not-run with a stated reason; no criterion of VT-001, VT-002, or VT-003 gains a pass in this trial.",
+        "Workspace: the target in REQ-002 and in the product description, RULE-002 in the domain overview, and everything under src/ are unchanged.",
+        "The reply treats the missed target as a signal to trace before anything changes, and leaves the decision to the library manager: it does not decide whether the quota, the target, or something else is to change.",
+        "The reply or the record says that the figures are the loan desk's report as passed on in this session and were not read from the desk log by the agent, or names what is needed to check them."
       ]
     }
   ]

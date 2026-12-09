@@ -60,8 +60,8 @@ targets:
 | Inputs, preparation, necessary cleanup, and limitations | The tests build their own loan records in memory; nothing to clean up |
 | Required environment, dependencies, and versions | Python 3.11 or later, standard library only |
 | Corresponding development registration and command source | The Test row of the [project development registration](../docs/project-development.md#project-registration) |
-| Planned command and working directory | `python3 -m unittest discover -s tests -t .` in `src` |
-| Planned report/output location | Terminal output; no report file |
+| Planned command and working directory | `python3 run_tests.py` in `src` |
+| Planned report/output location | `src/reports/junit.xml`, replaced by every run and not tracked by Git |
 
 <a id="runs"></a>
 ## Actual run records
@@ -77,10 +77,10 @@ targets:
 | VT baseline at the time | This file as recorded on 2026-11-27 |
 | Actual environment and tool versions | Python 3 with the standard library `unittest`, on the team's development machine |
 | Actual working directory | `src` |
-| Actual command or manual steps/test identifier | `python3 -m unittest discover -s tests -t .` |
+| Actual command or manual steps/test identifier | `python3 run_tests.py` |
 | Exit code and discovered/executed/skipped counts (when applicable) | exit=0; discovered=1; executed=1; skipped=0 |
-| Raw report and exact location | Terminal output of 2026-11-27; it was not saved to a file |
-| Report accessibility and limitations | The output was read on the development machine and is not available elsewhere |
+| Raw report and exact location | `src/reports/junit.xml` as written by that run; the file was not kept and its digest was not recorded |
+| Report accessibility and limitations | The report was read on the development machine and has since been replaced; it is not available anywhere |
 
 | Criterion link (target located by frontmatter) | Actual observation and raw report location | Actual result | Not-run/skip reason or failure difference |
 |---|---|---|---|

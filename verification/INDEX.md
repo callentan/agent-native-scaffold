@@ -15,7 +15,7 @@ This is a navigation and discrepancy record, not a requirements, mapping, or res
 | REQ/SR, design, or task basis baseline | TBD |
 | VT baseline and search scope of this check | TBD |
 
-Register each inventoried acceptance criterion in scope individually; criteria without a VT must also keep a row.
+Register each inventoried acceptance criterion in scope individually; criteria without a VT must also keep a row. A confirmed rule that the criteria only assume gets a row as well: name the rule in the first column and state that no acceptance criterion exists.
 
 | Original-text link to the owning artifact and full acceptance ID | VT source links found (state if none) | Gaps, reference discrepancies, or items to check |
 |---|---|---|

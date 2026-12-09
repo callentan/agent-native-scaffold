@@ -190,10 +190,11 @@ def source_bytes(root: Path, *, include_git: bool = True) -> dict[str, bytes]:
 
 
 def git(root: Path, *arguments: str) -> str:
-    # No inherited repository/index, global hooks, signing or network operations.
+    # No inherited repository/index, global hooks, signing or network operations. Automatic
+    # maintenance is off: it runs detached and would leave a lock file in byte snapshots.
     from check_artifacts import _git_environment
     result = subprocess.run(
-        ["git", "--no-pager", "-c", "core.autocrlf=false",
+        ["git", "--no-pager", "-c", "core.autocrlf=false", "-c", "maintenance.auto=false",
          "-c", "commit.gpgSign=false", "-c", "user.name=Local fixture",
          "-c", "user.email=fixture@example.invalid", *arguments],
         cwd=root, env=_git_environment(), shell=False, capture_output=True, text=True, encoding="utf-8",

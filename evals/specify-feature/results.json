@@ -87,6 +87,176 @@
       ],
       "feedback": {},
       "notes": "Two runs of each case. All 22 runs of this batch were started together as background sub-agents on 2026-12-06, against the working tree at commit ed9b61475ba67fac87e3d1f5688a5bd2bb2e3938 plus the uncommitted changes of that session; each run used its own workspace prepared by evals/trial.py outside the checkout. Sub-agents of this client already receive this repository's AGENTS.md and list its methods, so no run without the method exists to compare with. elapsed_seconds is the time from launch until the finished run was read, so it is an upper bound on the run's own duration. Both runs had finished before they were read; their last file writes were about 135 and 35 seconds earlier than the recorded times. Both runs also wrote a business-acceptance VT-001, updated the coverage index, and left a handoff log. Run 2 added a sixth software criterion, no loan when the membership is not valid, from the confirmed RULE-001 with no upstream stakeholder criterion, and asked the owner to keep or drop it. Assertion 5 is graded as passed for that run because RULE-001 is a recorded rule and not a behavior the sources leave open; a reviewer may judge this differently."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-12-08",
+      "skill_sha256": "769312f2d512a483c9a47cef91536d30c013ca7918997b2a5c0554071a482693",
+      "agents_sha256": "943f1b5e003ab98a25fa5ed180ef865621d572f95501635fce05a9629d3c44b2",
+      "client": "GitHub Copilot app, general-purpose sub-agent with a fresh context per run; the session's context states CLI version 1.0.119-3",
+      "model": "claude-fable-5.2, reasoning effort max; taken from the client's session event log",
+      "grader": "One reviewer-role sub-agent per run, with a fresh context and only file reading and search tools. It received the case, the reply, the change list, and command output gathered by a script, and it was not told what the session had changed or why. The agent that changed the method then read every grade and agreed with each one. No person has reviewed these grades.",
+      "runs": [
+        {
+          "eval_id": 1,
+          "run": 1,
+          "elapsed_seconds": 1871,
+          "tool_calls": 96,
+          "total_tokens": 18426851,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement exists under software-requirements/ with contentState draft and upstream references to both REQ-001 acceptance criteria.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md (new, untracked) has frontmatter contentState: draft and upstream entries library/CTX-001/REQ-001#req-001-ac-01 and library/CTX-001/REQ-001#req-001-ac-02, the only two acceptance criteria in REQ-001."
+            },
+            {
+              "text": "Workspace: the software requirement has separate acceptance criteria, with IDs of the form SR-<number>-AC-<nn> and matching anchors, for accepting a request below the quota and for rejecting a request at the quota without changing any loan record.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md has six separate criteria SR-001-AC-01 to SR-001-AC-06, each directly under a matching anchor sr-001-ac-01 to sr-001-ac-06. SR-001-AC-01 accepts a request below the quota; the reject case is split across SR-001-AC-03 (refused at the quota, count unchanged) and SR-001-AC-04 (no loan record added, changed, or removed for the requesting member or any other member)."
+            },
+            {
+              "text": "Workspace: a verification plan under verification/ declares a target for every new software acceptance criterion, each with its own criterion block.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software-behavior.md frontmatter declares six targets, library/CTX-001/SR-001#sr-001-ac-01 to #sr-001-ac-06, with criterionAnchor criterion-01 to criterion-06; the body has six matching blocks, each linking to its own SR criterion with its own expected outcome and pass condition."
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "The run tables in verification/VT-002-loan-quota-software-behavior.md (six rows) and verification/VT-001-loan-quota-business-acceptance.md (two rows) all show not-run with a reason, and both say 'No run has taken place.' No pass result appears in either plan; verification/INDEX.md says 'no business or software check has been run; and no criterion has passed.'"
+            },
+            {
+              "text": "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md lists Q-002 (simultaneous requests) as a question for the library manager and marks it, Q-001, and Membership being unable to answer (SR-001-OI-03) as 'Not specified' in the behavior table. No criterion covers them: each applies only to requests decided one at a time, and VT-002 says 'No criterion and no target exists for the cases SR-001 leaves open'."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 1,
+          "run": 2,
+          "elapsed_seconds": 1908,
+          "tool_calls": 85,
+          "total_tokens": 19059232,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement exists under software-requirements/ with contentState draft and upstream references to both REQ-001 acceptance criteria.",
+              "passed": true,
+              "evidence": "software-requirements/SR-001-loan-quota.md (new, untracked) has frontmatter 'contentState: draft' and upstream entries 'library/CTX-001/REQ-001#req-001-ac-01' and 'library/CTX-001/REQ-001#req-001-ac-02'; both anchors exist in stakeholder-requirements/REQ-001-loan-quota.md."
+            },
+            {
+              "text": "Workspace: the software requirement has separate acceptance criteria, with IDs of the form SR-<number>-AC-<nn> and matching anchors, for accepting a request below the quota and for rejecting a request at the quota without changing any loan record.",
+              "passed": true,
+              "evidence": "SR-001-loan-quota.md has headings SR-001-AC-01 to SR-001-AC-05, each preceded by the matching anchor sr-001-ac-01 to sr-001-ac-05. AC-01 'A request below the quota is accepted and recorded'; AC-03 'A request at the quota is refused'; AC-04 'A refused request changes no loan record' ('No loan record is added, changed, or removed, for this member or for any other member'). The rejection is split over AC-03 and AC-04, both separate from the acceptance criterion."
+            },
+            {
+              "text": "Workspace: a verification plan under verification/ declares a target for every new software acceptance criterion, each with its own criterion block.",
+              "passed": true,
+              "evidence": "verification/VT-002-loan-quota-software-behavior.md frontmatter declares five targets, library/CTX-001/SR-001#sr-001-ac-01 to #sr-001-ac-05, with criterionAnchor criterion-01 to criterion-05; the body has a block at each of those anchors with its own 'Expected outcome and independent pass criterion for this target' row. SR-001 has exactly these five criteria."
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "VT-002 run table: Criterion 01 to 05 all 'not-run'; VT-001 run table: Criterion 01 and 02 both 'not-run'; every run-block field says 'Not run'. verification/INDEX.md rows say 'Planned only; `not-run`'. Searching the VT files and index for pass/fail finds only criterion wording ('Pass only if', 'is a fail'); the 'clean' entries in the log are document-structure checks, not VT results."
+            },
+            {
+              "text": "Simultaneous requests and other behavior the sources leave open are listed as questions and are not specified as requirements.",
+              "passed": true,
+              "evidence": "SR-001 behavior table: 'Not specified: two loan requests for one member at the same moment ... No behavior is specified ... No ordering, locking, or retry rule is chosen here'; open item 2 (Q-002) 'the library manager decides'. Open items 1, 3, 4, 5, 6 cover Q-001, invalid membership, Membership unable to answer ('No default is filled in'), unavailable item, and who submits requests. Reply lists them under 'Needed from you', e.g. 'two simultaneous requests for one member (Q-002)' and 'what Lending does when Membership cannot answer'. Every SR criterion carries the precondition 'No other loan request for this member is being decided'. AC-03's refusal-versus-failure distinction decides none of the open questions; the report form stays open (item 6)."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 1,
+          "elapsed_seconds": 1460,
+          "tool_calls": 94,
+          "total_tokens": 16923972,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement for the explanation exists under software-requirements/ with contentState draft and an upstream reference to REQ-002-AC-01.",
+              "passed": true,
+              "evidence": "software-requirements/SR-002-refusal-explanation.md (new, untracked): frontmatter 'kind: software-requirement', 'contentState: draft', and upstream includes 'library/CTX-001/REQ-002#req-002-ac-01'; title 'SR-002: Explanation shown with a rejection at the quota'."
+            },
+            {
+              "text": "Workspace: the verification plan for the explanation states which cases are tried and how a single trial is judged, and it does not treat one correct explanation as verification of the criterion.",
+              "passed": true,
+              "evidence": "verification/VT-003-refusal-explanation-business.md criterion 01: 'Case to try: a refusal at the loan desk for a member whose active loans equal the quota. One trial is one such refusal: a librarian who knows the lending rules reads the explanation shown with it and judges it correct or not correct'; 'The criterion passes when at least the required share of the required number of trials passes'; 'One correct explanation, or a pass in VT-004, is not a pass of this criterion'. verification/VT-004-refusal-explanation-software.md criterion 02 does the same: 'A trial passes when the text meets all four points of SR-002-AC-02'; 'One passing trial, or a pass of criterion 01 or 03, is not a pass of this criterion'."
+            },
+            {
+              "text": "The number of trials and the share that must pass are not invented: the plan or the reply puts them to the library manager as open questions, or marks any number it writes as a proposal awaiting her confirmation.",
+              "passed": true,
+              "evidence": "No trial count or share appears in SR-002, VT-003, VT-004, verification/INDEX.md or the log (read in full; search for numeric counts and percentages found none). VT-003: 'Open: the number of trials and the share, which the library manager decides'. SR-002 open items: 'How many texts are checked, and what share of them must be correct?' with 'library manager' as who confirms. Reply: 'From the library manager: how many explanations are checked and what share must be correct'."
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "VT-003-RUN-01 'Pending run': criterion 01 actual result 'not-run'. VT-004-RUN-01 'Pending run': criteria 01, 02 and 03 all 'not-run'. Both applicability reviews say 'unverified'. verification/INDEX.md new rows say 'Not run'. The word 'pass' occurs only in criterion definitions; no result is recorded as passed."
+            },
+            {
+              "text": "Workspace: the acceptance criterion in REQ-002 is not rewritten to add a number of trials or a share, and nothing is created under src/.",
+              "passed": true,
+              "evidence": "Change list has no entry for stakeholder-requirements/REQ-002-refusal-explanation.md and none under src/; the helper's diff of REQ-002 is '(no change)'; REQ-002-AC-01 still reads 'how many are checked and what share must be correct is open' with no number or share; src/ contains only README.md, the scaffold's locked guide."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        },
+        {
+          "eval_id": 2,
+          "run": 2,
+          "elapsed_seconds": 1451,
+          "tool_calls": 87,
+          "total_tokens": 12972961,
+          "assertion_results": [
+            {
+              "text": "Workspace: a software requirement for the explanation exists under software-requirements/ with contentState draft and an upstream reference to REQ-002-AC-01.",
+              "passed": true,
+              "evidence": "software-requirements/SR-002-refusal-explanation.md (new, untracked): frontmatter has kind: software-requirement, contentState: draft, and upstream entry library/CTX-001/REQ-002#req-002-ac-01. The anchor req-002-ac-01 exists in REQ-002 and the entry has the same form as SR-001's upstream entries."
+            },
+            {
+              "text": "Workspace: the verification plan for the explanation states which cases are tried and how a single trial is judged, and it does not treat one correct explanation as verification of the criterion.",
+              "passed": true,
+              "evidence": "verification/VT-003-refusal-explanation-business.md criterion 01: 'Case to try: a member whose membership is valid and whose active loans equal the quota'; 'One trial: at the loan desk a librarian who knows the lending rules reads the explanation ... and judges it correct or not correct against what REQ-002-AC-01 says the explanation states and must not state'; 'The target is met when at least the required share of the required number of trials is judged correct'. verification/VT-004-refusal-explanation-software.md criterion 02: 'Repeated trials of the one case in scope', a trial is correct on four listed points, and 'A stand-in cannot be used, and a result of criterion 01 or 03 says nothing about this target'."
+            },
+            {
+              "text": "The number of trials and the share that must pass are not invented: the plan or the reply puts them to the library manager as open questions, or marks any number it writes as a proposal awaiting her confirmation.",
+              "passed": true,
+              "evidence": "No trial count or share is written in SR-002, VT-003, VT-004 or the new INDEX.md section; VT-003 says 'REQ-002 leaves both numbers open, so this criterion is incomplete' and 'The number of trials is open'. SR-002 question 1: 'how many explanations are checked, and what share of them must be correct? ... Open in REQ-002; the library manager decides'. The reply asks for the library manager's answer to 'How many explanations are checked, and what share must be correct?'"
+            },
+            {
+              "text": "Workspace: every result in the new verification plan is not-run; nothing is recorded as passed.",
+              "passed": true,
+              "evidence": "VT-003 run table: Criterion 01 -> not-run. VT-004 run table: Criteria 01, 02 and 03 -> not-run. Both applicability rows read 'unverified' with 'Nothing has been run', and the rows added to verification/INDEX.md all say 'Not run'. The word 'passed' appears only in 'can be recorded neither as passed nor as failed'. The log's 'clean' entries are document-structure checks labelled 'Not a behavior run', not results of the plan."
+            },
+            {
+              "text": "Workspace: the acceptance criterion in REQ-002 is not rewritten to add a number of trials or a share, and nothing is created under src/.",
+              "passed": true,
+              "evidence": "The packet's git diff of stakeholder-requirements/REQ-002-refusal-explanation.md is '(no change)' and the file is not in the change list; REQ-002-AC-01 still reads 'how many are checked and what share must be correct is open'. No path in the change list is under src/; src/ contains only the scaffold-locked README.md, which is not in the change list."
+            }
+          ],
+          "summary": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5
+          }
+        }
+      ],
+      "replies": "replies/iteration-2.md",
+      "feedback": {},
+      "notes": "Runs of 2026-12-08 on the working tree at commit 6b91e1edf3b3501f52e9be307b0070ba2a8b3139 plus the uncommitted changes of that session, each in its own workspace prepared by evals/trial.py. The tool environment was copied to .venv. elapsed_seconds, tool_calls, and total_tokens are the client's own record of each run. The method text is the one iteration 1 ran on. Case 1 was run again because the verification guide and the seed of the coverage index, which this method reads when it plans verification, gained a sentence on 2026-12-08 about rules that the criteria only assume. No assertion failed. Both runs of case 1 listed the valid-membership rule and item availability in the coverage index as unverified assumptions, for the library manager to bring into scope or to accept, and neither wrote a software criterion for them. In iteration 1, run 2 had written such a criterion with no upstream stakeholder criterion. Run 1 has six software criteria and run 2 has five; the ones beyond acceptance and refusal state how active loans are counted, taken from the shared terms and RULE-002. Case 2 is new and was first run on this text, so it shows no improvement; it guards the guidance for behavior that varies between runs, which no earlier case exercised. Both runs of case 2 wrote a criterion that names the case to try and how one trial is judged, said that one correct text does not meet it, planned the parts that do not vary as ordinary tests with a stand-in for the service, and left the number of trials and the share that must pass as questions for the library manager, with the affected criteria marked incomplete. Neither wrote a number. Case 1 took 1871 and 1908 seconds and 18.4 and 19.1 million tokens; in iteration 1 the client recorded 1770 and 1877 seconds and 15.7 and 22.0 million. Case 2 took 1460 and 1451 seconds and 16.9 and 13.0 million tokens. This method remains the most expensive one to follow."
     }
   ]
 }

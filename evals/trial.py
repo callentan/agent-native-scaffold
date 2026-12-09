@@ -1,18 +1,22 @@
-"""Prepare an isolated workspace for one method-eval trial, or list what a trial changed.
+"""Prepare an isolated workspace for one method-eval trial, list what a trial changed, or summarize the results.
 
 Maker-side helper. ``prepare`` installs the scaffold from this checkout into a new
 directory, copies the case's fixture layers over it, and commits that state so that a
-trial's changes are visible to Git. ``changes`` lists what differs from that commit.
+trial's changes are visible to Git. ``changes`` lists what differs from that commit
+and which of the changed files are scaffold-owned. ``summary`` reads the recorded
+results and says, per method, whether they belong to the current method text.
 The helper starts no agent, runs no project command, and judges no assertion.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import statistics
 import subprocess
 import sys
 
@@ -20,6 +24,8 @@ import sys
 EVALS = Path(__file__).resolve().parent
 SOURCE = EVALS.parent
 FIXTURES = EVALS / "fixtures"
+SKILLS = SOURCE / ".github" / "skills"
+MEASURES = ("elapsed_seconds", "tool_calls", "total_tokens")
 PROMPT = (
     "You are helping with a software project. Its repository is this directory:\n"
     "{workspace}\n"
@@ -93,10 +99,11 @@ def prepare(method: str, case_id: int, into: str, name: str = "trial",
         target = Path(tools_venv).resolve()
         if not (target / "pyvenv.cfg").is_file():
             raise TrialError(f"Not a virtual environment: {target}")
+        # A copy, not a link: the agent is told to stay inside the workspace.
         try:
-            os.symlink(target, workspace / ".venv", target_is_directory=True)
-        except OSError as error:
-            raise TrialError("Cannot link the tool environment; create one inside the workspace instead") from error
+            shutil.copytree(target, workspace / ".venv", symlinks=True)
+        except (OSError, shutil.Error) as error:
+            raise TrialError(f"Cannot copy the tool environment: {error}") from error
         info = workspace / ".git" / "info"
         info.mkdir(exist_ok=True)
         with (info / "exclude").open("a", encoding="utf-8", newline="\n") as exclude:
@@ -115,12 +122,62 @@ def changes(workspace: str) -> dict:
     root = Path(workspace).resolve()
     if not (root / ".git").is_dir():
         raise TrialError(f"Not a trial workspace: {root}")
-    status = _git(root, "status", "--porcelain=v1", "--untracked-files=all").splitlines()
+    # -z keeps paths as they are; a rename or copy is followed by its original path.
+    fields = _git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all").split("\0")
+    changed, index = [], 0
+    while index < len(fields) and fields[index]:
+        changed.append({"status": fields[index][:2], "path": fields[index][3:]})
+        index += 2 if fields[index][0] in "RC" else 1
+    locked_list = root / ".scaffold" / "locked.txt"
+    locked = set(locked_list.read_text(encoding="utf-8").splitlines()) if locked_list.is_file() else set()
     return {
         "workspace": str(root),
         "commits": int(_git(root, "rev-list", "--count", "HEAD").strip()),
-        "changes": [{"status": line[:2], "path": line[3:]} for line in status],
+        "changes": changed,
+        "locked_changed": [item["path"] for item in changed if item["path"] in locked],
     }
+
+
+def summary(evals: Path = EVALS, skills: Path = SKILLS) -> dict:
+    """The latest recorded iteration of every method, and whether it is for the current SKILL.md."""
+    methods = []
+    for cases_path in sorted(evals.glob("*/evals.json")):
+        name = cases_path.parent.name
+        cases = {case["id"]: case for case in json.loads(cases_path.read_text(encoding="utf-8"))["evals"]}
+        entry = {"method": name, "cases": len(cases), "state": "not-run", "iterations": 0}
+        results_path = cases_path.parent / "results.json"
+        if results_path.is_file():
+            document = json.loads(results_path.read_text(encoding="utf-8"))
+            latest = document["iterations"][-1]
+            # The same normalization as the recorded hash: CRLF reads as LF.
+            actual = hashlib.sha256((skills / name / "SKILL.md").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            marker = document.get("current", {})
+            if latest["skill_sha256"] == actual:
+                entry["state"] = "current"
+            elif (marker.get("skill_sha256"), marker.get("state")) == (actual, "unverified"):
+                entry["state"] = "unverified"
+            else:
+                entry["state"] = "stale"
+            runs = latest["runs"]
+            graded = [(run, item) for run in runs for item in run["assertion_results"]]
+            passed = sum(item["passed"] for _, item in graded)
+            entry["iterations"] = len(document["iterations"])
+            entry["latest"] = {
+                "iteration": latest["iteration"], "date": latest["date"], "runs": len(runs),
+                "cases_not_run": [case_id for case_id in cases if case_id not in {run["eval_id"] for run in runs}],
+                "cases_changed": sorted({run["eval_id"] for run in runs if run["eval_id"] not in cases or sorted(
+                    cases[run["eval_id"]]["assertions"]) != sorted(item["text"] for item in run["assertion_results"])}),
+                "assertions": {"passed": passed, "failed": len(graded) - passed, "total": len(graded)},
+                "failed": [{"eval_id": run["eval_id"], "run": run["run"], "text": item["text"]}
+                           for run, item in graded if not item["passed"]],
+                "median": {measure: statistics.median(values) for measure in MEASURES
+                           if (values := [run[measure] for run in runs if measure in run])},
+            }
+        methods.append(entry)
+    states = {}
+    for entry in methods:
+        states[entry["state"]] = states.get(entry["state"], 0) + 1
+    return {"methods": methods, "states": states}
 
 
 def main() -> int:
@@ -131,15 +188,18 @@ def main() -> int:
     prepare_parser.add_argument("--id", required=True, type=int)
     prepare_parser.add_argument("--into", required=True, help="Existing directory outside this checkout")
     prepare_parser.add_argument("--name", default="trial")
-    prepare_parser.add_argument("--tools-venv", help="Existing environment to link as .venv in the workspace")
+    prepare_parser.add_argument("--tools-venv", help="Existing environment to copy to .venv in the workspace")
     changes_parser = commands.add_parser("changes", help="List what differs from the trial baseline")
     changes_parser.add_argument("--workspace", required=True)
+    commands.add_parser("summary", help="Summarize the recorded results of every method")
     arguments = parser.parse_args()
     try:
         if arguments.command == "prepare":
             payload = prepare(arguments.method, arguments.id, arguments.into, arguments.name, arguments.tools_venv)
-        else:
+        elif arguments.command == "changes":
             payload = changes(arguments.workspace)
+        else:
+            payload = summary()
     except TrialError as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False, indent=2))
         return 2
